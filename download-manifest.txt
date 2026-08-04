@@ -1,0 +1,64 @@
+Stretch coursework local mirror
+Source page: https://mattsue1003.github.io/stretch-coursework/
+GitHub source: https://github.com/mattsue1003/stretch-coursework
+Source commit: 192d7437077c26e38f6b472cfdfa14d4df05136d
+
+Files created:
+- index.html: local-browsable copy; YouTube video iframe links preserved.
+- index.original.html: exact source HTML from the GitHub Pages repository.
+- assets/youtube-thumbnails/*.jpg: local copies of public YouTube thumbnail images.
+
+YouTube videos preserved as external links: 49
+Thumbnails downloaded or present: 49
+Thumbnail failures: 0
+
+Thumbnail inventory:
+- -Qbnp7chh6E -> assets/youtube-thumbnails/-Qbnp7chh6E.jpg (21958 bytes, downloaded)
+- -g9B1jklK3I -> assets/youtube-thumbnails/-g9B1jklK3I.jpg (12147 bytes, downloaded)
+- 3_Uydle_b8Y -> assets/youtube-thumbnails/3_Uydle_b8Y.jpg (29349 bytes, downloaded)
+- 4jV4Hgccd6k -> assets/youtube-thumbnails/4jV4Hgccd6k.jpg (27557 bytes, downloaded)
+- 8OOzPlUwKaE -> assets/youtube-thumbnails/8OOzPlUwKaE.jpg (28347 bytes, downloaded)
+- 8PHI73BHETk -> assets/youtube-thumbnails/8PHI73BHETk.jpg (31063 bytes, downloaded)
+- 9HB-QuhGwnc -> assets/youtube-thumbnails/9HB-QuhGwnc.jpg (24027 bytes, downloaded)
+- 9WySbDocrhk -> assets/youtube-thumbnails/9WySbDocrhk.jpg (29031 bytes, downloaded)
+- 9uBkydCYOKE -> assets/youtube-thumbnails/9uBkydCYOKE.jpg (40866 bytes, downloaded)
+- AWb8m3mvnnc -> assets/youtube-thumbnails/AWb8m3mvnnc.jpg (17639 bytes, downloaded)
+- AsvTV8B2zKw -> assets/youtube-thumbnails/AsvTV8B2zKw.jpg (30245 bytes, downloaded)
+- CBzyr-wKxfA -> assets/youtube-thumbnails/CBzyr-wKxfA.jpg (15575 bytes, downloaded)
+- CdcXoEwzbX8 -> assets/youtube-thumbnails/CdcXoEwzbX8.jpg (42169 bytes, downloaded)
+- Djg1K11pBTk -> assets/youtube-thumbnails/Djg1K11pBTk.jpg (16308 bytes, downloaded)
+- GULBGt5PPF8 -> assets/youtube-thumbnails/GULBGt5PPF8.jpg (9523 bytes, downloaded)
+- HD9hT2HhDs8 -> assets/youtube-thumbnails/HD9hT2HhDs8.jpg (35325 bytes, downloaded)
+- HunqrgPl5R4 -> assets/youtube-thumbnails/HunqrgPl5R4.jpg (13025 bytes, downloaded)
+- JEOdP2C5304 -> assets/youtube-thumbnails/JEOdP2C5304.jpg (42557 bytes, downloaded)
+- Ky7_Hhp6Me0 -> assets/youtube-thumbnails/Ky7_Hhp6Me0.jpg (23088 bytes, downloaded)
+- LsMjLUe0g6U -> assets/youtube-thumbnails/LsMjLUe0g6U.jpg (39429 bytes, downloaded)
+- MgAa52GyKWk -> assets/youtube-thumbnails/MgAa52GyKWk.jpg (29285 bytes, downloaded)
+- QMxRXMTK-34 -> assets/youtube-thumbnails/QMxRXMTK-34.jpg (41446 bytes, downloaded)
+- Te38mGf4rVk -> assets/youtube-thumbnails/Te38mGf4rVk.jpg (38513 bytes, downloaded)
+- VHMqYxoYqoU -> assets/youtube-thumbnails/VHMqYxoYqoU.jpg (22400 bytes, downloaded)
+- VPa-SA0dAw0 -> assets/youtube-thumbnails/VPa-SA0dAw0.jpg (16940 bytes, downloaded)
+- Wh6Y-pKM7rA -> assets/youtube-thumbnails/Wh6Y-pKM7rA.jpg (16382 bytes, downloaded)
+- YFfCe2p-Kek -> assets/youtube-thumbnails/YFfCe2p-Kek.jpg (19045 bytes, downloaded)
+- ZMrfXev-2iA -> assets/youtube-thumbnails/ZMrfXev-2iA.jpg (32727 bytes, downloaded)
+- aU86wIpmgz0 -> assets/youtube-thumbnails/aU86wIpmgz0.jpg (37450 bytes, downloaded)
+- c9dujKg9F9A -> assets/youtube-thumbnails/c9dujKg9F9A.jpg (7061 bytes, downloaded)
+- cborst0Nai8 -> assets/youtube-thumbnails/cborst0Nai8.jpg (28559 bytes, downloaded)
+- dHL_DkfF3p0 -> assets/youtube-thumbnails/dHL_DkfF3p0.jpg (14995 bytes, downloaded)
+- e6KfzPVTyRM -> assets/youtube-thumbnails/e6KfzPVTyRM.jpg (38597 bytes, downloaded)
+- eJbPPcN69h8 -> assets/youtube-thumbnails/eJbPPcN69h8.jpg (25453 bytes, downloaded)
+- fQWov8gkS_M -> assets/youtube-thumbnails/fQWov8gkS_M.jpg (30827 bytes, downloaded)
+- gkLzL9rr-bo -> assets/youtube-thumbnails/gkLzL9rr-bo.jpg (42537 bytes, downloaded)
+- iSIN98HKv0c -> assets/youtube-thumbnails/iSIN98HKv0c.jpg (22399 bytes, downloaded)
+- itySCA6g560 -> assets/youtube-thumbnails/itySCA6g560.jpg (16014 bytes, downloaded)
+- jgHEepRQlGo -> assets/youtube-thumbnails/jgHEepRQlGo.jpg (15329 bytes, downloaded)
+- kyj0Kw-R79s -> assets/youtube-thumbnails/kyj0Kw-R79s.jpg (6500 bytes, downloaded)
+- m_gV2Y6-JxI -> assets/youtube-thumbnails/m_gV2Y6-JxI.jpg (39054 bytes, downloaded)
+- nYSq6XT8VTU -> assets/youtube-thumbnails/nYSq6XT8VTU.jpg (13347 bytes, downloaded)
+- nggK8vrHT6s -> assets/youtube-thumbnails/nggK8vrHT6s.jpg (28081 bytes, downloaded)
+- oYSXZsQx6aU -> assets/youtube-thumbnails/oYSXZsQx6aU.jpg (55112 bytes, downloaded)
+- qykv19d68fY -> assets/youtube-thumbnails/qykv19d68fY.jpg (29898 bytes, downloaded)
+- v1d-HF_5iG0 -> assets/youtube-thumbnails/v1d-HF_5iG0.jpg (38889 bytes, downloaded)
+- xcKCH00zSaU -> assets/youtube-thumbnails/xcKCH00zSaU.jpg (32768 bytes, downloaded)
+- xkc1D22OUzI -> assets/youtube-thumbnails/xkc1D22OUzI.jpg (41837 bytes, downloaded)
+- zF_2-21l0cw -> assets/youtube-thumbnails/zF_2-21l0cw.jpg (35448 bytes, downloaded)

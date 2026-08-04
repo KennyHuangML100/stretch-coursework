@@ -1,0 +1,2553 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鬆開 · 伸展教室 ｜ 免費線上伸展課程</title>
+<style>
+:root{
+  --bg:#FBF9F5; --surface:#FFFFFF; --surface2:#F4F1EA;
+  --ink:#20241F; --ink2:#4A524C; --muted:#7C857E;
+  --line:#E5E1D8; --line2:#D6D0C4;
+  --accent:#2F6F5E; --accent-soft:#E6F0EB; --accent-ink:#1E4C40;
+  --warn:#C15F3C; --warn-soft:#FBEDE7;
+  --gold:#B08033; --gold-soft:#FAF2E2;
+  --shadow:0 1px 2px rgba(32,36,31,.04),0 8px 24px -12px rgba(32,36,31,.16);
+  --shadow-lg:0 2px 4px rgba(32,36,31,.04),0 24px 48px -20px rgba(32,36,31,.24);
+  --r:14px; --r-sm:9px;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+html[data-theme="dark"]{
+  --bg:#141715; --surface:#1D211E; --surface2:#252A26;
+  --ink:#ECEFEA; --ink2:#B9C1BA; --muted:#8A938B;
+  --line:#2E332F; --line2:#3C423D;
+  --accent:#68B79E; --accent-soft:#1E2E29; --accent-ink:#8FD3BC;
+  --warn:#E8927012; --warn:#E89270; --warn-soft:#2E2320;
+  --gold:#D8AE63; --gold-soft:#2B2519;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.6);
+  --shadow-lg:0 2px 4px rgba(0,0,0,.3),0 24px 48px -20px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans); background:var(--bg); color:var(--ink);
+  line-height:1.75; font-size:16px; -webkit-font-smoothing:antialiased;
+  letter-spacing:.01em;
+}
+h1,h2,h3,h4{line-height:1.35;letter-spacing:-.005em;font-weight:700}
+a{color:var(--accent);text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+img{max-width:100%;display:block}
+
+/* ---------- Layout ---------- */
+.shell{display:flex;min-height:100vh}
+.sidebar{
+  width:288px;flex:0 0 288px;background:var(--surface);border-right:1px solid var(--line);
+  position:sticky;top:0;height:100vh;overflow-y:auto;z-index:40;
+  display:flex;flex-direction:column;
+}
+.main{flex:1;min-width:0;max-width:100%}
+.wrap{max-width:820px;margin:0 auto;padding:0 28px 120px}
+
+/* ---------- Sidebar ---------- */
+.brand{padding:26px 22px 18px;border-bottom:1px solid var(--line)}
+.brand-row{display:flex;align-items:center;gap:10px}
+.logo{
+  width:34px;height:34px;border-radius:10px;background:var(--accent);
+  display:grid;place-items:center;flex:0 0 34px;
+}
+.logo svg{width:19px;height:19px}
+.brand-name{font-size:17px;font-weight:800;letter-spacing:.02em}
+.brand-tag{font-size:11.5px;color:var(--muted);margin-top:3px;letter-spacing:.06em}
+.free-pill{
+  display:inline-block;margin-top:12px;font-size:11px;font-weight:700;letter-spacing:.08em;
+  background:var(--accent-soft);color:var(--accent-ink);padding:4px 10px;border-radius:99px;
+}
+
+.prog-box{padding:16px 22px;border-bottom:1px solid var(--line)}
+.prog-top{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--muted);margin-bottom:7px}
+.prog-top b{color:var(--ink);font-size:13px}
+.prog-track{height:5px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;background:var(--accent);border-radius:99px;transition:width .5s cubic-bezier(.4,0,.2,1);width:0}
+
+.nav{padding:12px 12px 20px;flex:1}
+.nav-label{font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--muted);padding:12px 10px 8px}
+.nav-item{
+  display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;
+  padding:9px 10px;border-radius:var(--r-sm);color:var(--ink2);
+  font-size:13.5px;line-height:1.5;transition:background .15s,color .15s;
+}
+.nav-item:hover{background:var(--surface2)}
+.nav-item.active{background:var(--accent-soft);color:var(--accent-ink);font-weight:700}
+.nav-num{
+  flex:0 0 21px;height:21px;border-radius:6px;background:var(--surface2);color:var(--muted);
+  display:grid;place-items:center;font-size:11px;font-weight:700;margin-top:2px;transition:all .15s;
+}
+.nav-item.active .nav-num{background:var(--accent);color:#fff}
+.nav-item.done .nav-num{background:var(--accent);color:#fff}
+.nav-item.done .nav-num::after{content:"✓";font-size:12px}
+.nav-item.done .nav-num span{display:none}
+.nav-sub{font-size:11px;color:var(--muted);font-weight:400;display:block;margin-top:1px}
+.nav-item.active .nav-sub{color:var(--accent-ink);opacity:.75}
+
+.side-foot{padding:14px 22px 22px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+.mini-btn{
+  font-size:11.5px;padding:6px 11px;border-radius:99px;border:1px solid var(--line2);
+  color:var(--ink2);transition:.15s;
+}
+.mini-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- Topbar (mobile) ---------- */
+.topbar{
+  display:none;position:sticky;top:0;z-index:50;background:var(--surface);
+  border-bottom:1px solid var(--line);padding:11px 16px;align-items:center;gap:12px;
+}
+.burger{width:38px;height:38px;border-radius:9px;border:1px solid var(--line2);display:grid;place-items:center}
+.burger svg{width:18px;height:18px}
+.scrim{display:none;position:fixed;inset:0;background:rgba(20,23,21,.4);z-index:39;backdrop-filter:blur(2px)}
+
+/* ---------- Hero ---------- */
+.hero{padding:76px 0 52px;border-bottom:1px solid var(--line)}
+.hero-eyebrow{
+  font-size:11.5px;font-weight:700;letter-spacing:.18em;color:var(--accent);margin-bottom:18px;
+}
+.hero h1{font-size:clamp(32px,5.2vw,48px);letter-spacing:-.02em;margin-bottom:20px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-lede{font-size:17px;color:var(--ink2);max-width:600px;margin-bottom:30px;line-height:1.85}
+.hero-stats{display:flex;gap:0;flex-wrap:wrap;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.hstat{flex:1;min-width:120px;padding:16px 18px;border-right:1px solid var(--line)}
+.hstat:last-child{border-right:none}
+.hstat b{display:block;font-size:22px;color:var(--accent);letter-spacing:-.02em}
+.hstat span{font-size:12px;color:var(--muted)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{
+  padding:12px 22px;border-radius:99px;font-size:14.5px;font-weight:700;
+  background:var(--accent);color:#fff;transition:.18s;box-shadow:var(--shadow);
+}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-lg)}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line2);box-shadow:none}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- Sections ---------- */
+.sec{padding:52px 0 0}
+.sec-head{margin-bottom:26px}
+.kicker{font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--accent);margin-bottom:10px}
+.sec h2{font-size:27px;letter-spacing:-.015em;margin-bottom:10px}
+.sec h3{font-size:19px;margin:34px 0 12px;letter-spacing:-.01em}
+.sec h4{font-size:15.5px;margin:22px 0 8px}
+.sec p{margin-bottom:15px;color:var(--ink2)}
+.sec p strong,.sec li strong{color:var(--ink);font-weight:700}
+.sec ul,.sec ol{margin:0 0 16px 1.15em;color:var(--ink2)}
+.sec li{margin-bottom:7px}
+.lede{font-size:16.5px;color:var(--ink2);line-height:1.85}
+
+/* chapter header */
+.ch-head{padding:46px 0 30px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.ch-badge{
+  display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;
+  letter-spacing:.14em;color:var(--accent);background:var(--accent-soft);
+  padding:5px 13px;border-radius:99px;margin-bottom:18px;
+}
+.ch-head h1{font-size:clamp(26px,4.2vw,36px);letter-spacing:-.02em;margin-bottom:14px}
+.ch-meta{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:20px}
+.ch-meta span{display:flex;align-items:center;gap:6px}
+
+/* objectives */
+.obj{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:22px 24px;margin:26px 0;
+}
+.obj h4{margin:0 0 12px;font-size:13px;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.obj ul{margin:0;list-style:none}
+.obj li{display:flex;gap:10px;margin-bottom:9px;font-size:14.5px;color:var(--ink2)}
+.obj li::before{content:"";flex:0 0 6px;height:6px;border-radius:2px;background:var(--accent);margin-top:10px}
+.obj li:last-child{margin-bottom:0}
+
+/* callouts */
+.note{
+  border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:16px 20px;border-radius:0 var(--r-sm) var(--r-sm) 0;margin:22px 0;
+}
+.note.warn{border-color:var(--warn);background:var(--warn-soft)}
+.note.gold{border-color:var(--gold);background:var(--gold-soft)}
+.note-t{font-size:12.5px;font-weight:800;letter-spacing:.08em;margin-bottom:7px;color:var(--accent-ink)}
+.note.warn .note-t{color:var(--warn)}
+.note.gold .note-t{color:var(--gold)}
+.note p{margin:0;font-size:14.5px;color:var(--ink2)}
+.note p+p{margin-top:9px}
+.note ul{margin:8px 0 0 1.1em;font-size:14.5px}
+
+/* myth vs fact */
+.myth{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.myth-c{border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;background:var(--surface)}
+.myth-c.f{border-color:var(--accent);background:var(--accent-soft)}
+.myth-h{font-size:11.5px;font-weight:800;letter-spacing:.1em;margin-bottom:9px;color:var(--warn)}
+.myth-c.f .myth-h{color:var(--accent-ink)}
+.myth-c p{font-size:14.5px;margin:0;color:var(--ink2)}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px;
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.tbl th{
+  background:var(--surface2);text-align:left;padding:11px 14px;font-size:12px;
+  letter-spacing:.06em;color:var(--ink);font-weight:800;border-bottom:1px solid var(--line);
+}
+.tbl td{padding:11px 14px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:nth-child(even) td{background:var(--surface)}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* muscle map */
+.mus{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.mus-c{border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;background:var(--surface)}
+.mus-h{font-size:12.5px;font-weight:800;letter-spacing:.06em;margin-bottom:11px;display:flex;align-items:center;gap:7px}
+.mus-h .dot{width:8px;height:8px;border-radius:99px}
+.mus-c.tight .dot{background:var(--warn)} .mus-c.tight .mus-h{color:var(--warn)}
+.mus-c.weak .dot{background:var(--accent)} .mus-c.weak .mus-h{color:var(--accent-ink)}
+.mus-c ul{margin:0;list-style:none;font-size:14px;color:var(--ink2)}
+.mus-c li{padding:5px 0;border-bottom:1px dashed var(--line)}
+.mus-c li:last-child{border:none}
+.mus-c li i{font-style:normal;color:var(--muted);font-size:12px;display:block}
+
+/* ---------- Video ---------- */
+.vid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin:22px 0}
+.vid{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+.vid-frame{position:relative;aspect-ratio:16/9;background:#111;cursor:pointer;overflow:hidden}
+.vid-frame img{width:100%;height:100%;object-fit:cover;opacity:.92;transition:.3s}
+.vid-frame:hover img{opacity:1;transform:scale(1.02)}
+.vid-frame iframe{width:100%;height:100%;border:0;display:block}
+.play{
+  position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
+}
+.play i{
+  width:60px;height:60px;border-radius:99px;background:rgba(255,255,255,.94);
+  display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.35);transition:.2s;
+}
+.vid-frame:hover .play i{transform:scale(1.08)}
+.play svg{width:22px;height:22px;margin-left:3px;fill:var(--accent)}
+.vid-body{padding:14px 16px}
+.vid-title{font-size:14px;font-weight:700;line-height:1.5;margin-bottom:6px}
+.vid-meta{display:flex;gap:9px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:var(--muted)}
+.tag{
+  font-size:10.5px;font-weight:700;letter-spacing:.05em;padding:3px 9px;border-radius:99px;
+  background:var(--surface2);color:var(--ink2);
+}
+.tag.lv1{background:var(--accent-soft);color:var(--accent-ink)}
+.tag.lv2{background:var(--gold-soft);color:var(--gold)}
+.tag.lv3{background:var(--warn-soft);color:var(--warn)}
+.vid-why{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.6}
+
+/* ---------- Move cards ---------- */
+.moves{display:flex;flex-direction:column;gap:12px;margin:22px 0}
+.mv{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden;transition:.2s}
+.mv.open{border-color:var(--accent);box-shadow:var(--shadow)}
+.mv-head{display:flex;align-items:center;gap:14px;width:100%;padding:15px 18px;text-align:left}
+.mv-n{
+  flex:0 0 30px;height:30px;border-radius:9px;background:var(--accent-soft);color:var(--accent-ink);
+  display:grid;place-items:center;font-size:13px;font-weight:800;
+}
+.mv-ti{flex:1;min-width:0}
+.mv-ti b{display:block;font-size:15px;font-weight:700;line-height:1.45}
+.mv-ti span{font-size:12px;color:var(--muted)}
+.mv-chev{flex:0 0 auto;color:var(--muted);transition:transform .25s}
+.mv.open .mv-chev{transform:rotate(180deg)}
+.mv-chev svg{width:16px;height:16px}
+.mv-body{display:none;padding:0 18px 20px;border-top:1px solid var(--line)}
+.mv.open .mv-body{display:block}
+.mv-row{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.chip{
+  font-size:11.5px;padding:5px 11px;border-radius:99px;background:var(--surface2);
+  color:var(--ink2);display:inline-flex;align-items:center;gap:6px;
+}
+.chip b{color:var(--ink);font-weight:700}
+.mv-sec{margin-top:16px}
+.mv-sec h5{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--muted);margin-bottom:9px}
+.mv-steps{margin:0;padding-left:1.3em;font-size:14.5px;color:var(--ink2)}
+.mv-steps li{margin-bottom:7px}
+.err{list-style:none;margin:0;font-size:14px;color:var(--ink2)}
+.err li{display:flex;gap:9px;margin-bottom:8px;align-items:flex-start}
+.err li::before{content:"✕";color:var(--warn);font-weight:800;font-size:12px;margin-top:3px}
+.lvls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.lvl{border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 13px;background:var(--bg)}
+.lvl h6{font-size:11px;font-weight:800;letter-spacing:.06em;margin-bottom:6px}
+.lvl:nth-child(1) h6{color:var(--accent-ink)}
+.lvl:nth-child(2) h6{color:var(--gold)}
+.lvl:nth-child(3) h6{color:var(--warn)}
+.lvl p{font-size:13px;margin:0;color:var(--ink2);line-height:1.6}
+.mv-timer{
+  margin-top:16px;display:flex;gap:9px;align-items:center;flex-wrap:wrap;
+  padding-top:16px;border-top:1px dashed var(--line);
+}
+.tbtn{
+  font-size:12.5px;font-weight:700;padding:7px 15px;border-radius:99px;
+  border:1px solid var(--accent);color:var(--accent);transition:.15s;
+}
+.tbtn:hover{background:var(--accent);color:#fff}
+
+/* ---------- Timer widget ---------- */
+.timer{
+  position:fixed;right:22px;bottom:22px;z-index:80;background:var(--surface);
+  border:1px solid var(--line2);border-radius:18px;box-shadow:var(--shadow-lg);
+  width:236px;padding:18px;display:none;
+}
+.timer.on{display:block}
+.timer-x{position:absolute;top:10px;right:12px;color:var(--muted);font-size:17px;line-height:1}
+.timer-lab{font-size:11px;letter-spacing:.1em;color:var(--muted);font-weight:700;margin-bottom:2px}
+.timer-name{font-size:13px;font-weight:700;margin-bottom:12px;line-height:1.4;min-height:18px}
+.ring{position:relative;width:132px;height:132px;margin:0 auto 12px}
+.ring svg{transform:rotate(-90deg);width:132px;height:132px}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ring .bgc{stroke:var(--surface2)}
+.ring .fgc{stroke:var(--accent);transition:stroke-dashoffset .95s linear}
+.ring-n{
+  position:absolute;inset:0;display:grid;place-items:center;font-size:33px;
+  font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;
+}
+.timer-ctl{display:flex;gap:7px;justify-content:center;margin-bottom:10px}
+.tc{
+  flex:1;font-size:12px;font-weight:700;padding:8px 0;border-radius:9px;
+  background:var(--surface2);color:var(--ink2);transition:.15s;
+}
+.tc.pri{background:var(--accent);color:#fff}
+.tc:hover{opacity:.85}
+.timer-presets{display:flex;gap:6px;justify-content:center}
+.tp{font-size:11px;padding:5px 10px;border-radius:99px;border:1px solid var(--line2);color:var(--muted)}
+.tp.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+.timer-fab{
+  position:fixed;right:22px;bottom:22px;z-index:79;width:52px;height:52px;border-radius:99px;
+  background:var(--accent);box-shadow:var(--shadow-lg);display:grid;place-items:center;
+}
+.timer-fab svg{width:22px;height:22px;stroke:#fff}
+.timer-fab.hide{display:none}
+
+/* ---------- Routine builder ---------- */
+.rb{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:24px;margin:24px 0}
+.rb-q{margin-bottom:18px}
+.rb-q h5{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin-bottom:10px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{
+  font-size:13px;padding:8px 15px;border-radius:99px;border:1px solid var(--line2);
+  color:var(--ink2);transition:.15s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.rb-out{margin-top:20px;padding-top:20px;border-top:1px solid var(--line);display:none}
+.rb-out.on{display:block}
+.rb-list{list-style:none;margin:14px 0 0;counter-reset:r}
+.rb-list li{
+  display:flex;gap:13px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--line);
+}
+.rb-list li:last-child{border:none}
+.rb-list li::before{
+  counter-increment:r;content:counter(r);flex:0 0 24px;height:24px;border-radius:7px;
+  background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;
+  font-size:11.5px;font-weight:800;
+}
+.rb-nm{flex:1;font-size:14.5px;line-height:1.5}
+.rb-nm i{font-style:normal;display:block;font-size:12px;color:var(--muted)}
+.rb-d{font-size:12px;color:var(--accent);font-weight:700;white-space:nowrap;padding-top:3px}
+.rb-sum{font-size:13.5px;color:var(--ink2);background:var(--accent-soft);padding:12px 16px;border-radius:var(--r-sm)}
+
+/* ---------- Self test ---------- */
+.st{display:grid;gap:12px;margin:22px 0}
+.st-c{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:18px 20px}
+.st-c h5{font-size:15px;margin-bottom:6px}
+.st-c p{font-size:14px;margin-bottom:10px}
+.st-scale{display:flex;gap:6px;flex-wrap:wrap}
+.st-b{font-size:12px;padding:6px 12px;border-radius:99px;border:1px solid var(--line2);color:var(--ink2);transition:.15s}
+.st-b.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.st-res{margin-top:12px;font-size:13.5px;color:var(--accent-ink);background:var(--accent-soft);padding:10px 14px;border-radius:var(--r-sm);display:none}
+.st-res.on{display:block}
+
+/* ---------- Chapter footer ---------- */
+.ch-foot{
+  margin-top:56px;padding-top:28px;border-top:1px solid var(--line);
+  display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;
+}
+.done-btn{
+  display:flex;align-items:center;gap:9px;padding:11px 20px;border-radius:99px;
+  border:1.5px solid var(--accent);color:var(--accent);font-size:14px;font-weight:700;transition:.18s;
+}
+.done-btn.on{background:var(--accent);color:#fff}
+.done-btn svg{width:16px;height:16px}
+.nav-btns{display:flex;gap:9px}
+.nb{
+  font-size:13.5px;padding:10px 18px;border-radius:99px;border:1px solid var(--line2);
+  color:var(--ink2);transition:.15s;
+}
+.nb:hover{border-color:var(--accent);color:var(--accent)}
+.nb.pri{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+
+/* ---------- Home cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:14px;margin:24px 0}
+.card{
+  border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:20px;
+  text-align:left;transition:.2s;position:relative;overflow:hidden;
+}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:var(--accent)}
+.card-n{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--accent);margin-bottom:9px}
+.card h4{font-size:16px;margin-bottom:7px}
+.card p{font-size:13px;color:var(--muted);margin:0;line-height:1.6}
+.card-t{margin-top:12px;font-size:11.5px;color:var(--muted)}
+.card.dn::after{
+  content:"✓";position:absolute;top:16px;right:16px;width:20px;height:20px;border-radius:99px;
+  background:var(--accent);color:#fff;font-size:11px;display:grid;place-items:center;font-weight:800;
+}
+
+/* ---------- Footer ---------- */
+.foot{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 0;font-size:13px;color:var(--muted)}
+.foot p{margin-bottom:10px;font-size:13px;color:var(--muted)}
+.src{font-size:12px;line-height:1.9}
+.src a{color:var(--ink2);text-decoration:underline;text-decoration-color:var(--line2)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:960px){
+  .sidebar{
+    position:fixed;left:0;top:0;transform:translateX(-100%);transition:transform .28s cubic-bezier(.4,0,.2,1);
+  }
+  .sidebar.open{transform:translateX(0)}
+  .scrim.on{display:block}
+  .topbar{display:flex}
+  .wrap{padding:0 20px 100px}
+  .hero{padding:44px 0 36px}
+  .myth,.mus{grid-template-columns:1fr}
+  .lvls{grid-template-columns:1fr}
+  .timer{right:14px;bottom:14px;left:14px;width:auto}
+  .ring{width:118px;height:118px} .ring svg{width:118px;height:118px}
+  .timer-fab{right:16px;bottom:16px}
+}
+
+/* ---------- Course meta / hours ---------- */
+.hero-hours{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:22px 0 8px;
+  padding:16px 20px;border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--r);
+}
+.hh-big{font-size:26px;font-weight:800;color:var(--accent-ink);letter-spacing:-.02em;line-height:1.2}
+.hh-lab{font-size:12px;color:var(--accent-ink);opacity:.8}
+.hh-sep{width:1px;align-self:stretch;background:var(--accent);opacity:.28}
+.hh-item{font-size:12.5px;color:var(--accent-ink)}
+.hh-item b{display:block;font-size:16px;font-weight:800;letter-spacing:-.01em}
+
+/* ---------- Syllabus table ---------- */
+.syl{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface);margin:22px 0}
+.syl-row{
+  display:flex;gap:14px;align-items:center;width:100%;text-align:left;
+  padding:14px 18px;border-bottom:1px solid var(--line);transition:background .15s;
+}
+.syl-row:last-child{border-bottom:none}
+.syl-row:hover{background:var(--surface2)}
+.syl-n{
+  flex:0 0 26px;height:26px;border-radius:8px;background:var(--surface2);color:var(--muted);
+  display:grid;place-items:center;font-size:11.5px;font-weight:800;
+}
+.syl-row.dn .syl-n{background:var(--accent);color:#fff}
+.syl-row.dn .syl-n::after{content:"✓"}
+.syl-row.dn .syl-n span{display:none}
+.syl-b{flex:1;min-width:0}
+.syl-b b{display:block;font-size:14.5px;line-height:1.5}
+.syl-b span{font-size:12px;color:var(--muted)}
+.syl-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.mini-tag{font-size:10px;padding:2px 7px;border-radius:5px;background:var(--surface2);color:var(--muted)}
+.syl-t{flex:0 0 auto;font-size:12px;color:var(--accent);font-weight:700;white-space:nowrap}
+
+/* ---------- Lesson strip (in chapter) ---------- */
+.lessons{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0}
+.lsn{
+  display:flex;align-items:center;gap:7px;font-size:12px;padding:7px 13px;border-radius:99px;
+  border:1px solid var(--line2);color:var(--ink2);transition:.15s;
+}
+.lsn:hover{border-color:var(--accent);color:var(--accent)}
+.lsn i{font-style:normal;font-size:12.5px}
+.lsn b{font-weight:700;color:var(--muted);font-size:11px}
+
+/* ---------- Research cards ---------- */
+.rs{display:flex;flex-direction:column;gap:13px;margin:22px 0}
+.rsc{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.rsc-top{display:flex;gap:10px;align-items:flex-start;padding:16px 20px 0;flex-wrap:wrap}
+.ebadge{
+  font-size:10px;font-weight:800;letter-spacing:.05em;padding:3px 9px;border-radius:5px;white-space:nowrap;
+  background:var(--surface2);color:var(--muted);
+}
+.ebadge.m{background:var(--accent-soft);color:var(--accent-ink)}
+.ebadge.r{background:var(--gold-soft);color:var(--gold)}
+.ebadge.c{background:#EDE7F6;color:#5E4B8B}
+html[data-theme="dark"] .ebadge.c{background:#2A2438;color:#B9A6E0}
+.ebadge.o{background:var(--warn-soft);color:var(--warn)}
+.ebadge.v{background:var(--surface2);color:var(--ink2)}
+.rsc-cite{flex:1;min-width:180px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.rsc-cite b{color:var(--ink);font-weight:700;font-size:13.5px}
+.rsc-cite i{font-style:italic;color:var(--ink2)}
+.rsc-body{padding:12px 20px 18px}
+.rsc-d{font-size:12px;color:var(--muted);margin-bottom:11px;padding-bottom:11px;border-bottom:1px dashed var(--line)}
+.rsc-f{font-size:14.5px;color:var(--ink2);line-height:1.75;margin-bottom:12px}
+.rsc-f b{color:var(--ink);font-weight:700}
+.rsc-m{
+  font-size:14px;color:var(--accent-ink);background:var(--accent-soft);
+  padding:11px 15px;border-radius:var(--r-sm);line-height:1.7;
+}
+.rsc-m::before{content:"白話翻譯　";font-size:10.5px;font-weight:800;letter-spacing:.1em;opacity:.7}
+.rsc-m b{font-weight:800}
+.rsc-link{
+  display:inline-block;margin-top:12px;font-size:12px;color:var(--muted);
+  border-bottom:1px solid var(--line2);
+}
+.rsc-link:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ---------- Video guide + timestamps ---------- */
+.vguide{margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}
+.vguide h6{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--muted);margin-bottom:7px}
+.vguide ul{list-style:none;margin:0;font-size:12.5px;color:var(--ink2)}
+.vguide li{display:flex;gap:7px;margin-bottom:5px;line-height:1.6}
+.vguide li::before{content:"▸";color:var(--accent);flex:0 0 auto;font-size:11px;margin-top:2px}
+.tsbox{margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}
+.tsrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tschip{
+  font-size:11.5px;padding:4px 10px;border-radius:99px;background:var(--accent-soft);
+  color:var(--accent-ink);font-weight:700;display:inline-flex;align-items:center;gap:6px;
+}
+.tschip:hover{background:var(--accent);color:#fff}
+.tschip em{font-style:normal;font-weight:400;opacity:.85}
+.tsadd{
+  font-size:11.5px;padding:4px 10px;border-radius:99px;border:1px dashed var(--line2);color:var(--muted);
+}
+.tsadd:hover{border-color:var(--accent);color:var(--accent)}
+.tsform{display:none;gap:6px;margin-top:8px;flex-wrap:wrap}
+.tsform.on{display:flex}
+.tsform input{
+  font-family:inherit;font-size:12px;padding:6px 10px;border:1px solid var(--line2);
+  border-radius:7px;background:var(--bg);color:var(--ink);
+}
+.tsform input.t{width:70px}
+.tsform input.l{flex:1;min-width:110px}
+.tsform button{font-size:12px;font-weight:700;padding:6px 14px;border-radius:7px;background:var(--accent);color:#fff}
+
+/* ---------- Quiz ---------- */
+.qz{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:22px 24px;margin:22px 0}
+.qz-item{padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.qz-item:last-of-type{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.qz-q{display:flex;gap:11px;margin-bottom:13px}
+.qz-n{
+  flex:0 0 24px;height:24px;border-radius:7px;background:var(--surface2);color:var(--muted);
+  display:grid;place-items:center;font-size:11.5px;font-weight:800;margin-top:2px;
+}
+.qz-q p{font-size:15px;color:var(--ink);font-weight:700;margin:0;line-height:1.6}
+.qz-opts{display:flex;flex-direction:column;gap:7px;margin-left:35px}
+.qz-o{
+  text-align:left;font-size:14px;padding:10px 15px;border-radius:var(--r-sm);
+  border:1px solid var(--line2);color:var(--ink2);transition:.15s;line-height:1.6;
+}
+.qz-o:hover{border-color:var(--accent)}
+.qz-o.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink);font-weight:700}
+.qz-o.ok{border-color:var(--accent);background:var(--accent);color:#fff;font-weight:700}
+.qz-o.no{border-color:var(--warn);background:var(--warn-soft);color:var(--warn);font-weight:700}
+.qz-exp{
+  display:none;margin:11px 0 0 35px;font-size:13.5px;line-height:1.75;
+  background:var(--surface2);padding:12px 16px;border-radius:var(--r-sm);color:var(--ink2);
+}
+.qz-exp.on{display:block}
+.qz-exp b{color:var(--ink)}
+.qz-foot{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.qz-score{font-size:14px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);padding:8px 16px;border-radius:99px;display:none}
+.qz-score.on{display:inline-block}
+.qz-score.bad{background:var(--warn-soft);color:var(--warn)}
+
+/* ---------- Certificate ---------- */
+.cert{
+  border:2px solid var(--accent);border-radius:var(--r);background:var(--accent-soft);
+  padding:36px 32px;text-align:center;margin:26px 0;
+}
+.cert-ico{font-size:34px;margin-bottom:10px}
+.cert h3{font-size:22px;color:var(--accent-ink);margin-bottom:10px}
+.cert p{font-size:14.5px;color:var(--accent-ink);opacity:.9;margin-bottom:6px}
+.cert-stats{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.cert-stats div{font-size:12px;color:var(--accent-ink);opacity:.8}
+.cert-stats b{display:block;font-size:21px;font-weight:800;opacity:1}
+
+@media (max-width:960px){
+  .hero-hours{gap:10px} .hh-sep{display:none}
+  .qz-opts,.qz-exp{margin-left:0}
+  .syl-row{flex-wrap:wrap}
+}
+@media print{.sidebar,.topbar,.timer,.timer-fab{display:none}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <button class="burger" onclick="toggleNav()" aria-label="選單">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <div style="flex:1"><b style="font-size:15px">鬆開 · 伸展教室</b></div>
+  <div id="mProg" style="font-size:12px;color:var(--muted)"></div>
+</div>
+
+<div class="scrim" id="scrim" onclick="toggleNav()"></div>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-row">
+        <div class="logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="4.5" r="2.2"/><path d="M12 7v6M12 13l-4 6M12 13l4 6M6 10h12"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">鬆開</div>
+          <div class="brand-tag">STRETCH ACADEMY</div>
+        </div>
+      </div>
+      <span class="free-pill">完全免費 · 8 章完整課程</span>
+    </div>
+
+    <div class="prog-box">
+      <div class="prog-top"><span>學習進度</span><b id="pTxt">0 / 8 章</b></div>
+      <div class="prog-track"><div class="prog-fill" id="pFill"></div></div>
+      <div id="pMins" style="font-size:11px;color:var(--muted);margin-top:7px"></div>
+    </div>
+
+    <nav class="nav" id="navList"></nav>
+
+    <div class="side-foot">
+      <button class="mini-btn" onclick="toggleTheme()" id="themeBtn">🌙 深色</button>
+      <button class="mini-btn" onclick="resetProgress()">重設進度</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="wrap" id="view"></div>
+  </main>
+</div>
+
+<button class="timer-fab" id="fab" onclick="openTimer()" aria-label="計時器">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
+</button>
+
+<div class="timer" id="timer">
+  <button class="timer-x" onclick="closeTimer()">×</button>
+  <div class="timer-lab">伸展計時器</div>
+  <div class="timer-name" id="tName">選一個動作開始</div>
+  <div class="ring">
+    <svg viewBox="0 0 132 132">
+      <circle class="bgc" cx="66" cy="66" r="58"/>
+      <circle class="fgc" id="tArc" cx="66" cy="66" r="58" stroke-dasharray="364.4" stroke-dashoffset="0"/>
+    </svg>
+    <div class="ring-n" id="tNum">30</div>
+  </div>
+  <div class="timer-ctl">
+    <button class="tc pri" id="tPlay" onclick="toggleTimer()">開始</button>
+    <button class="tc" onclick="resetTimer()">重來</button>
+  </div>
+  <div class="timer-presets" id="tPresets"></div>
+</div>
+
+<script>
+/* ============ 課程資料 ============ */
+const CH = [
+{
+ id:"ch1", n:1, title:"伸展的科學：你到底在拉什麼？", sub:"原理 · 破解迷思", dur:"閱讀約 12 分鐘",
+ tagline:"在開始拉之前，先搞懂身體發生了什麼事。這一章會顛覆你三個從小到大被教的觀念。",
+ obj:[
+  "分清楚「柔軟度」與「活動度」——為什麼只拉筋不練力，等於有範圍卻沒控制",
+  "理解伸展變鬆的真正機制：不是肌肉被拉長，而是神經願意讓你走更遠",
+  "認識靜態、動態、PNF 三種伸展的適用時機",
+  "看懂 2025 年國際專家共識：伸展有效的、無效的、以及被誇大的部分"
+ ],
+ html:`
+ <h3>一、柔軟度不等於活動度</h3>
+ <p>這是整套課程最重要的一個區別，卻幾乎沒有人在健身房裡跟你講清楚。</p>
+ <p><strong>柔軟度（Flexibility）</strong>是「被動」的：別人幫你把腿抬高、或你靠地心引力壓下去，關節能到達的最大角度。<strong>活動度（Mobility）</strong>是「主動」的：你自己用肌肉的力量，能把關節控制到的角度。</p>
+ <p>兩者的落差，就是你身體的<strong>危險地帶</strong>。如果你能被動劈腿到 170 度，卻只能主動抬腿到 60 度，那中間那 110 度是沒有肌肉保護的空白區——一旦意外跌進那個範圍（滑倒、跨過障礙物、抱小孩轉身），受傷風險反而更高。</p>
+ <div class="note gold">
+  <div class="note-t">課程核心立場</div>
+  <p>這門課不會只教你拉筋。每一章的伸展動作後面，都會附上一到兩個<strong>對應的肌力動作</strong>。伸展負責「打開空間」，肌力負責「守住空間」。只做前者，你會一直拉、一直緊、一直拉，永遠在原地。</p>
+ </div>
+
+ <h3>二、你變鬆了，但肌肉沒有變長</h3>
+ <p>大部分人以為伸展像拉橡皮筋：拉久了，肌肉就被拉長。實際上，短期內（幾週以內）你感受到的「變鬆」，主要來自兩個機制：</p>
+ <ol>
+  <li><strong>伸展耐受度（Stretch Tolerance）提升</strong>——你的神經系統對「被拉扯」這件事的警戒程度下降了。同樣的角度，以前身體判定為威脅、反射性收縮抵抗；現在它願意放行。你的活動範圍變大，是因為<em>大腦允許</em>了，不是組織變了。</li>
+  <li><strong>黏彈性（Viscoelasticity）暫時改變</strong>——組織在持續受力下會有短暫的變形，但這個效果在 10 到 30 分鐘內就會消退。這就是為什麼你今天拉完很鬆，明天早上又覺得緊。</li>
+ </ol>
+ <p>真正的結構性改變（肌節數量增加、肌腱剛性下降）需要<strong>數週以上、規律且足量</strong>的刺激。這也解釋了一件很多人卡關的事：<strong>偶爾拉一次沒有用。</strong>拉筋不是「治療」，是「習慣」。</p>
+
+ <h3>三、三種伸展，三種用途</h3>
+ <div class="tbl-scroll"><table class="tbl">
+  <tr><th style="width:22%">類型</th><th style="width:30%">怎麼做</th><th>什麼時候用</th></tr>
+  <tr><td><b>靜態伸展</b><br>Static</td><td>到達有感位置後<b>停住不動</b>，維持 20–60 秒</td><td>運動後、睡前、專門的柔軟度訓練日。<b>長期增加活動度最有效的方式。</b></td></tr>
+  <tr><td><b>動態伸展</b><br>Dynamic</td><td>在活動範圍內<b>反覆有控制地移動</b>，不停留（如抬腿走、手臂繞環）</td><td>運動前暖身、久坐後起身、早上起床。<b>不會降低肌力表現。</b></td></tr>
+  <tr><td><b>PNF</b><br>本體感覺神經肌肉促進術</td><td>先靜態拉到底 → 該肌肉<b>用力抵抗 5–10 秒</b> → 放鬆後再拉更深</td><td>柔軟度卡關時的突破工具。效果好但強度高，建議中階以上使用。</td></tr>
+ </table></div>
+ <p><strong>彈震式伸展（Ballistic）</strong>——就是你國小體育課「一二三四」用力上下彈壓腿的那種——本課程<strong>不建議一般人使用</strong>。快速反覆的衝擊容易觸發牽張反射，讓肌肉反而收得更緊，且拉傷風險較高。</p>
+
+ <h3>四、國際專家共識怎麼說</h3>
+ <p>2025 年，一群國際伸展研究學者透過德爾菲法（Delphi）達成了一份共識聲明，回答了「伸展到底有沒有用」這個吵了幾十年的問題。以下是重點，其中有幾條可能會讓你意外：</p>
+ <div class="myth">
+  <div class="myth-c"><div class="myth-h">常見說法</div><p>拉筋可以預防運動傷害</p></div>
+  <div class="myth-c f"><div class="myth-h">共識結論</div><p>專家小組<b>不建議</b>把伸展當作預防傷害的手段。肌力訓練、穩定度與姿勢控制的預防效果明顯更強。</p></div>
+ </div>
+ <div class="myth">
+  <div class="myth-c"><div class="myth-h">常見說法</div><p>運動後拉筋可以減少隔天的鐵腿（DOMS）</p></div>
+  <div class="myth-c f"><div class="myth-h">共識結論</div><p><b>不建議</b>為了恢復或減少痠痛而伸展——證據不支持。但如果你「拉了心情比較好」，那是合理的個人偏好。</p></div>
+ </div>
+ <div class="myth">
+  <div class="myth-c"><div class="myth-h">常見說法</div><p>拉筋可以矯正駝背圓肩</p></div>
+  <div class="myth-c f"><div class="myth-h">共識結論</div><p>單靠伸展<b>無法</b>改變姿勢。必須同時<b>強化背側的無力肌群</b>才有效——這正是本課程每章都配肌力動作的原因。</p></div>
+ </div>
+ <div class="myth">
+  <div class="myth-c"><div class="myth-h">常見說法</div><p>運動前要先好好拉筋</p></div>
+  <div class="myth-c f"><div class="myth-h">共識結論</div><p>運動前<b>避免對主動肌做超過 60 秒的長時間靜態伸展</b>，會短暫降低最大力量與爆發力。短時間靜態、動態伸展或滾筒放鬆則沒有負面影響。</p></div>
+ </div>
+
+ <h4>那伸展到底有什麼用？</h4>
+ <p>共識也給了明確的肯定答案：</p>
+ <ul>
+  <li><strong>增加活動範圍</strong>——這是伸展最確定、證據最強的效果。想立刻讓關節鬆一點：<strong>2 組 × 5–30 秒</strong>就有感。想長期真的變柔軟：<strong>靜態或 PNF，每個肌群每次累積 30–120 秒，每週次數越多越好。</strong></li>
+  <li><strong>降低肌肉肌腱僵硬感</strong>——需要較長時間（每個肌群 4 分鐘以上）。</li>
+  <li><strong>意外的心血管好處</strong>——長時間靜態伸展（每肌群 15 分鐘、每週 5 天、持續 4 週以上）被觀察到能降低動脈硬度、改善血管內皮功能。對於因故無法從事一般運動的人，這是一個有價值的替代選項。</li>
+  <li><strong>心理與行為價值</strong>——對久坐族來說，伸展最實際的價值往往不在生理，而在於它給了你一個「離開椅子、換個姿勢」的具體理由。這件事本身就有意義。</li>
+ </ul>
+ <div class="note">
+  <div class="note-t">這一章的一句話總結</div>
+  <p>伸展是很好的<b>活動度工具</b>，不是萬能藥。它增加你的可動範圍、減少僵硬、讓你有藉口起身活動——但它不會取代肌力訓練，不會預防受傷，也不會自己把你的姿勢矯正回來。</p>
+ </div>`,
+ videos:[
+  {id:"nggK8vrHT6s",t:"[運動不科學分享] 什麼是柔軟度? 什麼又是活動度?",ch:"動就對了! Just move!",why:"搭配本章第一節看，把兩個概念徹底分清楚。",lv:"觀念"},
+  {id:"qykv19d68fY",t:"訓練前暖身及伸展是好主意嗎？(讓你出乎意料！)",ch:"KosmoFit",why:"用研究數據破解「運動前一定要拉筋」的迷思。",lv:"觀念"},
+  {id:"Te38mGf4rVk",t:"讓專業物理治療師教你，訓練後如何正確伸展放鬆？ ft. 三個字SunGuts",ch:"CYFIT 兆忻",why:"物理治療師角度談伸展的時機與作用機轉。",lv:"觀念"},
+  {id:"9uBkydCYOKE",t:"拉筋的好處、拉筋的壞處，為什麼拉筋可以放鬆肌肉？",ch:"健康小百科",why:"補充教材：伸展的利與弊一次講完。",lv:"延伸"}
+ ],
+ moves:[]
+},
+
+{
+ id:"ch2", n:2, title:"安全準則：呼吸、強度與紅線", sub:"開始前必讀", dur:"閱讀約 10 分鐘",
+ tagline:"伸展受傷的人，幾乎都栽在同一件事上——把「痛」當成「有效」。這一章教你怎麼分辨。",
+ obj:[
+  "用 0–10 強度量表找到「有效但安全」的甜蜜點：4 到 6 分",
+  "學會伸展時的呼吸節奏，以及為什麼憋氣會讓你拉不開",
+  "分辨「緊繃酸脹」與「麻電刺痛」——後者是立刻停止的訊號",
+  "認識三個高風險動作與五種暫時不該伸展的狀況",
+  "做完三項基準測試，記錄你的起點"
+ ],
+ html:`
+ <h3>一、強度量表：找到 4 到 6 分</h3>
+ <p>請把伸展的感受想成一個 0 到 10 的刻度：</p>
+ <div class="tbl-scroll"><table class="tbl">
+  <tr><th style="width:16%">強度</th><th style="width:34%">感覺</th><th>判讀</th></tr>
+  <tr><td><b>0–3</b></td><td>幾乎沒感覺，只是換個姿勢</td><td>太輕，不足以產生適應。把角度再加一點。</td></tr>
+  <tr><td style="color:var(--accent);font-weight:800">4–6</td><td>明顯的緊繃拉扯感，但你可以正常說話、正常呼吸，表情放鬆</td><td><b>目標區間。</b>所有靜態伸展都應該待在這裡。</td></tr>
+  <tr><td><b>7–8</b></td><td>開始咬牙、憋氣、肩膀聳起、身體發抖</td><td>過頭了。神經系統會啟動保護性收縮，你越用力拉，肌肉抵抗越強。</td></tr>
+  <tr><td style="color:var(--warn);font-weight:800">9–10</td><td>尖銳的痛、想立刻逃離</td><td>危險。立即退出。</td></tr>
+ </table></div>
+ <p>這裡有個違反直覺的重點：<strong>拉得越痛，效果不會越好，反而更差。</strong>因為伸展的短期效果來自「神經願意放行」，而痛覺會讓神經做出完全相反的決定——它會收緊肌肉來保護你。溫和而持久，永遠贏過用力而短暫。</p>
+
+ <h3>二、呼吸：伸展的隱形開關</h3>
+ <p>幾乎每個初學者在進入伸展的瞬間都會做同一件事：<strong>憋氣</strong>。而憋氣會啟動交感神經（戰或逃反應），讓全身肌肉張力上升——你正在做一件跟你的目標完全相反的事。</p>
+ <h4>基本節奏</h4>
+ <ol>
+  <li>進入姿勢前，先<strong>鼻子吸氣 4 秒</strong>，讓肋骨往兩側撐開（不是聳肩）。</li>
+  <li><strong>嘴巴吐氣 6 秒</strong>，在吐氣的過程中，慢慢加深伸展的角度。</li>
+  <li>停在該處，維持<strong>緩慢平穩的呼吸</strong>，每一次吐氣時想像該部位「再融化一點」。</li>
+  <li>整個過程中，肩膀、下巴、眉頭都應該是鬆的。<strong>如果你的臉是緊的，你的肌肉就是緊的。</strong></li>
+ </ol>
+ <div class="note">
+  <div class="note-t">實用檢查法</div>
+  <p>伸展到定位後，試著<b>大聲數到十</b>。如果你能用平穩的聲音數完，強度是對的。如果聲音斷斷續續、或你必須先深吸一口氣才能開口，你拉得太用力了。</p>
+ </div>
+
+ <h3>三、緊 vs 麻：兩種完全不同的訊號</h3>
+ <div class="mus">
+  <div class="mus-c weak">
+   <div class="mus-h"><span class="dot"></span>正常，可以繼續</div>
+   <ul>
+    <li>緊繃感、拉扯感<i>集中在肌肉的中段或肌腹</i></li>
+    <li>酸脹、溫熱<i>範圍瀰漫、說不出精確的一個點</i></li>
+    <li>放鬆後感覺立刻消失<i>沒有殘留</i></li>
+   </ul>
+  </div>
+  <div class="mus-c tight">
+   <div class="mus-h"><span class="dot"></span>停止，這不是伸展</div>
+   <ul>
+    <li>麻、電、刺、灼熱<i>典型的神經被激惹</i></li>
+    <li>沿著肢體「跑」下去<i>例如從臀部一路竄到小腿</i></li>
+    <li>關節內部的深層尖銳痛<i>不是肌肉，是關節結構</i></li>
+    <li>結束後仍持續超過數分鐘<i>組織受到刺激的訊號</i></li>
+   </ul>
+  </div>
+ </div>
+
+ <h3>四、三個高風險動作（請直接刪除）</h3>
+ <ul>
+  <li><strong>快速甩頭、大幅度繞頸一圈</strong>——頸椎在極度後仰加旋轉的位置時，椎動脈與小面關節承受最大壓力。改成「四個方向分開做、慢慢停留」。</li>
+  <li><strong>彈震式壓腿（一二三四用力彈）</strong>——反覆衝擊會觸發牽張反射，肌肉越彈越緊，且是拉傷的常見原因。改成靜態停留。</li>
+  <li><strong>暴力扭腰、靠慣性甩身體轉</strong>——腰椎的旋轉活動度天生就很小（整段腰椎加起來約 5–13 度），該旋轉的是胸椎和髖。用力扭腰只是在磨腰椎。</li>
+ </ul>
+
+ <h3>五、什麼時候不要伸展</h3>
+ <div class="note warn">
+  <div class="note-t">暫停訊號</div>
+  <ul>
+   <li><strong>急性拉傷或發炎的 48–72 小時內</strong>——組織正在修復，此時拉扯會延長恢復期。</li>
+   <li><strong>關節不穩定、習慣性脫臼、剛拆石膏</strong>——你需要的是穩定訓練，不是更多活動度。</li>
+   <li><strong>嚴重骨質疏鬆</strong>——避免大角度的脊椎前彎與扭轉，壓迫性骨折風險較高。</li>
+   <li><strong>出現往肢體遠端延伸的麻或無力</strong>——可能涉及神經根，請先就醫評估，不要自行「拉開它」。</li>
+   <li><strong>懷孕中後期</strong>——鬆弛素使韌帶變鬆，很容易在不知不覺中拉過頭，請降低強度並避免仰躺過久。</li>
+  </ul>
+  <p style="margin-top:10px"><b>本課程是衛教與運動指導，不是醫療診斷。</b>若你有持續超過兩週的疼痛、曾經受傷開刀、或有上述任一狀況，請先諮詢醫師或物理治療師。</p>
+ </div>
+
+ <h3>六、冷身體不要直接靜態拉</h3>
+ <p>剛從床上或椅子上起來，組織溫度低、黏滯性高，直接進入大角度靜態伸展，感受會更痛而效果更差。<strong>先花 3–5 分鐘做點會讓你微微發熱的動作</strong>（原地踏步、擺臂、深蹲空氣椅、爬一層樓梯），再開始靜態伸展。這一步只要 3 分鐘，卻能明顯改變你的體感。</p>`,
+ videos:[
+  {id:"3_Uydle_b8Y",t:"拉筋伸展別亂做！轉脖子超傷頸椎、扭腰放鬆竟讓腰椎受傷！物理治療師教 4 招",ch:"健康2.0",why:"對照本章第四節，看危險動作的實際示範與替代方案。",lv:"必看"},
+  {id:"aU86wIpmgz0",t:"所有運動的基礎！呼吸法如何穩定核心、改善腰痛，治療師教你呼吸基本功",ch:"啾c物理治療師",why:"跟著練呼吸，這會是你整套課程的底層技術。",lv:"必看"},
+  {id:"ZMrfXev-2iA",t:"健身前該怎麼暖身｜靜態伸展、拉筋、動態暖身、筋膜放鬆、跑步都幾？",ch:"林昀昱 x 大腦優先教練學院",why:"暖身順序怎麼排，靜態與動態各放哪裡。",lv:"觀念"},
+  {id:"JEOdP2C5304",t:"正確不傷身的熱身與伸展方式【運動醫學系列 EP5】",ch:"黃瑽寧醫師健康講堂",why:"醫師觀點補充強度拿捏與安全界線。",lv:"延伸"}
+ ],
+ moves:[],
+ extra:"st"
+},
+
+{
+ id:"ch3", n:3, title:"頸部與肩膀：拆解上交叉症候群", sub:"分區教學 · 部位一", dur:"練習約 12 分鐘",
+ tagline:"低頭滑手機時，頸椎承受的負荷可達 20 公斤以上。你的斜方肌不是在偷懶，是在幫你的頭「吊鋼索」。",
+ obj:[
+  "理解上交叉症候群的緊／弱肌群配置，知道問題不只是「肩膀緊」",
+  "掌握 6 個關鍵動作：上斜方肌、提肩胛肌、胸鎖乳突肌、枕下肌的正確伸展手法",
+  "學會收下巴（Chin Tuck）——最重要卻最常被做錯的頸部肌力動作",
+  "建立辦公室每小時 60 秒的微伸展習慣"
+ ],
+ html:`
+ <h3>為什麼叫「交叉」？</h3>
+ <p>當你長時間頭往前伸、肩膀往前捲，身體會發展出一組固定的肌肉失衡模式。把「過度緊繃」的肌群連成一線、「被拉長變弱」的肌群連成另一線，這兩條線在側面看剛好交叉——這就是<strong>上交叉症候群（Upper Crossed Syndrome）</strong>名稱的由來。</p>
+ <div class="mus">
+  <div class="mus-c tight">
+   <div class="mus-h"><span class="dot"></span>過緊 · 需要伸展放鬆</div>
+   <ul>
+    <li>上斜方肌<i>聳肩、按下去最酸的那條</i></li>
+    <li>提肩胛肌<i>肩胛骨內上角，轉頭卡卡的元凶</i></li>
+    <li>胸鎖乳突肌<i>脖子前外側，頭前傾時過勞</i></li>
+    <li>枕下肌群<i>後腦勺底部，緊張性頭痛的來源</i></li>
+    <li>胸大肌 / 胸小肌<i>把肩膀往前捲的主嫌，第 4 章處理</i></li>
+   </ul>
+  </div>
+  <div class="mus-c weak">
+   <div class="mus-h"><span class="dot"></span>無力 · 需要肌力訓練</div>
+   <ul>
+    <li>深層頸屈肌<i>頭夾肌深處，負責把頭「收」回來</i></li>
+    <li>中、下斜方肌<i>把肩胛骨往下往內拉住</i></li>
+    <li>菱形肌<i>肩胛骨後收</i></li>
+    <li>前鋸肌<i>肩胛骨貼牆的穩定器</i></li>
+   </ul>
+  </div>
+ </div>
+ <div class="note gold">
+  <div class="note-t">最關鍵的一句話</div>
+  <p>很多人肩頸痠痛拉了十年沒好，是因為他們只做了左邊那一欄。<b>上斜方肌之所以緊，往往是因為深層頸屈肌與下斜方肌太弱，它必須加班代償。</b>你把加班的員工按摩放鬆，卻沒有補人手，明天他還是得加班。</p>
+ </div>
+
+ <h3>本章 6 個動作</h3>
+ <p>前四個是伸展，後兩個是肌力。<strong>請不要跳過後兩個。</strong>每個伸展維持 30 秒、左右各 2 組。</p>`,
+ moves:[
+  {n:"上斜方肌伸展",target:"上斜方肌",dur:"30 秒 × 左右各 2 組",breath:"吐氣時加深角度",
+   steps:["坐正，左手繞到背後抓住椅子邊緣或坐在左手掌上——這一步是為了固定左肩，不讓它跟著跑。","右手掌繞過頭頂，輕輕扶在左耳上方。","頭往右邊倒，耳朵靠向右肩。<b>不要用手硬壓</b>，手只是提供輕微的引導重量。","感受左側頸部到肩膀上緣的拉扯。維持 30 秒，換邊。"],
+   errs:["用手大力往下扳頭——頸椎不需要那麼大的力","右肩跟著聳起來——這樣等於沒拉到","頭同時往前低下去——那會變成拉到不同的肌肉"],
+   lv:{easy:"不用手，單純把頭往側邊倒，靠地心引力即可。",std:"如上述標準流程，被固定側的手抓椅子。",adv:"在標準姿勢下，用被拉側的肩膀輕輕往上頂 5 秒（對抗），再放鬆拉深——這是 PNF 手法。"},
+   tip:"這個動作在辦公室椅子上就能做，是本課程投報率最高的動作之一。"},
+  {n:"提肩胛肌伸展",target:"提肩胛肌",dur:"30 秒 × 左右各 2 組",breath:"平穩鼻吸口吐",
+   steps:["坐正，左手抓住椅子邊緣固定左肩。","頭先往右轉約 45 度（像要看右前方的地板）。","保持這個轉向，再把下巴往腋下方向低下去。","右手輕放在後腦勺，加一點點重量。感受左側肩胛骨內上角的拉扯。"],
+   errs:["只往前低頭沒有先轉頭——那是拉到頸伸肌不是提肩胛肌","轉太多變成完全側面","肩膀聳起"],
+   lv:{easy:"轉頭 45 度後單純低頭，不加手的重量。",std:"如上述，加上手的輕微引導。",adv:"低頭到底後，被拉側的肩膀輕輕上聳對抗 5 秒，放鬆後再拉深，重複 3 次。"},
+   tip:"如果你轉頭時肩胛骨內側上緣會「卡一下」，這條肌肉通常就是元凶。"},
+  {n:"胸鎖乳突肌伸展",target:"胸鎖乳突肌",dur:"20 秒 × 左右各 2 組",breath:"避免憋氣，動作要慢",
+   steps:["坐正，先做一次收下巴（下巴微收，後頸拉長）。","頭往左側倒。","保持側倒，把臉慢慢轉向左上方（像要看左上角的天花板）。","感受右側脖子前外側那條斜斜的肌肉被拉開。停留 20 秒。"],
+   errs:["動作太快、幅度太大——這條肌肉附近有重要血管神經，一定要慢","做到後仰過度——這是本課程唯一需要一點後仰的動作，請只做到有感即可","有頭暈、眼花立刻停止"],
+   lv:{easy:"只做側倒，不加旋轉。",std:"側倒 + 轉向上方，20 秒。",adv:"加上同側手輕壓鎖骨往下固定（力道極輕）。"},
+   tip:"頭前傾姿勢會讓這條肌肉長期短縮，它也常常是「開車轉頭很卡」的原因。"},
+  {n:"枕下肌放鬆（點頭式）",target:"枕下肌群",dur:"10 次 × 2 組",breath:"低頭時吐氣",
+   steps:["坐正或仰躺。想像後腦勺與第一節頸椎之間有一個小小的鉸鏈。","<b>只用那個鉸鏈</b>做非常小幅度的點頭——下巴往喉嚨方向收 1 到 2 公分，其他頸椎完全不動。","停 3 秒，回到中立。重複 10 次。","做對的話，你會感覺後腦勺正下方有溫熱酸脹感。"],
+   errs:["整個頸椎跟著往前彎——這是最常見的錯誤，幅度一定要小到「別人看不太出來」","下巴用力往胸口壓","閉氣"],
+   lv:{easy:"仰躺在床上做，後腦勺有支撐比較容易找到感覺。",std:"坐姿執行，10 次 × 2 組。",adv:"背靠牆站，後腦勺輕貼牆面，用點頭的力量把後腦勺往牆上壓 5 秒。"},
+   tip:"長期低頭的人，枕下肌群持續處於縮短且過勞的狀態，這是<b>緊張性頭痛</b>最常見的肌肉來源之一。"},
+  {n:"收下巴等長訓練（肌力）",target:"深層頸屈肌",dur:"停 5 秒 × 10 次",breath:"全程正常呼吸，絕對不憋氣",
+   steps:["背靠牆站直，腳跟離牆約 5 公分，後腦勺盡量貼牆（貼不到不要硬凹，先讓上背貼好）。","下巴水平往後收，做出「雙下巴」——注意是<b>水平平移</b>，不是低頭。","把後腦勺輕輕往牆上推，維持 5 秒。","放鬆 3 秒，重複 10 次。"],
+   errs:["低頭代替後收——低頭時眼睛會往下看，正確動作眼睛應該保持水平","用力過猛——這是耐力訓練不是重訓，輕柔即可","下巴往前頂"],
+   lv:{easy:"仰躺，用後腦勺輕壓枕頭 5 秒。",std:"靠牆站姿，10 次。",adv:"離開牆面，兩手手指輕抵下巴給予阻力，做等長對抗 10 秒 × 8 次。"},
+   tip:"這是整章<b>最重要</b>的一個動作。深層頸屈肌是頸椎的「核心肌群」，它強了，上斜方肌才能真正下班。"},
+  {n:"W 字後收（肌力）",target:"中下斜方肌、菱形肌",dur:"12 次 × 2 組",breath:"後收時吐氣",
+   steps:["背靠牆站，手肘彎曲呈 W 字形貼在牆上（手肘約在肋骨高度）。","先做收下巴，讓後頸拉長。","把兩側肩胛骨<b>往下、往內</b>夾（想像把肩胛骨塞進後褲袋），手肘同時輕壓牆面。","停 3 秒，慢慢放鬆。重複 12 次。"],
+   errs:["聳肩——這是最常見的錯誤，肩膀要往「下」不是往「上」","過度挺腰讓下背離牆太多","只夾不下沉，變成純菱形肌用力"],
+   lv:{easy:"不靠牆，坐在椅子上單純做肩胛骨下沉後收。",std:"靠牆 W 字，12 次 × 2 組。",adv:"手持輕彈力帶做 Y-T-W 三個角度各 10 次。"},
+   tip:"配合第 4 章的胸肌伸展一起做，改善圓肩的效果會明顯很多。"}
+ ],
+ html2:`
+ <h3>辦公室 60 秒微伸展</h3>
+ <p>研究一致指出，<strong>頻率比單次長度更重要</strong>。與其一週去按摩一次，不如每天在辦公室做 6 次 60 秒。設一個每小時的提醒，做這三件事：</p>
+ <ol>
+  <li>收下巴 × 5 次（10 秒）</li>
+  <li>上斜方肌伸展 左右各 20 秒（40 秒）</li>
+  <li>肩胛骨後收下沉 × 5 次（10 秒）</li>
+ </ol>
+ <p>一小時一次，一天八次，一週下來就是 40 分鐘的頸部保養——而且分散在你最需要的時刻。</p>`,
+ videos:[
+  {id:"AWb8m3mvnnc",t:"《Hello健康來｜肩頸放鬆篇》治療師教你肩頸放鬆 5 招",ch:"Hello醫師",why:"本章主課：治療師完整帶做，先跟著做一次再回來看細節。",lv:"lv1"},
+  {id:"4jV4Hgccd6k",t:"辦公室肩頸痠痛必做！椅子拉筋運動：頸部筋膜放鬆篇",ch:"啾c物理治療師",why:"全程坐在椅子上，對應本章的辦公室 60 秒方案。",lv:"lv1"},
+  {id:"gkLzL9rr-bo",t:"肩頸痠痛自己救！頸部伸展操 告別頭痛、肩膀痛",ch:"健康2.0",why:"上斜方肌與提肩胛肌的單一動作細解。",lv:"lv1"},
+  {id:"jgHEepRQlGo",t:"上交叉症候群復健運動",ch:"衛生福利部彰化醫院",why:"公立醫院衛教版，完整對應本章的緊／弱肌群配置。",lv:"lv2"},
+  {id:"xcKCH00zSaU",t:"肩膀卡住舉不高？肩胛骨協調訓練讓肩頸痠痛、五十肩前期遠離你",ch:"啾c物理治療師",why:"進階延伸：伸展之後的肩胛骨控制訓練。",lv:"lv2"}
+ ]
+},
+
+{
+ id:"ch4", n:4, title:"胸椎與上背：解開駝背的關鍵", sub:"分區教學 · 部位二", dur:"練習約 12 分鐘",
+ tagline:"你以為駝背要靠「挺胸」矯正，但真正卡住的是胸椎——一段本來就該負責旋轉與後仰、卻被你坐到凍結的脊椎。",
+ obj:[
+  "理解胸椎僵硬如何同時製造肩頸痛與下背痛（上下都要幫它代償）",
+  "掌握胸大肌與胸小肌的差別，以及各自的正確伸展角度",
+  "學會開書式與椅背伸展，恢復胸椎的旋轉與後仰",
+  "用 Y-T-W 建立背側肌力，讓打開的胸廓「守得住」"
+ ],
+ html:`
+ <h3>胸椎：被夾在中間的受害者</h3>
+ <p>脊椎的分工很明確：<strong>頸椎要活動、胸椎要活動、腰椎要穩定。</strong>但久坐讓胸椎（連著肋骨的那 12 節）幾乎完全不動——它該有的後仰與旋轉能力逐漸消失。</p>
+ <p>問題是身體還是需要轉身、需要抬手拿高處的東西。胸椎不動，任務就往上下兩端外包：</p>
+ <ul>
+  <li><strong>往上外包</strong>：頸椎與肩關節被迫做超出設計的活動 → 肩頸痠痛、肩夾擠</li>
+  <li><strong>往下外包</strong>：腰椎被迫代償旋轉（但它整段只有約 5–13 度的旋轉能力）→ 下背痛</li>
+ </ul>
+ <p>所以，<strong>很多治不好的肩頸痛與下背痛，源頭其實在中間這一段</strong>。這也是為什麼本章排在頸肩之後、下背之前。</p>
+
+ <div class="mus">
+  <div class="mus-c tight">
+   <div class="mus-h"><span class="dot"></span>過緊 · 需要伸展放鬆</div>
+   <ul>
+    <li>胸大肌<i>把上臂往前拉的大片扇形肌</i></li>
+    <li>胸小肌<i>藏在胸大肌下方，把肩胛骨往前下扯</i></li>
+    <li>闊背肌<i>過緊會限制手臂舉高</i></li>
+    <li>前三角肌<i>長期打電腦的手臂前置姿勢</i></li>
+   </ul>
+  </div>
+  <div class="mus-c weak">
+   <div class="mus-h"><span class="dot"></span>無力 · 需要肌力訓練</div>
+   <ul>
+    <li>中、下斜方肌<i>肩胛骨的下拉與後收</i></li>
+    <li>菱形肌<i>肩胛骨內收</i></li>
+    <li>胸椎伸直肌群<i>把上背「立起來」的能力</i></li>
+   </ul>
+  </div>
+ </div>
+ <div class="note">
+  <div class="note-t">為什麼胸小肌這麼重要</div>
+  <p>胸小肌很小，卻直接連在肩胛骨的喙突上。它一緊，就把整片肩胛骨往前、往下扯——這就是「圓肩」的力學來源。你在鏡子裡看到的圓肩，多半不是胸大肌，是這條藏在底下的小肌肉。它也常壓迫到通往手臂的神經血管束，造成手麻。</p>
+ </div>`,
+ moves:[
+  {n:"門框胸大肌伸展（三高度）",target:"胸大肌上／中／下束",dur:"每個高度 30 秒 × 左右各 1 組",breath:"前傾時吐氣",
+   steps:["站在門框或牆角旁，前臂貼在門框上，手肘彎 90 度。","<b>低角度</b>：手肘約在腰的高度 → 拉到胸大肌上束。","<b>中角度</b>：手肘與肩同高 → 拉到胸大肌中束（最主要的位置）。","<b>高角度</b>：手肘高於肩膀 → 拉到胸大肌下束與胸小肌。","每個高度，身體慢慢往前並向另一側轉，感受胸前拉開，維持 30 秒。"],
+   errs:["只做一個高度——胸大肌纖維走向不同，三個高度拉到的是不同區塊","身體往前傾太多變成肩關節被硬扳","聳肩、下巴往前伸"],
+   lv:{easy:"雙手扶在門框兩側，身體輕輕往前走半步即可，強度較低。",std:"單邊三個高度依序做，各 30 秒。",adv:"前傾到底後，用手肘輕推門框（像要把門框推回去）維持 6 秒，放鬆後再前傾更多，重複 3 次。"},
+   tip:"這是全課程最推薦放在辦公室門口做的動作——上廁所回來順手拉 30 秒。"},
+  {n:"胸小肌伸展（牆角式）",target:"胸小肌",dur:"30 秒 × 左右各 2 組",breath:"深長吐氣，讓肋骨下沉",
+   steps:["面對牆角站立，單手手臂高舉，前臂貼牆，手肘角度大於 120 度（比胸大肌伸展更高）。","<b>關鍵</b>：同側肩膀主動往<b>後、往下</b>沉（肩胛骨往後褲袋方向）。","身體重心往前輕移，感受鎖骨下方深處的拉扯——不是胸口表面。","維持 30 秒，換邊。"],
+   errs:["肩膀往前聳——那樣胸小肌反而縮短了，完全白做","角度太低變成拉胸大肌","感覺跑到手臂前側（那是二頭肌長頭）"],
+   lv:{easy:"坐在椅子上，雙手在背後互扣，肩胛骨後夾下沉，維持 20 秒。",std:"牆角高角度伸展，30 秒 × 2 組。",adv:"趴姿：手臂外展 90 度手掌朝下，同側身體慢慢往上翻，用體重加壓 30 秒。"},
+   tip:"如果你的手在伸展時開始發麻，代表角度太大壓到了神經束——把手放低一點。"},
+  {n:"椅背胸椎伸展",target:"胸椎伸直活動度",dur:"呼吸 5 次 × 3 組",breath:"吸氣預備，吐氣時往後仰",
+   steps:["坐在有椅背的椅子上（椅背高度最好在肩胛骨下緣附近）。","雙手交扣抱住後腦勺，手肘朝前。","<b>先收下巴</b>，穩住頸椎。","以椅背為支點，讓<b>上背</b>往後仰過去——注意是上背，不是腰。腰要保持穩定。","在後仰的位置停留 5 個呼吸，回正。重複 3 組。"],
+   errs:["用腰去後仰——如果你感覺下背有壓力，代表活動發生在錯的地方","頭往後掉","屁股離開椅面"],
+   lv:{easy:"坐姿雙手扶膝，只做上背輕微後仰即可。",std:"椅背支點後仰，5 個呼吸 × 3 組。",adv:"用瑜伽滾筒橫放在地板上，躺上去讓滾筒卡在胸椎中段，雙手抱頭做後仰，滾筒每次往上移一節。"},
+   tip:"在辦公室，這是唯一一個能直接對抗「一整天彎腰坐姿」的動作。每兩小時做一次。"},
+  {n:"開書式胸椎旋轉",target:"胸椎旋轉活動度",dur:"8 次 × 左右各 2 組",breath:"打開時長吐氣",
+   steps:["側躺，雙膝彎曲 90 度疊在一起，膝蓋下方可墊枕頭（枕頭是為了固定骨盆，很重要）。","雙手往前伸直併攏，手掌相對。","上方那隻手畫一個大圓——從前方經過頭頂往後打開，眼睛跟著手走。","打開到極限時<b>停 3 秒深呼吸</b>，再慢慢畫回來。重複 8 次。"],
+   errs:["骨盆跟著轉過去——膝蓋一定要疊好不動，否則轉的是腰不是胸椎","手打開時肩膀離地——沒關係，打不到地板是正常的，不要硬壓","動作太快"],
+   lv:{easy:"坐在椅子上，雙手交叉抱胸，單純做上半身左右轉，骨盆不動。",std:"側躺開書式，8 次 × 左右各 2 組。",adv:"打開到底時，用上方手臂往地板方向沉 5 秒再回，加入等長對抗。"},
+   tip:"這是恢復胸椎旋轉<b>最安全也最有效</b>的動作。做完通常會馬上感覺轉身變順、深呼吸變深。"},
+  {n:"闊背肌伸展",target:"闊背肌",dur:"30 秒 × 左右各 2 組",breath:"吐氣時往側邊延伸",
+   steps:["雙手扶在桌緣或門框上，往後退幾步，臀部往後推，形成上半身接近水平的姿勢。","<b>單邊版本</b>：只用一手扶，另一手扶在同側大腿，身體往扶手的反方向側彎並輕微旋轉。","感受從腋下一路延伸到腰側的長條拉扯。","維持 30 秒，換邊。"],
+   errs:["聳肩——肩膀要往遠離耳朵的方向推","下背塌陷過度","膝蓋鎖死"],
+   lv:{easy:"站姿單手扶牆，身體往側邊倒即可。",std:"桌緣後退版本，30 秒 × 左右各 2 組。",adv:"跪姿：雙手扶在瑜伽球或椅面上，臀部坐向腳跟，胸口往地板沉，再往單側偏移加深。"},
+   tip:"闊背肌太緊的人，手舉高時腰會不自覺往前凸——這就是「代償」的視覺化。"},
+  {n:"Y-T-W 背側肌力",target:"下斜方肌、中斜方肌、菱形肌",dur:"每個字母 10 次 × 2 組",breath:"抬起時吐氣",
+   steps:["趴在床上或地板上（進階可趴在斜板/瑜伽球上），額頭輕靠毛巾。","<b>Y</b>：雙手往斜前上方伸直（像舉起的 Y），拇指朝上，把手臂抬離地面，停 2 秒。× 10","<b>T</b>：雙手往兩側平舉（T 字），拇指朝上，抬起停 2 秒。× 10","<b>W</b>：手肘彎曲夾在身側（W 字），肩胛骨往下往內夾，抬起停 2 秒。× 10","全程<b>收下巴、頭不要抬起來</b>。"],
+   errs:["用力抬頭導致頸椎後仰","聳肩——尤其在 Y 的動作，很容易變成用上斜方肌","下背過度用力挺起來"],
+   lv:{easy:"站姿靠牆做，手貼牆滑動即可，不需趴姿。",std:"趴姿徒手，每個字母 10 次 × 2 組。",adv:"手持 0.5–1 公斤的水瓶或啞鈴，動作放慢至 3 秒上、3 秒下。"},
+   tip:"沒有這個動作，前面所有的胸肌伸展效果都會在三小時後歸零。<b>拉開之後必須有東西守住。</b>"}
+ ],
+ html2:`
+ <h3>一個殘酷但重要的提醒</h3>
+ <div class="note warn">
+  <div class="note-t">伸展無法單獨改變姿勢</div>
+  <p>2025 年的國際專家共識明確指出：<b>單靠伸展無法改善姿勢，必須搭配背側無力肌群的肌力訓練。</b></p>
+  <p>換句話說，如果你只做這一章的前五個動作、跳過 Y-T-W，你會得到「短暫的舒服」但不會得到「姿勢改變」。胸肌被拉開了，卻沒有任何力量把肩胛骨拉回正確位置，重力和習慣會在幾小時內把你捲回去。</p>
+ </div>`,
+ videos:[
+  {id:"m_gV2Y6-JxI",t:"趕走寒背！4 個胸椎伸展的運動，提升胸椎活動度",ch:"Together Physio 骨專科物理治療",why:"本章主課：物理治療師示範胸椎活動度四招。",lv:"lv2"},
+  {id:"QMxRXMTK-34",t:"「胸小肌」伸展運動——圓肩駝背的隱藏元凶",ch:"全人物理治療所",why:"對應本章動作 2，胸小肌的精準伸展細解。",lv:"lv1"},
+  {id:"iSIN98HKv0c",t:"上班族必看！5 個簡單動作活化肩胛骨，改善駝背與上背疲勞",ch:"COREFLOW 自在動",why:"辦公室可做版本，肩胛骨活化。",lv:"lv1"},
+  {id:"Wh6Y-pKM7rA",t:"知識到姿勢——旋轉胸椎伸展、放鬆胸椎",ch:"蜂運動",why:"對應開書式，補足胸椎旋轉的動作細節。",lv:"lv2"},
+  {id:"8PHI73BHETk",t:"【治療師說給你聽】6 週改善駝背圓肩，從裡到外調整姿勢",ch:"物理治療師 Nick",why:"章節總結：把伸展與肌力整合成 6 週計畫。",lv:"lv2"}
+ ]
+},
+
+{
+ id:"ch5", n:5, title:"下背與軀幹：腰痛的真相", sub:"分區教學 · 部位三", dur:"練習約 12 分鐘",
+ tagline:"這一章最重要的觀念只有一句：大部分的下背痛，不是因為腰太緊，而是因為腰動得太多、髖和胸椎動得太少。",
+ obj:[
+  "翻轉「腰痛就要拉腰」的直覺，理解「關節逐節交替」的身體邏輯",
+  "掌握貓牛式、抱膝、躺姿旋轉、腰方肌側彎四個核心放鬆動作",
+  "認識腰方肌——那條你按不到、卻常常是元凶的深層肌肉",
+  "學會死蟲式，建立能真正保護腰椎的深層核心穩定"
+ ],
+ html:`
+ <h3>關節逐節交替：身體的設計圖</h3>
+ <p>從腳踝往上看，人體的關節其實是「活動 → 穩定 → 活動 → 穩定」交替排列的：</p>
+ <div class="tbl-scroll"><table class="tbl">
+  <tr><th>部位</th><th style="width:26%">主要任務</th><th>失能時發生什麼</th></tr>
+  <tr><td>足踝</td><td style="color:var(--accent);font-weight:700">活動</td><td>踝不動 → 膝蓋代償扭轉</td></tr>
+  <tr><td>膝蓋</td><td style="color:var(--warn);font-weight:700">穩定</td><td>膝不穩 → 髖與踝出問題</td></tr>
+  <tr><td><b>髖關節</b></td><td style="color:var(--accent);font-weight:700">活動</td><td><b>髖不動 → 腰椎代償 → 下背痛</b></td></tr>
+  <tr><td><b>腰椎</b></td><td style="color:var(--warn);font-weight:700">穩定</td><td><b>腰太動 → 椎間盤與小面關節磨損</b></td></tr>
+  <tr><td><b>胸椎</b></td><td style="color:var(--accent);font-weight:700">活動</td><td><b>胸椎不動 → 腰椎代償旋轉</b></td></tr>
+  <tr><td>頸椎</td><td>活動 + 深層穩定</td><td>深層無力 → 上斜方肌代償</td></tr>
+ </table></div>
+ <p>看出來了嗎？<strong>腰椎被夾在「該活動的髖」與「該活動的胸椎」中間，而它自己的職責是穩定。</strong>當上下兩個活動關節罷工，腰椎就得替它們加班——它被迫做它不擅長也不安全的旋轉和大幅度彎曲。</p>
+ <div class="note gold">
+  <div class="note-t">這句話請記住</div>
+  <p>下背痛的<b>治療</b>常常在腰，但下背痛的<b>原因</b>常常不在腰。所以第 4 章（胸椎）與第 6 章（髖）其實是這一章的「上下游治療」。如果你只想做一章，請不要只做這一章。</p>
+ </div>
+
+ <div class="mus">
+  <div class="mus-c tight">
+   <div class="mus-h"><span class="dot"></span>過緊 · 需要放鬆</div>
+   <ul>
+    <li>腰方肌 QL<i>連接骨盆與最下面一根肋骨的深層肌</i></li>
+    <li>豎脊肌<i>脊椎兩側的長條肌，久坐時持續緊繃</i></li>
+    <li>髂腰肌<i>第 6 章主角，但它直接連在腰椎上</i></li>
+    <li>梨狀肌<i>第 6 章處理</i></li>
+   </ul>
+  </div>
+  <div class="mus-c weak">
+   <div class="mus-h"><span class="dot"></span>無力 · 需要訓練</div>
+   <ul>
+    <li>腹橫肌<i>身體的天然護腰</i></li>
+    <li>多裂肌<i>腰椎逐節的微調穩定器</i></li>
+    <li>臀大肌<i>久坐族的「失憶」肌肉</i></li>
+    <li>腹斜肌<i>抗旋轉</i></li>
+   </ul>
+  </div>
+ </div>
+ <div class="note">
+  <div class="note-t">認識腰方肌（QL）</div>
+  <p>它從骨盆上緣連到第 12 根肋骨與腰椎橫突，位置很深，你的手指按不到它。它負責側彎與穩定骨盆。<b>典型症狀：早上起床翻身時腰側劇痛、久站後單側腰酸、覺得「腰卡在某個角度」。</b>長期一邊肩膀背包、翹腳、或站三七步的人，兩側 QL 會嚴重不對稱。</p>
+ </div>`,
+ moves:[
+  {n:"貓牛式",target:"整段脊椎活動度",dur:"10 個循環 × 2 組",breath:"拱背吐氣 / 塌腰吸氣",
+   steps:["四足跪姿，手在肩膀正下方，膝蓋在髖正下方。","<b>牛式（吸氣）</b>：從尾骨開始，一節一節讓腹部往下沉、胸口打開、最後才是抬頭。","<b>貓式（吐氣）</b>：從尾骨開始捲，把肚臍往脊椎收，背部一節一節拱起，最後才是低頭。","<b>關鍵是「一節一節」</b>，不是整條背一起動。一個循環約 6–8 秒，做 10 次。"],
+   errs:["整條脊椎像一塊板子一起翻——這樣完全達不到「逐節活動」的目的","手肘鎖死聳肩","只動腰不動胸椎（大部分人的胸椎會偷懶）"],
+   lv:{easy:"坐在椅子上做：雙手扶膝，骨盆前後傾帶動脊椎捲曲與伸展。",std:"四足跪姿，10 個循環 × 2 組。",adv:"加入側彎：在四足跪姿下讓髖與頭往同一側靠近（像狗搖尾巴），左右各 8 次。"},
+   tip:"這是<b>活動度</b>動作不是伸展動作，所以不要停留，要持續流動。適合當作所有下背練習的第一個動作。"},
+  {n:"抱膝（單腳／雙腳）",target:"下背豎脊肌、臀大肌",dur:"30 秒 × 各 2 組",breath:"每次吐氣時抱更近一點",
+   steps:["仰躺，雙腳屈膝踩地。","<b>單腳版</b>：抱起右膝往胸口靠，左腳保持屈膝踩地（不要伸直，伸直會拉扯腰椎）。維持 30 秒。","<b>雙腳版</b>：雙膝一起抱起，可輕輕左右搖晃按摩下背。維持 30 秒。","<b>加強版</b>：抱膝時把膝蓋往<b>對側肩膀</b>方向拉，會多拉到臀部。"],
+   errs:["抱膝時把頭用力抬起來——頭應該放在地上","另一腳伸直——這會讓髂腰肌拉扯腰椎，反而更痛","抱的位置在膝蓋骨上（膝關節有問題的人請改抱大腿後側）"],
+   lv:{easy:"單腳抱膝，另一腳屈膝踩地，30 秒。",std:"雙腳抱膝 + 輕搖，30 秒 × 2 組。",adv:"抱膝到底後，用大腿輕輕推手 5 秒對抗，放鬆後再抱更深，重複 3 次。"},
+   tip:"早上起床時如果腰卡卡的，先在床上做這個動作 1 分鐘再下床，體感差很多。"},
+  {n:"躺姿脊椎旋轉",target:"腰方肌、豎脊肌、腹斜肌",dur:"45 秒 × 左右各 2 組",breath:"每次吐氣讓膝蓋沉更低",
+   steps:["仰躺，雙手往兩側平伸成 T 字，掌心朝下（或朝上更能打開胸口）。","右腳屈膝抬起，用左手輕輕引導右膝往身體左側倒下。","<b>右肩盡量保持貼地</b>——這是拉到伸展的關鍵，肩膀翹起來就等於沒拉到。","頭轉向右邊（與膝蓋反方向）。維持 45 秒，換邊。"],
+   errs:["用手把膝蓋硬壓到地板——膝蓋碰不到地是正常的，重點是肩膀不離地","肩膀翹起","憋氣"],
+   lv:{easy:"雙膝同時屈起往一側倒，膝蓋下方墊枕頭支撐。",std:"單膝跨越版本，45 秒 × 左右各 2 組。",adv:"上方腳伸直，用對側手抓住腳掌或腳踝，同時拉到腿後肌與腰側。"},
+   tip:"這是最舒服也最安全的下背放鬆動作，很適合當睡前的最後一個動作。"},
+  {n:"腰方肌側彎伸展",target:"腰方肌 QL",dur:"30 秒 × 左右各 2 組",breath:"側彎時長吐氣",
+   steps:["站姿，雙腳與肩同寬。右手高舉過頭。","<b>先把右邊骨盆往右推</b>（重心移到右腳），這一步是為了固定骨盆下端。","上半身往左側彎，右手往左上方延伸——想像身體在畫一個彎月。","感受右側腰部深處（肋骨與骨盆之間）的拉扯。維持 30 秒。"],
+   errs:["身體往前傾或往後仰——側彎要維持在正側面的平面上","骨盆沒有先推出去——這樣只會拉到闊背肌不會拉到 QL","腳跟離地"],
+   lv:{easy:"坐姿：坐在椅子上，一手抓椅面固定骨盆，另一手高舉往對側彎。",std:"站姿骨盆推移版本，30 秒 × 左右各 2 組。",adv:"側躺在瑜伽球上，讓腰側自然延展 45 秒。"},
+   tip:"做完後比較左右兩側，你多半會發現一邊明顯比另一邊緊——那一邊多做一組。"},
+  {n:"兒童式",target:"下背、闊背肌、髖",dur:"60–90 秒",breath:"用背部呼吸，感受肋骨後側撐開",
+   steps:["跪姿，膝蓋打開比髖略寬，大腳趾併攏。","臀部坐向腳跟，上半身往前趴下，額頭放在地板或墊子上。","雙手往前伸直延展（拉到闊背肌）或放在身體兩側（純放鬆）。","<b>把注意力放在呼吸</b>：吸氣時感覺後背與肋骨被撐開。維持 60–90 秒。"],
+   errs:["膝蓋或腳踝疼痛卻硬撐——在膝蓋後方或腳踝下方墊毛巾","臀部坐不到腳跟就強壓——在臀部與腳跟間放一個抱枕"],
+   lv:{easy:"臀部下墊抱枕、額頭下墊毛巾，完全被動放鬆。",std:"標準兒童式，60–90 秒。",adv:"雙手往單側移動，做側向的兒童式，加強單側闊背與腰側，左右各 45 秒。"},
+   tip:"這是本課程唯一建議「停留超過 60 秒」的動作，因為它的價值有一半在於呼吸與神經系統的降速。"},
+  {n:"死蟲式（肌力）",target:"腹橫肌、多裂肌",dur:"左右交替 8 次 × 3 組",breath:"伸出時吐氣，收回時吸氣",
+   steps:["仰躺，雙手朝天花板伸直，雙腳屈膝抬起呈 90/90（大腿垂直地面，小腿平行地面）。","<b>先把下背輕輕壓向地板</b>，讓腰與地板之間的縫隙消失——這是全程要維持的狀態。","慢慢把右手往頭頂方向、左腳往前方同時伸出，<b>不能讓下背拱起離地</b>。","伸到腰快撐不住的極限前停住，收回。換邊。左右交替 8 次。"],
+   errs:["下背離地拱起——這代表你伸太遠了，縮小範圍","憋氣——這是最常見的錯誤，必須維持呼吸","動作太快，靠慣性"],
+   lv:{easy:"只動手不動腳，或只動腳不動手。先建立「下背貼地」的感覺。",std:"手腳同時對側伸出，8 次 × 3 組。",adv:"腳完全伸直到接近地面（不碰地），動作放慢至 4 秒出、4 秒回。"},
+   tip:"這個動作看起來很簡單，但<b>做對的人不到三成</b>。判斷標準只有一個：<b>下背有沒有離開地板</b>。放一隻手在腰下面自我監測。"}
+ ],
+ html2:`
+ <div class="note warn">
+  <div class="note-t">什麼情況要看醫生，不要自己拉</div>
+  <ul>
+   <li>疼痛沿著臀部往大腿、小腿延伸，伴隨麻或無力</li>
+   <li>咳嗽、打噴嚏時腰痛明顯加劇</li>
+   <li>夜間痛醒、休息也不緩解</li>
+   <li>大小便控制異常、鼠蹊或會陰部麻木（這是急診等級的警訊）</li>
+   <li>近期有跌倒、車禍、或不明原因體重下降</li>
+  </ul>
+ </div>`,
+ videos:[
+  {id:"xkc1D22OUzI",t:"超簡單！五招輕鬆解決下背痛！物理治療師教你如何舒緩下背痛",ch:"米迦 Life & Health",why:"本章主課：五招完整跟練，先做一次建立體感。",lv:"lv1"},
+  {id:"9HB-QuhGwnc",t:"脊椎伸展｜貓牛式：舒緩背部、放鬆頸部",ch:"體能美學",why:"對應動作 1，貓牛式的逐節活動細解。",lv:"lv1"},
+  {id:"fQWov8gkS_M",t:"舒緩腰痛超簡單！醫師教你伸展骨盆「抱膝直腿運動」",ch:"Heho",why:"低強度躺姿版，銀髮族與初學者友善。",lv:"lv1"},
+  {id:"cborst0Nai8",t:"久坐族必學！5 分鐘改善腰痛下背痛的脊椎伸展",ch:"啾c物理治療師",why:"5 分鐘短版，適合每天執行。",lv:"lv2"},
+  {id:"9WySbDocrhk",t:"久坐上班族必看！15 分鐘下背部伸展",ch:"ItsYou Studio",why:"週末加長版完整 routine。",lv:"lv2"},
+  {id:"VPa-SA0dAw0",t:"10 分鐘坐姿伸展｜久坐族適合的放鬆運動",ch:"i 醫健康網",why:"全程坐姿，辦公室即可執行。",lv:"lv1"}
+ ]
+},
+
+{
+ id:"ch6", n:6, title:"髖部與臀部：久坐族的頭號戰場", sub:"分區教學 · 部位四", dur:"練習約 15 分鐘",
+ tagline:"每天坐 8 小時，等於每天讓髖屈肌維持在縮短位置 8 小時、讓臀肌被壓著不工作 8 小時。這是全身失衡最嚴重的地方。",
+ obj:[
+  "理解下交叉症候群：髖屈肌緊 + 臀肌弱如何一起把骨盆拉歪",
+  "學會單跪姿髖屈肌伸展中最關鍵、也最常被做錯的一件事：骨盆後傾",
+  "掌握梨狀肌的三種姿勢變化，分辨真假坐骨神經痛",
+  "用臀橋喚醒「失憶」的臀大肌"
+ ],
+ html:`
+ <h3>下交叉症候群：骨盆被兩股力量拉歪</h3>
+ <p>跟第 3 章的上交叉一樣，久坐也會在骨盆周圍形成一組固定的失衡。想像骨盆是一個方向盤：</p>
+ <ul>
+  <li><strong>前面上方的髖屈肌（髂腰肌）拉緊</strong> → 把骨盆前緣往下、往前拉</li>
+  <li><strong>後面下方的臀大肌變弱</strong> → 失去把骨盆後緣往下拉的力量</li>
+  <li>結果：<strong>骨盆前傾</strong>，腰椎前凸加深，下背長期處於擠壓狀態</li>
+ </ul>
+ <div class="mus">
+  <div class="mus-c tight">
+   <div class="mus-h"><span class="dot"></span>過緊 · 需要伸展放鬆</div>
+   <ul>
+    <li>髂腰肌<i>唯一連接脊椎與大腿的肌肉，久坐族第一號嫌犯</i></li>
+    <li>股直肌<i>跨過髖與膝兩個關節</i></li>
+    <li>闊筋膜張肌 TFL<i>大腿外側，緊繃時膝蓋外側也會痛</i></li>
+    <li>梨狀肌<i>坐骨神經從它旁邊（有些人穿過它）通過</i></li>
+    <li>內收肌群<i>大腿內側，翹腳族特別緊</i></li>
+   </ul>
+  </div>
+  <div class="mus-c weak">
+   <div class="mus-h"><span class="dot"></span>無力 · 需要肌力訓練</div>
+   <ul>
+    <li>臀大肌<i>身體最大的肌肉，卻是久坐族最不會用的</i></li>
+    <li>臀中肌<i>單腳站立時的骨盆穩定器</i></li>
+    <li>腹肌群<i>與臀肌一起把骨盆「拉正」</i></li>
+   </ul>
+  </div>
+ </div>
+ <div class="note gold">
+  <div class="note-t">髂腰肌為什麼這麼特別</div>
+  <p>它是全身<b>唯一</b>一條同時連接腰椎與大腿骨的肌肉。這意味著：當它緊繃時，它不只是「大腿抬不高」，而是<b>直接在拉扯你的腰椎</b>。很多長年下背痛的人，真正的兇手在髖前側——這也是為什麼很多人拉了十年的腰完全沒用。</p>
+ </div>
+
+ <h3>做髖屈肌伸展前，先學會這件事</h3>
+ <p>單跪姿髖屈肌伸展（弓箭步跪姿）是全世界最常做、也<strong>最常做錯</strong>的伸展動作。錯誤的做法是：往前推髖的時候，腰跟著往前凸（骨盆前傾）。</p>
+ <p>這樣做的結果是：你感覺到「拉扯」，但那個拉扯來自腰椎的擠壓，不是髂腰肌被拉長。你會覺得下背酸——然後以為自己拉對了。</p>
+ <div class="note">
+  <div class="note-t">正確順序（請務必照這個順序）</div>
+  <ol style="margin:8px 0 0 1.2em;font-size:14.5px">
+   <li><b>先做骨盆後傾</b>：想像你的骨盆是一個裝滿水的盆子，把盆子的前緣往上翻，讓水從後面倒出來。你會感覺到臀部收緊、下腹微微內收。</li>
+   <li><b>維持這個骨盆位置</b>，再把整個身體往前平移。</li>
+   <li>此時髖前側的拉扯感會<b>非常明顯</b>——而且範圍比你想像的小得多。這才是真的髂腰肌。</li>
+  </ol>
+ </div>`,
+ moves:[
+  {n:"單跪姿髖屈肌伸展",target:"髂腰肌、股直肌",dur:"45 秒 × 左右各 2 組",breath:"骨盆後傾時吐氣並收緊臀部",
+   steps:["右腳在前踩地（膝蓋 90 度），左膝跪地（膝下墊毛巾）。","<b>第一步：骨盆後傾。</b>收緊<b>左側</b>臀部，把恥骨往肚臍方向捲，讓下背變平。","<b>第二步：</b>維持骨盆位置，身體重心往前平移約 5–10 公分。","感受左側髖關節前方深處的拉扯。維持 45 秒後換邊。","<b>加強</b>：左手高舉過頭並往右側彎，可同時拉到腰肌上段。"],
+   errs:["骨盆前傾（腰往前凸）——最常見也最無效的錯誤，感覺會跑到下背","前腳膝蓋超過腳尖太多","身體往前傾倒而不是平移"],
+   lv:{easy:"站姿版本：一腳往後跨一大步，後腳跟不離地，先收緊後側臀部再往前推髖。",std:"單跪姿 + 骨盆後傾，45 秒 × 左右各 2 組。",adv:"後腳腳背抬起放在沙發或椅面上（沙發伸展），強度大幅提升，並同時拉到股直肌。"},
+   tip:"如果你做完覺得「下背酸」而不是「髖前緊」，一定是骨盆後傾沒做到。回去重做第一步。"},
+  {n:"躺姿 4 字伸展",target:"臀大肌、梨狀肌",dur:"45 秒 × 左右各 2 組",breath:"每次吐氣拉近一點",
+   steps:["仰躺屈膝，右腳踝跨在左大腿上，形成一個「4」字。","<b>右膝主動往外推開</b>（這一步很重要，不推開就拉不到深層）。","雙手穿過縫隙抱住左大腿後側，把左腿往胸口拉近。","感受右側臀部深處的拉扯。維持 45 秒，換邊。"],
+   errs:["右膝往內夾——完全失去伸展效果","頭跟著抬起來","抱在膝蓋前側（膝關節不適者請抱大腿後側）"],
+   lv:{easy:"坐在椅子上做 4 字：腳踝跨在對側大腿上，上半身<b>維持背部打直</b>往前傾。",std:"躺姿 4 字，45 秒 × 左右各 2 組。",adv:"鴿式：前腳小腿橫放在身前，後腳往後伸直，上半身趴下。膝蓋不適者請跳過。"},
+   tip:"這個動作有站、坐、躺三種版本，其中<b>坐姿版可以在辦公室直接做</b>——但記得上半身要打直往前傾，不是駝背低頭。"},
+  {n:"90/90 髖旋轉",target:"髖內旋、外旋活動度",dur:"每側 8 次 × 2 組",breath:"轉換時吐氣",
+   steps:["坐在地上，前腳膝蓋彎 90 度放在身體前方（外旋），後腳膝蓋也彎 90 度放在身側（內旋）。","<b>維持背部打直</b>，先往前腳的方向前傾，感受前側臀部拉扯，停 20 秒。","回正，然後用髖的力量把兩腳「掃」到另一側（膝蓋不離地，像雨刷一樣）。","左右來回 8 次，做 2 組。"],
+   errs:["駝背前傾——背要直，從髖關節折","硬把身體壓到地上","坐不直就強做（請坐在瑜伽磚或摺疊的毯子上墊高）"],
+   lv:{easy:"坐在椅子上：兩腳打開，膝蓋左右倒向同一側，來回擺動。",std:"地板 90/90 掃腿，8 次 × 2 組。",adv:"在 90/90 姿勢下，把後腳膝蓋主動抬離地面 3 秒 × 8 次（主動活動度訓練）。"},
+   tip:"這是<b>活動度</b>訓練不只是伸展——它同時訓練你「主動控制」髖旋轉的能力，對久坐族極有價值。"},
+  {n:"蝴蝶式 / 蛙式（內收肌）",target:"內收肌群",dur:"60 秒",breath:"吐氣時讓膝蓋自然下沉",
+   steps:["<b>蝴蝶式</b>：坐姿，雙腳腳掌相對，膝蓋往兩側打開。雙手抓腳踝，背打直往前傾。","不要用手壓膝蓋，讓重力自然作用。維持 60 秒。","<b>蛙式（進階）</b>：四足跪姿，雙膝往兩側打開至極限，小腿與大腿呈 90 度，腳掌朝外。","臀部慢慢往後坐，感受大腿內側深層拉扯。前後小幅移動或靜態停留 60 秒。"],
+   errs:["用手大力把膝蓋往下壓——內收肌接近骨盆處拉傷不容易好","駝背前傾","蛙式時腰塌陷（要保持背部平坦）"],
+   lv:{easy:"坐姿蝴蝶式，背靠牆，單純打開停留。",std:"蝴蝶式 60 秒 + 前傾加深。",adv:"蛙式 60 秒，或站姿相撲蹲（雙腳大開，手肘推膝蓋內側）。"},
+   tip:"長期翹腳的人內收肌會特別緊，且常常兩側不對稱。"},
+  {n:"臀橋（肌力）",target:"臀大肌",dur:"15 次 × 3 組",breath:"抬起時吐氣",
+   steps:["仰躺屈膝，雙腳與髖同寬踩地，腳跟距離臀部約一個手掌長。","<b>先做骨盆後傾</b>，讓下背貼地。","<b>用腳跟推地</b>，收緊臀部把髖抬起，直到肩、髖、膝呈一直線。","在最高點<b>停 2 秒並主動夾緊臀部</b>，慢慢放下。15 次 × 3 組。"],
+   errs:["用腰的力量把身體挺起來——如果你感覺下背酸而不是臀部酸，就是這個錯誤","腳跟放太遠變成腿後肌主導","抬太高變成腰過度後仰"],
+   lv:{easy:"只抬到一半高度，先建立「臀部發力」的感覺，15 次。",std:"標準臀橋，最高點停 2 秒，15 次 × 3 組。",adv:"單腳臀橋：一腳抬起伸直，單腳執行 10 次 × 3 組。"},
+   tip:"久坐讓臀大肌處於「被坐著、不需要工作」的狀態，久了大腦會逐漸忘記怎麼有效徵召它（俗稱臀肌失憶）。臀橋是最直接的喚醒方式。"}
+ ],
+ html2:`
+ <h3>梨狀肌症候群 vs 真正的坐骨神經痛</h3>
+ <p>兩者都會有臀部到大腿後側的疼痛，但來源不同：</p>
+ <div class="tbl-scroll"><table class="tbl">
+  <tr><th style="width:24%"></th><th>梨狀肌症候群</th><th>腰椎椎間盤問題</th></tr>
+  <tr><td><b>痛的起點</b></td><td>臀部中央深處</td><td>下背 / 腰臀交界</td></tr>
+  <tr><td><b>延伸範圍</b></td><td>多半止於大腿後側</td><td>常延伸到小腿甚至腳趾</td></tr>
+  <tr><td><b>久坐</b></td><td>明顯加劇（直接壓迫）</td><td>也會加劇</td></tr>
+  <tr><td><b>咳嗽打噴嚏</b></td><td>通常沒影響</td><td><b>明顯加劇</b>（重要鑑別點）</td></tr>
+  <tr><td><b>4 字伸展</b></td><td>拉開後有緩解</td><td>可能無效或更痛</td></tr>
+ </table></div>
+ <div class="note warn">
+  <div class="note-t">請就醫的訊號</div>
+  <p>如果疼痛延伸過膝蓋、伴隨小腿或腳掌的麻與無力、咳嗽時加劇——這比較像神經根的問題，<b>請先就醫評估，不要自行大力伸展</b>。</p>
+ </div>`,
+ videos:[
+  {id:"HunqrgPl5R4",t:"每天 10 分鐘顧關節！9 招髖關節伸展操",ch:"健康2.0",why:"本章主課：九招完整跟練。",lv:"lv1"},
+  {id:"CdcXoEwzbX8",t:"伸展髖部肌肉改善下背痛，只要 30 秒迅速有感！髂腰肌伸展",ch:"羅伯特物理治療",why:"對應動作 1，髂腰肌 30 秒快速版。",lv:"lv1"},
+  {id:"8OOzPlUwKaE",t:"【髖關節系列】久坐族必學，放鬆你緊繃的屁屁——臀肌伸展",ch:"MGA 筋鍵康誌",why:"臀大肌單一動作細解。",lv:"lv1"},
+  {id:"v1d-HF_5iG0",t:"臀肌、梨狀肌伸展，坐躺趴三個姿勢搞定你的臀",ch:"全人物理治療所",why:"梨狀肌三種姿勢變化，找到適合你的版本。",lv:"lv2"},
+  {id:"LsMjLUe0g6U",t:"久坐髖關節緊繃！5 招通關操 防退化（簡文仁物理治療師）",ch:"健康2.0",why:"銀髮族低強度版本，動作幅度小、安全。",lv:"lv1"},
+  {id:"MgAa52GyKWk",t:"十分鐘運動——完整開髖拉筋，舒暢骨盆",ch:"照護線上",why:"內收肌與開髖的完整流程。",lv:"lv2"},
+  {id:"GULBGt5PPF8",t:"坐姿 90/90 髖外旋 / 內旋伸展",ch:"山姆伯伯工作坊",why:"對應動作 3，90/90 的專項教學。",lv:"lv3"},
+  {id:"nYSq6XT8VTU",t:"如何練習鴿式｜伸展臀腿肌群｜久坐上班族必看！",ch:"YOGA JOURNEY 瑜珈旅程",why:"進階選項，含退階版本說明。",lv:"lv3"}
+ ]
+},
+
+{
+ id:"ch7", n:7, title:"大腿與小腿：從腿後到腳底的鏈條", sub:"分區教學 · 部位五", dur:"練習約 12 分鐘",
+ tagline:"你的腿後肌可能根本不緊——它只是被骨盆後傾拉住，或者你拉到的其實是坐骨神經。這一章教你分辨。",
+ obj:[
+  "學會從「坐骨」開始的腿後肌伸展手法，避免用腰椎代償",
+  "分辨「肌肉緊」與「神經張力」——兩者的處理方式完全不同",
+  "理解腓腸肌與比目魚肌為什麼必須用兩種膝蓋角度分開拉",
+  "把足底筋膜納入整條後側鏈的保養"
+ ],
+ html:`
+ <h3>一、你的腿後肌可能不是「短」，而是「被拉住」</h3>
+ <p>久坐族有一個很常見的現象：坐姿體前彎摸不到腳趾，於是拚命拉腿後肌，拉了半年還是摸不到。</p>
+ <p>原因往往有三個，而只有第一個是真正的「肌肉短」：</p>
+ <ol>
+  <li><strong>肌肉本身的長度不足</strong>——需要規律靜態伸展，這是最單純的情況。</li>
+  <li><strong>骨盆後傾</strong>——久坐讓骨盆習慣性往後倒。前彎時骨盆無法跟著往前轉，腿後肌起點（坐骨）的位置就固定住了。這時你彎的是腰椎不是髖，永遠拉不到腿後肌，還會磨腰。<strong>解法：先學會從坐骨開始的髖屈動作。</strong></li>
+  <li><strong>神經張力（Neural Tension）</strong>——坐骨神經沿著腿後方走。如果神經滑動不順，你抬腿時感受到的「緊」其實是神經被拉扯，不是肌肉。<strong>這時候用力靜態拉只會讓它更敏感。</strong></li>
+ </ol>
+ <div class="note gold">
+  <div class="note-t">30 秒自我鑑別測試</div>
+  <p>仰躺，把一隻腳伸直抬高到你感覺「緊」的角度，停住不動。然後<b>只做兩件事</b>：<b>(1) 腳掌用力勾向自己（勾腳） (2) 低頭把下巴收向胸口。</b></p>
+  <p>如果這兩個動作讓你腿後的緊繃感<b>明顯增加</b>——那是<b>神經張力</b>，因為勾腳與低頭都會增加神經的張力，卻不會改變肌肉長度。這種情況請改做<b>坐骨神經滑動</b>（本章動作 6），而不是用力靜態拉。</p>
+  <p>如果勾腳與低頭幾乎沒有差別，那多半是單純的肌肉緊繃，正常伸展即可。</p>
+ </div>
+
+ <h3>二、小腿有兩條肌肉，你可能只拉到一條</h3>
+ <div class="mus">
+  <div class="mus-c tight">
+   <div class="mus-h"><span class="dot"></span>腓腸肌 Gastrocnemius</div>
+   <ul>
+    <li>位置較淺，就是小腿肚明顯的那兩塊<i></i></li>
+    <li>跨過膝關節與踝關節<i>所以必須「膝蓋打直」才拉得到</i></li>
+    <li>常穿高跟鞋、常跑步的人特別緊<i></i></li>
+   </ul>
+  </div>
+  <div class="mus-c tight" style="border-color:var(--gold)">
+   <div class="mus-h" style="color:var(--gold)"><span class="dot" style="background:var(--gold)"></span>比目魚肌 Soleus</div>
+   <ul>
+    <li>位置較深，藏在腓腸肌下方<i></i></li>
+    <li>只跨過踝關節<i>所以必須「膝蓋微彎」才拉得到</i></li>
+    <li>與足底筋膜炎、跟腱問題關係密切<i></i></li>
+   </ul>
+  </div>
+ </div>
+ <p>如果你的小腿伸展從來只做「膝蓋打直往前推牆」那一種，<strong>你有一半的小腿從來沒被拉到過</strong>。這是本章最實用的一個知識點。</p>`,
+ moves:[
+  {n:"坐姿腿後肌伸展（從坐骨開始）",target:"腿後肌群",dur:"40 秒 × 左右各 2 組",breath:"吐氣時從髖折得更深",
+   steps:["坐在椅子前緣，右腳往前伸直，腳跟著地，腳掌自然放鬆（先不要勾腳）。","<b>雙手扶在左大腿上，先把胸口挺起、坐骨往後推</b>——你會感覺到骨盆往前轉。","<b>維持背部打直</b>，從髖關節（不是腰）往前折，像鞠躬一樣。","感受右大腿後側中段的拉扯。維持 40 秒，換邊。"],
+   errs:["駝背去摸腳尖——這是最常見的錯誤，你彎的是腰椎，腿後肌根本沒被拉到","一開始就用力勾腳（若你有神經張力問題，勾腳會誤導你）","膝蓋鎖死過度伸直"],
+   lv:{easy:"腳跟放在低矮的板凳上，只做輕微前傾。",std:"椅子前緣 + 背部打直前折，40 秒 × 左右各 2 組。",adv:"仰躺用彈力帶或毛巾套住腳掌，把腿拉向自己，同時保持膝蓋打直、另一腳貼地。"},
+   tip:"判斷你做對沒有的唯一標準：<b>你的背是直的嗎？</b>如果背是彎的，不管你有多痛，那都不是腿後肌伸展。"},
+  {n:"站姿腿後肌伸展（桌緣版）",target:"腿後肌群",dur:"40 秒 × 左右各 2 組",breath:"平穩呼吸",
+   steps:["找一個約膝蓋到髖部高度的平台（椅子、桌子、樓梯）。","把一隻腳跟放上去，腳尖朝上，膝蓋<b>微微彎曲不鎖死</b>。","雙手扶在大腿上，<b>挺胸、翹屁股</b>（骨盆前傾），從髖關節往前折。","維持 40 秒，換邊。"],
+   errs:["平台太高導致骨盆歪斜——寧可低一點也要姿勢正確","駝背前彎","支撐腳的膝蓋鎖死"],
+   lv:{easy:"平台高度降到小腿高度（例如樓梯第一階）。",std:"膝蓋到髖高度的平台，40 秒 × 左右各 2 組。",adv:"在標準姿勢下，用抬起腳的腳跟輕壓平台 6 秒對抗，放鬆後再前折更深，重複 3 次（PNF）。"},
+   tip:"辦公室版本：把腳跟放在椅面上就能做，是午休時最方便的腿後伸展。"},
+  {n:"股四頭肌伸展（跪姿／站姿）",target:"股四頭肌、股直肌",dur:"40 秒 × 左右各 2 組",breath:"骨盆後傾時吐氣",
+   steps:["<b>站姿版</b>：單手扶牆，另一手抓住同側腳背，把腳跟拉向臀部。","<b>關鍵</b>：<b>先收緊該側臀部做骨盆後傾</b>，膝蓋往地板方向指，不要往前跑。","<b>跪姿版（更強）</b>：單跪姿，後腳腳背抬起放在椅面或牆上，先骨盆後傾再往前坐。","維持 40 秒，換邊。"],
+   errs:["骨盆前傾（腰往前凸）——又是這個錯誤，會讓感覺跑到下背","膝蓋往前跑導致大腿沒被拉到","硬把腳跟壓到屁股（膝蓋不適者請降低幅度）"],
+   lv:{easy:"側躺，用手抓同側腳背輕拉，比站姿更容易維持骨盆位置。",std:"站姿 + 骨盆後傾，40 秒 × 左右各 2 組。",adv:"沙發伸展：後腳膝蓋抵在牆角、腳背貼牆，前腳踩地，身體慢慢立直。強度很高，請循序漸進。"},
+   tip:"股直肌同時跨過髖與膝，所以做這個動作等於也在拉髖屈肌——骨盆位置沒控制好，兩邊都拉不到。"},
+  {n:"小腿伸展 · 雙角度",target:"腓腸肌 + 比目魚肌",dur:"每個角度 30 秒 × 左右各 1 組",breath:"平穩呼吸",
+   steps:["<b>角度一（腓腸肌）</b>：雙手扶牆，一腳往後跨一大步，<b>後腳膝蓋完全打直</b>，腳跟貼地，身體往前推。停 30 秒。","<b>角度二（比目魚肌）</b>：同樣姿勢，但把<b>後腳膝蓋微微彎曲</b>，腳跟仍然貼地，重心往下沉。停 30 秒。","你會發現拉扯的位置從小腿肚上半部移到了跟腱附近——那就對了。","兩個角度都做完再換腳。"],
+   errs:["後腳跟離地——腳跟一離地就完全失效","只做膝蓋打直那一種","腳掌往外翻（腳尖應該朝正前方）"],
+   lv:{easy:"坐姿用毛巾套住腳掌往自己拉，膝蓋打直與微彎各做一次。",std:"扶牆雙角度，各 30 秒。",adv:"站在樓梯邊緣，腳跟懸空下沉，膝直與膝彎各 30 秒（強度最高）。"},
+   tip:"這是本章<b>最容易被做錯一半</b>的動作。請務必兩個膝蓋角度都做。"},
+  {n:"足底筋膜放鬆",target:"足底筋膜",dur:"每腳 60–90 秒",breath:"自然呼吸",
+   steps:["坐姿，腳下放一顆按摩球、網球或高爾夫球（冰凍的水瓶也可以）。","用腳底慢慢從腳跟滾到腳掌前緣，來回滾動。","遇到特別酸的點時<b>停在那裡 20–30 秒</b>，同時做腳趾的伸屈。","每腳 60–90 秒。"],
+   errs:["壓得太用力導致隔天更痛——強度控制在 4–6 分","滾太快像在踩滑板","急性足底筋膜炎發作期直接用力滾（此時應先減量、就醫）"],
+   lv:{easy:"用網球、輕輕滾動即可。",std:"按摩球或高爾夫球，60–90 秒。",adv:"滾完後加做「足弓短縮運動」：腳趾不彎，只把腳弓拱起來停 5 秒 × 10 次。"},
+   tip:"足底筋膜與小腿後側、腿後肌、下背是同一條「淺背線」。腳底鬆了，前彎的角度常常會立刻改善——可以測測看。"},
+  {n:"坐骨神經滑動（Nerve Glide）",target:"坐骨神經活動性",dur:"10 次 × 2 組（<b>不停留</b>）",breath:"配合節奏，不憋氣",
+   steps:["坐在椅子上，背打直，雙手扶在椅面兩側。","<b>同步做</b>：把右腳往前伸直的同時，<b>頭往後仰</b>（抬頭）。","<b>再同步做</b>：把右腳放下彎曲的同時，<b>頭往前低下</b>（低頭收下巴）。","這是一個「一端拉、另一端放」的滑動節奏，<b>絕對不要停留</b>。來回 10 次 × 2 組。"],
+   errs:["在伸直的位置停留——神經不喜歡被持續拉扯，那會讓它更敏感","動作太用力、幅度太大","做完後麻感增加卻繼續做（應立即停止）"],
+   lv:{easy:"只做腳的伸直與彎曲，不加頭部動作。",std:"腳與頭反向同步，10 次 × 2 組。",adv:"仰躺版本：抬腿的同時勾腳與低頭反向操作。"},
+   tip:"這個動作的原理是讓神經在它的通道裡「滑動」而不是「被拉長」。如果你在前面的鑑別測試中被判定為神經張力，<b>這個動作比任何腿後肌伸展都更有用</b>。"}
+ ],
+ html2:`
+ <div class="note">
+  <div class="note-t">後側鏈是一整條，不是五塊肌肉</div>
+  <p>從腳底筋膜 → 跟腱 → 小腿 → 腿後肌 → 薦椎筋膜 → 豎脊肌 → 頭皮，這一整條在解剖上是連續的筋膜線（常被稱為「淺背線」）。這解釋了兩件事：</p>
+  <p>一、為什麼<b>滾腳底可以立刻改善前彎角度</b>；二、為什麼小腿太緊的人常常也有下背問題。所以本章的動作，其實也是第 5 章的延伸治療。</p>
+ </div>`,
+ videos:[
+  {id:"VHMqYxoYqoU",t:"七分鐘運動——腿部拉筋伸展",ch:"照護線上",why:"本章主課：完整腿部跟練，動作和緩適合初學。",lv:"lv1"},
+  {id:"HD9hT2HhDs8",t:"膕旁肌伸展，久坐大腿後側緊繃縮短⋯拉筋秘訣是「坐骨」",ch:"全人物理治療所",why:"對應動作 1，「從坐骨開始」的關鍵手法。",lv:"lv2"},
+  {id:"-Qbnp7chh6E",t:"膝蓋痛？大腿前側緊繃，很多都是股四頭肌的問題！跪姿伸展",ch:"MGA 筋鍵康誌",why:"股四頭肌跪姿版本細解。",lv:"lv2"},
+  {id:"AsvTV8B2zKw",t:"教你放鬆腓腸肌和比目魚肌，舒緩小腿痠痛、預防足底筋膜炎",ch:"MGA 筋鍵康誌",why:"對應動作 4，兩條小腿肌的分別處理。",lv:"lv2"},
+  {id:"c9dujKg9F9A",t:"坐骨神經自我鬆動術",ch:"物理治療師張勝傑",why:"對應動作 6，神經滑動的正確操作。",lv:"lv2"},
+  {id:"oYSXZsQx6aU",t:"椅子運動 股四頭肌伸展 增強腿部肌肉",ch:"健康2.0",why:"坐姿椅子版，銀髮族與行動不便者友善。",lv:"lv1"},
+  {id:"kyj0Kw-R79s",t:"【JoiiSports】居家跟著教練伸展篇——腿後肌群伸展",ch:"JoiiSports",why:"低強度入門版，短片好複習。",lv:"lv1"},
+  {id:"Ky7_Hhp6Me0",t:"小腿肌肉緊繃沒彈性，這幾個放鬆與平衡訓練一定要學會",ch:"啾c物理治療師",why:"小腿放鬆加上平衡訓練的延伸。",lv:"lv2"}
+ ]
+},
+
+{
+ id:"ch8", n:8, title:"課表編排與長期習慣", sub:"整合應用 · 結業", dur:"閱讀約 12 分鐘",
+ tagline:"知道 30 個動作沒有用，能持續做 3 個動作才有用。這一章教你把前面七章變成一個你真的會執行的日常。",
+ obj:[
+  "掌握有實證支持的伸展劑量：多久、幾組、每週幾次",
+  "拿到 5 套現成課表：辦公室 5 分鐘、晨間 10 分鐘、全身 20 分鐘、睡前 10 分鐘、銀髮椅子版",
+  "使用課表產生器，依你的情境與時間自動排出當天的動作序列",
+  "學會三個自我測試指標，用客觀數字看見進步",
+  "知道卡關時該調整什麼"
+ ],
+ html:`
+ <h3>一、劑量：到底要拉多久、拉幾次</h3>
+ <p>根據 2025 年國際專家共識，依你的目標劑量完全不同：</p>
+ <div class="tbl-scroll"><table class="tbl">
+  <tr><th style="width:26%">目標</th><th style="width:34%">建議劑量</th><th>備註</th></tr>
+  <tr><td><b>當下想鬆一點</b><br><span style="font-size:12px;color:var(--muted)">急性活動度</span></td><td>每個肌群 <b>2 組 × 5–30 秒</b></td><td>各種方法效果相近，滾筒、離心訓練、熱敷也可以。</td></tr>
+  <tr><td><b>長期變柔軟</b><br><span style="font-size:12px;color:var(--muted)">慢性活動度</span></td><td>靜態或 PNF，每肌群每次 <b>2–3 組、累積 30–120 秒</b>，<b>每週 5–7 天</b></td><td>總量越高效果越好。全範圍的肌力訓練也有相當的效果。</td></tr>
+  <tr><td><b>降低僵硬感</b></td><td>單一肌群 <b>4 分鐘以上</b></td><td>時間較長，適合特別緊的部位針對性處理。</td></tr>
+  <tr><td><b>運動前暖身</b></td><td>動態伸展為主；靜態伸展<b>每肌群不超過 60 秒</b></td><td>超過 60 秒的靜態伸展會短暫降低爆發力。</td></tr>
+  <tr><td><b>血管健康</b></td><td>每肌群 <b>15 分鐘、每週 5 天、4 週以上</b></td><td>證據仍在早期，但對無法從事一般運動者是有價值的選項。</td></tr>
+ </table></div>
+ <div class="note gold">
+  <div class="note-t">給久坐族的實際建議</div>
+  <p>如果你只想記一組數字：<b>每個目標肌群，每次 2 組 × 30 秒，一週做 5 天。</b>選 5–6 個對你最有感的動作，總時間約 10–12 分鐘。這個劑量落在共識建議的有效範圍內，而且是絕大多數人真的做得到的量。</p>
+  <p><b>頻率遠比單次長度重要。</b>每天 10 分鐘，勝過週末一次 70 分鐘。</p>
+ </div>
+
+ <h3>二、五套現成課表</h3>
+ <h4>課表 A：辦公室 5 分鐘（每天 2–3 次）</h4>
+ <p><em>不用換衣服、不用離開座位。設每兩小時一次的提醒。</em></p>
+ <ol>
+  <li>收下巴 × 10 次（30 秒）</li>
+  <li>上斜方肌伸展 左右各 30 秒（1 分鐘）</li>
+  <li>椅背胸椎後仰 × 5 個呼吸（40 秒）</li>
+  <li>坐姿 4 字臀部伸展 左右各 30 秒（1 分鐘）</li>
+  <li>站起來做單跪姿髖屈肌伸展 左右各 30 秒（1 分鐘）</li>
+  <li>肩胛骨後收下沉 × 10 次（30 秒）</li>
+ </ol>
+
+ <h4>課表 B：晨間 10 分鐘（喚醒身體）</h4>
+ <p><em>以動態為主，不要一起床就做大角度靜態伸展。</em></p>
+ <ol>
+  <li>床上抱膝 + 左右輕搖（1 分鐘）</li>
+  <li>躺姿脊椎旋轉 左右各 45 秒（1.5 分鐘）</li>
+  <li>貓牛式 × 10 循環（1.5 分鐘）</li>
+  <li>開書式胸椎旋轉 左右各 8 次（2 分鐘）</li>
+  <li>單跪姿髖屈肌伸展 左右各 45 秒（1.5 分鐘）</li>
+  <li>臀橋 × 15 次（1 分鐘）</li>
+  <li>站姿小腿雙角度 各 30 秒（1.5 分鐘）</li>
+ </ol>
+
+ <h4>課表 C：全身 20 分鐘（每週 2–3 次的主課表）</h4>
+ <p><em>建議先做 3–5 分鐘輕度活動讓身體發熱。</em></p>
+ <ol>
+  <li><b>暖身</b>：貓牛 10 循環 + 開書式 左右各 8 次（3 分鐘）</li>
+  <li><b>頸肩</b>：上斜方肌、提肩胛肌 左右各 30 秒（2 分鐘）</li>
+  <li><b>胸背</b>：門框胸大肌三高度 + 胸小肌牆角（3 分鐘）</li>
+  <li><b>下背</b>：躺姿旋轉 左右各 45 秒 + 兒童式 60 秒（2.5 分鐘）</li>
+  <li><b>髖臀</b>：單跪姿髖屈肌 + 4 字 + 90/90（5 分鐘）</li>
+  <li><b>腿部</b>：腿後肌 + 股四頭 + 小腿雙角度（3 分鐘）</li>
+  <li><b>肌力收尾</b>：Y-T-W + 臀橋 + 死蟲式（3 分鐘）</li>
+ </ol>
+
+ <h4>課表 D：睡前 10 分鐘（降速放鬆）</h4>
+ <p><em>全程躺姿或坐姿，強度降到 3–4 分，重點在呼吸而非角度。</em></p>
+ <ol>
+  <li>仰躺腹式呼吸 × 10 次（1.5 分鐘）</li>
+  <li>抱膝 + 輕搖（1 分鐘）</li>
+  <li>躺姿 4 字 左右各 45 秒（1.5 分鐘）</li>
+  <li>躺姿脊椎旋轉 左右各 60 秒（2 分鐘）</li>
+  <li>兒童式 90 秒（1.5 分鐘）</li>
+  <li>雙腳靠牆抬高 + 深呼吸（2.5 分鐘）</li>
+ </ol>
+
+ <h4>課表 E：銀髮族 / 完全初學者 · 全程坐姿版</h4>
+ <p><em>找一張有靠背、不會滑動的椅子。雙腳能踩到地面。每個動作 20–30 秒，感覺是「舒服的伸展」不是「用力」。</em></p>
+ <ol>
+  <li>坐姿深呼吸 × 5 次，肩膀上提下放 × 5 次</li>
+  <li>收下巴 × 8 次（緩慢，幅度小）</li>
+  <li>上斜方肌伸展 左右各 20 秒（手抓椅面固定肩膀）</li>
+  <li>坐姿雙手交扣往前推、往上舉（各 15 秒）</li>
+  <li>坐姿上半身左右轉（扶椅背輔助）× 各 5 次</li>
+  <li>坐姿側彎 左右各 20 秒</li>
+  <li>坐姿 4 字（腳踝跨對側大腿，背打直前傾）左右各 20 秒</li>
+  <li>坐姿伸腿腿後肌伸展 左右各 20 秒</li>
+  <li>坐姿踝關節繞圈與勾伸 × 各 10 次</li>
+  <li>站起坐下 × 5 次（扶椅背，這是最重要的肌力動作）</li>
+ </ol>
+ <div class="note warn">
+  <div class="note-t">長輩執行注意事項</div>
+  <ul>
+   <li>椅子必須靠牆或有人在旁邊，避免椅子後滑。</li>
+   <li>有骨質疏鬆病史者，<b>避免大角度的脊椎前彎與扭轉</b>。</li>
+   <li>有暈眩病史者，避免頭部後仰與快速轉頭。</li>
+   <li>剛置換人工關節（髖、膝）者，請先詢問主治醫師哪些角度是禁忌。</li>
+   <li>每次動作結束後停 5 秒再換下一個，避免姿勢性低血壓。</li>
+  </ul>
+ </div>
+
+ <h3>三、8 週漸進計畫</h3>
+ <div class="tbl-scroll"><table class="tbl">
+  <tr><th style="width:16%">週次</th><th style="width:38%">重點</th><th>執行內容</th></tr>
+  <tr><td><b>第 1–2 週</b></td><td>建立習慣，不求強度</td><td>只做課表 A（辦公室 5 分鐘），一天 2 次。目標是「不中斷」。</td></tr>
+  <tr><td><b>第 3–4 週</b></td><td>加入完整課表</td><td>維持課表 A，每週再加 2 次課表 C（全身 20 分鐘）。</td></tr>
+  <tr><td><b>第 5–6 週</b></td><td>加入肌力，開始整合</td><td>課表 C 中的肌力段落（Y-T-W、臀橋、死蟲式）改為<b>獨立訓練日</b>，每週 2 次，每個動作 3 組。</td></tr>
+  <tr><td><b>第 7–8 週</b></td><td>個人化與突破</td><td>找出你最緊的 2 個部位，對它們使用 PNF 手法（進階版）。重測三項指標。</td></tr>
+ </table></div>
+
+ <h3>四、卡關了怎麼辦</h3>
+ <div class="tbl-scroll"><table class="tbl">
+  <tr><th style="width:32%">狀況</th><th>可能原因與調整</th></tr>
+  <tr><td>做了 4 週完全沒進步</td><td>檢查<b>頻率</b>而非強度。每週低於 3 次通常無效。另外確認你是否只做了伸展沒做肌力。</td></tr>
+  <tr><td>拉完當下很鬆，隔天全部歸零</td><td>正常現象——這代表你目前只拿到「暫時的黏彈性改變」。結構適應需要數週的累積，請維持頻率。</td></tr>
+  <tr><td>某一側明顯比另一側緊</td><td>不對稱通常來自生活習慣（背包單肩、翹腳固定同一邊、站三七步）。緊的那側<b>多做一組</b>，同時修正習慣。</td></tr>
+  <tr><td>拉的時候會麻</td><td>停止靜態伸展，改做神經滑動（第 7 章動作 6）。若持續，請就醫。</td></tr>
+  <tr><td>柔軟度夠但還是痛</td><td>問題大概率在<b>肌力與控制</b>，不在柔軟度。把重心轉到每章的肌力動作。</td></tr>
+  <tr><td>沒有時間</td><td>把 20 分鐘拆成 4 個 5 分鐘。研究支持累積量，不要求一次做完。</td></tr>
+ </table></div>`,
+ videos:[
+  {id:"e6KfzPVTyRM",t:"5 分鐘辦公室運動｜舒緩肩頸痠痛、腰痠痛｜坐姿伸展",ch:"一米六健身服利社",why:"課表 A 的跟練版本，全程坐姿。",lv:"lv1"},
+  {id:"CBzyr-wKxfA",t:"每天 10 分鐘早晨伸展｜喚醒身體，提升好心情",ch:"游書庭 - 瘦身有氧",why:"課表 B 的跟練版本。",lv:"lv1"},
+  {id:"eJbPPcN69h8",t:"15 分鐘 全身伸展｜日常放鬆必做——柔軟度、靈活性訓練",ch:"游書庭 - 瘦身有氧",why:"課表 C 的跟練版本，每週 2–3 次主課表。",lv:"lv2"},
+  {id:"itySCA6g560",t:"十分鐘運動——睡前輕鬆全身拉筋舒展",ch:"照護線上",why:"課表 D 的跟練版本，躺姿低刺激。",lv:"lv1"},
+  {id:"YFfCe2p-Kek",t:"長者椅子上的運動——全（國語版）",ch:"HLSHBFit",why:"課表 E 的跟練版本，全程坐在椅子上。",lv:"lv1"},
+  {id:"Djg1K11pBTk",t:"長者椅子上的運動——全（台語版）",ch:"HLSHBFit",why:"同上，台語版本，方便長輩跟著做。",lv:"lv1"},
+  {id:"dHL_DkfF3p0",t:"【「動」在院舍中】長者簡易保健運動（坐）椅子動感操",ch:"衞生署長者健康服務",why:"官方機構製作的坐姿長者保健操。",lv:"lv1"},
+  {id:"zF_2-21l0cw",t:"【中高齡運動 - 動態伸展操】12 分鐘全身拉筋伸展操",ch:"北木健身治療師 Kopi",why:"中高齡站姿動態版，比坐姿版強度略高。",lv:"lv2"},
+  {id:"-g9B1jklK3I",t:"十分鐘運動 全身拉筋舒展",ch:"照護線上",why:"通用 10 分鐘全身版，適合當每日基本款。",lv:"lv1"}
+ ],
+ moves:[],
+ extra:"rb"
+}
+];
+
+/* ============ 課表產生器資料 ============ */
+/* 每個情境都是獨立策劃的動作池，順序已依「呼吸→頸肩→胸背→下背→髖→腿」排好 */
+const RB_SCENE = {
+ office:{label:"辦公室 / 久坐空檔",note:"全程坐姿或站姿，不需要換衣服、不需要躺下或跪地。",
+  pool:[
+   ["坐姿深呼吸 + 聳肩放鬆","吐氣時讓肩膀掉下來","5 次"],
+   ["收下巴","靠椅背或牆，水平後收","10 次"],
+   ["上斜方肌伸展","手抓椅面固定肩膀","左右 30 秒"],
+   ["提肩胛肌伸展","先轉頭 45 度再低頭","左右 30 秒"],
+   ["肩胛骨後收下沉","想像塞進後褲袋","10 次"],
+   ["椅背胸椎後仰","抱頭、先收下巴","5 個呼吸"],
+   ["門框胸大肌伸展","三個高度輪流","左右 30 秒"],
+   ["胸小肌牆角伸展","肩膀主動後、下沉","左右 30 秒"],
+   ["坐姿上半身左右轉","骨盆不動，只轉胸椎","左右 8 次"],
+   ["坐姿側彎（腰方肌）","一手抓椅面固定骨盆","左右 30 秒"],
+   ["坐姿 4 字臀部伸展","背打直往前傾，不駝背","左右 30 秒"],
+   ["站姿髖屈肌伸展","後腳先收緊臀部再推髖","左右 30 秒"],
+   ["坐姿腿後肌伸展","背打直、從坐骨開始","左右 30 秒"],
+   ["扶牆小腿伸展 · 膝直","腳跟不離地","左右 30 秒"]
+  ]},
+ morning:{label:"早上起床",note:"以流動與動態為主，避免一起床就做大角度靜態伸展。前三個可以直接在床上做。",
+  pool:[
+   ["床上抱膝 + 左右輕搖","另一腳屈膝踩床","60 秒"],
+   ["躺姿脊椎旋轉","肩膀盡量不離床面","左右 45 秒"],
+   ["收下巴","仰躺用後腦勺輕壓枕頭","10 次"],
+   ["貓牛式","從尾骨開始一節一節動","10 循環"],
+   ["開書式胸椎旋轉","膝蓋疊好不動","左右 8 次"],
+   ["腰方肌側彎","先把骨盆往外推","左右 30 秒"],
+   ["單跪姿髖屈肌伸展","先骨盆後傾再往前平移","左右 45 秒"],
+   ["90/90 髖旋轉","背打直，從髖關節折","左右 8 次"],
+   ["臀橋","腳跟推地、最高點夾臀 2 秒","15 次"],
+   ["站姿腿後肌伸展","挺胸翹臀，從髖往前折","左右 40 秒"],
+   ["小腿伸展 · 膝直","腓腸肌，腳跟貼地","左右 30 秒"],
+   ["小腿伸展 · 膝彎","比目魚肌，重心往下沉","左右 30 秒"]
+  ]},
+ full:{label:"全身完整保養",note:"建議先做 3–5 分鐘輕度活動（原地踏步、爬一層樓梯）讓身體發熱再開始。",
+  pool:[
+   ["仰躺腹式呼吸","吸氣時肋骨往兩側撐開","10 次"],
+   ["貓牛式","逐節活動整段脊椎","10 循環"],
+   ["上斜方肌伸展","手抓椅面固定肩膀","左右 30 秒"],
+   ["提肩胛肌伸展","先轉頭 45 度再低頭","左右 30 秒"],
+   ["門框胸大肌伸展","三個高度輪流","左右 30 秒"],
+   ["胸小肌牆角伸展","肩膀主動後、下沉","左右 30 秒"],
+   ["開書式胸椎旋轉","膝蓋疊好不動","左右 8 次"],
+   ["躺姿脊椎旋轉","肩膀不離地","左右 45 秒"],
+   ["腰方肌側彎","先把骨盆往外推","左右 30 秒"],
+   ["兒童式","用背部呼吸","60 秒"],
+   ["單跪姿髖屈肌伸展","先骨盆後傾再前移","左右 45 秒"],
+   ["躺姿 4 字伸展","膝蓋主動往外推開","左右 45 秒"],
+   ["90/90 髖旋轉","背打直從髖折","左右 8 次"],
+   ["蝴蝶式","不要用手壓膝蓋","60 秒"],
+   ["坐姿腿後肌伸展","背打直、從坐骨開始","左右 40 秒"],
+   ["股四頭肌伸展","先收緊該側臀部","左右 40 秒"],
+   ["小腿伸展 · 膝直 + 膝彎","兩個角度都要做","左右各 30 秒"],
+   ["足底筋膜球滾","酸點停 20 秒","每腳 60 秒"],
+   ["Y-T-W 背側肌力","收下巴、絕不聳肩","各 10 次"],
+   ["臀橋","最高點夾臀 2 秒","15 次"],
+   ["死蟲式","下背全程不離地","左右 8 次"]
+  ]},
+ night:{label:"睡前放鬆",note:"強度降到 3–4 分，重點在呼吸與降速，不追求角度。全程躺姿或坐姿，不做肌力動作。",
+  pool:[
+   ["仰躺腹式呼吸","4 秒吸、6 秒吐","10 次"],
+   ["坐姿深呼吸 + 聳肩放鬆","吐氣時讓肩膀掉下來","5 次"],
+   ["上斜方肌伸展","坐在床邊，動作放很慢","左右 30 秒"],
+   ["抱膝 + 左右輕搖","按摩下背","60 秒"],
+   ["躺姿脊椎旋轉","肩膀不離床，膝下可墊枕頭","左右 60 秒"],
+   ["躺姿 4 字伸展","強度只到 3–4 分","左右 45 秒"],
+   ["兒童式","臀部與額頭下都可墊枕頭","90 秒"],
+   ["蝴蝶式（靠牆坐）","完全被動，不要用手壓","60 秒"],
+   ["雙腳靠牆抬高","閉眼深呼吸","2–3 分鐘"]
+  ]},
+ senior:{label:"長輩 / 初學者（全程坐姿）",note:"椅子要靠牆或有人在旁，雙腳能踩到地面。每個動作結束後停 5 秒再換下一個，避免姿勢性低血壓。",
+  pool:[
+   ["坐姿深呼吸","慢慢吸、慢慢吐","5 次"],
+   ["肩膀上提下放","吐氣時放下","8 次"],
+   ["收下巴","幅度很小，緩慢進行","8 次"],
+   ["上斜方肌伸展","手抓椅面固定肩膀","左右 20 秒"],
+   ["雙手交扣往前推","背微彎，打開上背","15 秒"],
+   ["雙手交扣往上舉","舉不高就舉到能到的高度","15 秒"],
+   ["坐姿上半身左右轉","扶椅背輔助，不要用力甩","左右 5 次"],
+   ["坐姿側彎","一手抓椅面固定骨盆","左右 20 秒"],
+   ["坐姿 4 字臀部伸展","背打直往前傾","左右 20 秒"],
+   ["坐姿伸腿腿後肌伸展","腳跟著地、背打直","左右 20 秒"],
+   ["踝關節繞圈與勾伸","促進小腿循環","各 10 次"],
+   ["站起坐下","扶椅背，這是最重要的肌力動作","5 次"]
+  ]}
+};
+const RB_TIME = {5:"5 分鐘",10:"10 分鐘",20:"20 分鐘"};
+
+/* ============ 自我測試 ============ */
+const ST_ITEMS = [
+ {k:"a",t:"測試一：坐姿體前彎",d:"坐在地上雙腿伸直併攏，背打直後慢慢往前折。看你的指尖能到哪裡。",
+  opts:["碰不到膝蓋","到小腿中段","碰到腳踝","碰到腳趾","手掌能貼腳掌"],
+  res:["起點偏緊，第 7 章的腿後肌與第 6 章的髖是你的重點。","有基礎但受限，多半卡在骨盆後傾——回去看第 7 章第一節。","中等程度。可以開始加入 PNF 手法突破。","不錯的柔軟度。把重心放到肌力與控制上。","柔軟度充足。你更需要的是活動度（主動控制）與穩定訓練。"]},
+ {k:"b",t:"測試二：靠牆站立",d:"背靠牆站，腳跟離牆 5 公分。檢查後腦勺、上背、臀部能否同時貼牆。",
+  opts:["後腦勺完全貼不到","要很用力才勉強貼到","可以貼到但不舒服","輕鬆貼到且能維持"],
+  res:["典型的頭前傾姿勢。第 3、4 章是你的優先章節。","胸椎僵硬加深層頸屈肌無力。請優先做收下巴與 Y-T-W。","接近正常，繼續強化背側肌力就能穩定住。","姿勢基礎良好。把重點放在維持與活動度訓練。"]},
+ {k:"c",t:"測試三：背後扣手",d:"一手從肩上往下、另一手從腰後往上，看兩手指尖的距離。左右都測。",
+  opts:["差距超過 20 公分","10–20 公分","5–10 公分","指尖剛好碰到","可以互扣"],
+  res:["肩關節與胸椎活動度明顯受限，第 4 章請完整做完。","受限中等。門框胸大肌三高度與胸小肌伸展會很有感。","接近一般水準，持續做開書式與胸小肌伸展。","良好。注意左右差異，較緊那側多做一組。","活動度充足。請確認你也有相對應的肩胛穩定肌力。"]}
+];
+</script>
+<script>
+/* ============ 學習時數 · 研究實證 · 章節測驗 · 影片觀看重點 ============ */
+const LVL={meta:["統合分析／系統性回顧","m"],rct:["隨機對照試驗","r"],cpg:["臨床指引／專家共識","c"],cohort:["世代／觀察研究","o"],review:["理論回顧","v"]};
+
+const EXTRA = {
+ch1:{
+ mins:{read:6,research:5,quiz:3,practice:0,tool:0},
+ research:[
+  {lvl:"review",a:"Weppler & Magnusson",y:2010,j:"Physical Therapy",d:"理論回顧：比較「機械性延長」與「感覺調適」兩派假說",
+   find:"肌肉在伸展當下確實因黏彈性暫時變長，但此變化很快消退。單次伸展與 3–8 週短期課程帶來的活動度增加，<b>主要來自感覺調適（伸展耐受度提高）</b>，而非組織結構真的變長。",
+   mean:"你剛開始練伸展時的「變柔軟」，多半是身體變得比較能忍受拉扯，不是肌肉被拉長了。",
+   url:"https://doi.org/10.2522/ptj.20090012"},
+  {lvl:"meta",a:"Ingram et al.",y:2025,j:"Sports Medicine",d:"系統性回顧＋統合分析＋多變量統合迴歸；65 篇研究、1,542 人",
+   find:"長期靜態伸展透過兩條路徑改善活動度：<b>伸展耐受度提高</b>（Hedges' g = 0.74）與<b>肌腱單位僵硬度小幅下降</b>（g = 0.37）。<b>肌束長度不論急性或長期都沒有顯著改變。</b>",
+   mean:"規律伸展會讓你更耐拉、組織稍微變軟，但不會真的把肌肉纖維拉長——所以要的是持續，不是硬撐。",
+   url:"https://doi.org/10.1007/s40279-025-02204-7"},
+  {lvl:"meta",a:"Ingram et al.",y:2025,j:"Sports Medicine",d:"系統性回顧＋統合分析；189 篇研究、6,654 位成人",
+   find:"急性伸展對柔軟度為中等效果（g = 0.63），長期為大效果（g = 0.96）。效益在<b>單次累積 4 分鐘、每週累積 10 分鐘</b>就達到高原，再多沒有額外好處。<b>柔軟度基礎越差的人進步越多。</b>",
+   mean:"一個部位每週累積 10 分鐘就夠了。每天 1–2 分鐘分散做，比週末硬拉一小時更有效，而且越僵硬的人越有感。",
+   url:"https://doi.org/10.1007/s40279-024-02143-9"},
+  {lvl:"meta",a:"Behm et al.",y:2023,j:"Sports Medicine - Open",d:"系統性回顧＋統合分析；47 篇研究、1,658 人、110 個效果量",
+   find:"靜態、動態／彈震、PNF 三種伸展技術在急性提升活動度上<b>效果相當</b>（技術間差異 p = 0.72），整體相對對照組有顯著改善（ES ≈ 0.55）。",
+   mean:"不必糾結哪一種伸展法最強，選你做得下去、做得安全的那一種就好。",
+   url:"https://doi.org/10.1186/s40798-023-00652-x"},
+  {lvl:"meta",a:"Alizadeh et al.",y:2023,j:"Sports Medicine",d:"系統性回顧＋統合分析；55 篇研究、2,756 人",
+   find:"<b>全活動範圍的肌力訓練本身就能改善柔軟度</b>（ES = 0.73），且與伸展訓練相比無顯著差異（ES = 0.08）；肌力訓練再加伸展也沒有更好。未訓練／久坐者進步最大（ES = 1.04）。",
+   mean:"重訓不會讓你變硬，反而會變柔軟。久坐族做全範圍肌力訓練，收穫比想像中大得多。",
+   url:"https://doi.org/10.1007/s40279-022-01804-x"}
+ ],
+ quiz:[
+  {q:"你連續拉筋兩週後，前彎的角度明顯進步了。根據目前的研究，這個進步主要來自什麼？",
+   opts:["肌肉纖維（肌束）真的被拉長了","神經系統對拉伸的耐受度提高了","肌腱完全失去了彈性","關節囊被永久撐開"],a:1,
+   exp:"Ingram 等人 2025 年納入 65 篇研究的統合分析顯示，肌束長度不論急性或長期都沒有顯著改變；改善主要來自伸展耐受度提高（g = 0.74），以及肌腱單位僵硬度的小幅下降（g = 0.37）。"},
+  {q:"你想長期增加大腿後側的柔軟度。根據 189 篇研究的劑量分析，最有效率的做法是？",
+   opts:["每週日一次拉滿 60 分鐘","每個部位每週累積約 10 分鐘，分散在多天","每次都拉到 9 分痛才有效","只做動態伸展就好"],a:1,
+   exp:"Ingram 等人 2025 年的劑量反應分析發現，效益在「單次累積 4 分鐘、每週累積 10 分鐘」時就達到高原，超過此劑量沒有額外好處；而伸展強度與頻率均非顯著調節因子。頻率分散、總量足夠，比單次拉很久或拉很痛更實際。"},
+  {q:"以下哪一個說法符合現有的高等級證據？",
+   opts:["只有伸展才能增加關節活動度","重量訓練會讓人越練越僵硬","全活動範圍的肌力訓練改善柔軟度的效果，與伸展相當","靜態伸展的效果遠勝過動態伸展與 PNF"],a:2,
+   exp:"Alizadeh 等人 2023 年納入 55 篇研究的統合分析顯示，阻力訓練改善活動度的效果（ES = 0.73）與伸展訓練無顯著差異（ES = 0.08）。而 Behm 等人 2023 年的統合分析也顯示三種伸展技術在急性效果上彼此相當。"}
+ ],
+ guides:{
+  "nggK8vrHT6s":["注意講者怎麼定義「被動可到的角度」與「主動能控制的角度」——這是本章第一節的核心","聽到「活動度 = 柔軟度 + 控制力」時，回想你自己的危險地帶有多大"],
+  "qykv19d68fY":["重點在「運動前長時間靜態伸展會短暫降低爆發力」這段的數據解讀","注意講者如何區分「日常保養的伸展」與「運動前暖身的伸展」——兩者目的不同"],
+  "Te38mGf4rVk":["物理治療師談伸展的作用機轉，對照本章「伸展耐受度」那一節聽","注意他對「訓練後該不該拉」的立場，以及理由"],
+  "9uBkydCYOKE":["把這支當成本章的 FAQ 補充，重點在「壞處」那一段","聽完後回頭看本章的四張迷思對照卡，檢查有沒有衝突"]
+ }
+},
+
+ch2:{
+ mins:{read:4,research:5,quiz:3,practice:0,tool:5},
+ research:[
+  {lvl:"meta",a:"Behm et al.",y:2016,j:"Applied Physiology, Nutrition, and Metabolism",d:"系統性回顧；比較熱身中的靜態伸展、動態伸展與 PNF",
+   find:"伸展後立即測試，靜態伸展平均使表現下降 3.7%、PNF 下降 4.4%、動態伸展反而<b>提升 1.3%</b>。關鍵在劑量：每個肌群靜態伸展 <b>≥60 秒下降 4.6%，&lt;60 秒僅下降 1.1%</b>。",
+   mean:"運動前想拉筋沒問題，但每個部位控制在 60 秒以內，再接一段動態暖身，就不會影響出力。",
+   url:"https://doi.org/10.1139/apnm-2015-0235"},
+  {lvl:"meta",a:"Kay & Blazevich",y:2012,j:"Medicine & Science in Sports & Exercise",d:"系統性回顧；自 4,559 篇篩選出 106 篇符合條件的研究",
+   find:"靜態伸展 <b>&lt;30 秒</b>對最大肌力表現影響約 −1.1%（可忽略）、30–45 秒約 −1.9%（可忽略）；<b>只有 ≥60 秒才出現統計上顯著的力量與爆發力下降</b>。",
+   mean:"一般人日常做的 15–30 秒伸展，完全不會讓你「變沒力」——那是長時間伸展才會發生的事。",
+   url:"https://doi.org/10.1249/MSS.0b013e318225cb27"},
+  {lvl:"meta",a:"Lauersen et al.",y:2014,j:"British Journal of Sports Medicine",d:"隨機對照試驗之系統性回顧＋統合分析；25 篇 RCT、26,610 人、3,464 件傷害",
+   find:"<b>伸展對降低運動傷害無效</b>（RR 0.963，95% CI 0.846–1.095）；<b>肌力訓練把傷害風險降到約三分之一</b>（RR 0.315，95% CI 0.207–0.480），本體感覺訓練 RR 0.550。",
+   mean:"想少受傷，肌力訓練才是主角。伸展的價值在活動度與舒適度，不要指望它防傷。",
+   url:"https://pubmed.ncbi.nlm.nih.gov/24100287/"},
+  {lvl:"meta",a:"Herbert et al.",y:2011,j:"Cochrane Database of Systematic Reviews",d:"Cochrane 系統性回顧；12 篇隨機／半隨機試驗（含一篇 2,377 人的大型試驗）",
+   find:"以 100 分痠痛量表計，運動前伸展在隔天僅降低約 <b>0.5 分</b>、運動後伸展約 <b>1 分</b>、前後都做則一週內尖峰痠痛約降 4 分——<b>皆無臨床意義</b>。",
+   mean:"伸展不會讓你隔天不痠。痠痛要靠循序漸進的訓練量來管理，不要指望拉一拉就解決。",
+   url:"https://doi.org/10.1002/14651858.CD004577.pub3"},
+  {lvl:"meta",a:"Afonso et al.",y:2021,j:"Frontiers in Physiology",d:"RCT 系統性回顧＋統合分析；質性分析 11 篇 RCT、統合分析 10 篇（n = 229）",
+   find:"運動後伸展與被動休息相比，<b>24／48／72 小時的延遲性痠痛皆無顯著差異</b>（ES −0.09 至 −0.24），短期肌力恢復也無差異（ES −0.08）。",
+   mean:"練完拉一下是為了放鬆與活動度，不是為了加速恢復——別把它當恢復萬靈丹。",
+   url:"https://doi.org/10.3389/fphys.2021.677581"}
+ ],
+ quiz:[
+  {q:"你等一下要去打籃球。根據 Behm 等人的系統性回顧，暖身時該怎麼安排伸展？",
+   opts:["每個肌群靜態伸展 2 分鐘，拉得越透越好","以動態伸展為主，靜態伸展每個肌群控制在 60 秒以內","完全不要伸展，直接開打","只做 PNF，效果最強"],a:1,
+   exp:"Behm 等人 2016 年的回顧顯示：每肌群靜態伸展 ≥60 秒，表現平均下降 4.6%；<60 秒僅下降 1.1%。而動態伸展反而讓表現提升 1.3%。所以運動前以動態為主，靜態控制在 60 秒內。"},
+  {q:"一位跑者說：「我每天拉筋，就是為了不要受傷。」根據 26,610 人的統合分析，最準確的回應是？",
+   opts:["沒錯，伸展是預防傷害最有效的方法","伸展對降低傷害率沒有顯著效果，肌力訓練才能把風險降到約三分之一","伸展會增加受傷風險，應該停止","只要拉得夠痛就能預防傷害"],a:1,
+   exp:"Lauersen 等人 2014 年發表於 BJSM 的統合分析（25 篇 RCT、26,610 人）顯示，伸展的傷害預防效果 RR 0.963（無效），而肌力訓練 RR 0.315——約降到三分之一。這正是本課程每章都配肌力動作的原因。"},
+  {q:"伸展到定位後，你發現自己必須咬牙、憋氣才撐得住。這代表什麼？",
+   opts:["很好，代表強度足夠、效果最好","強度過高，神經系統會啟動保護性收縮，反而讓肌肉更緊","代表你的柔軟度已達極限，該停止練習了","代表這個動作不適合你，應該換一個"],a:1,
+   exp:"目標區間是 4–6 分「有感但不痛」。超過 7 分時會出現保護性收縮，你越用力拉、肌肉抵抗越強。實用檢查法：伸展中若能用平穩的聲音數到十，強度就是對的。"}
+ ],
+ guides:{
+  "3_Uydle_b8Y":["重點看「轉脖子」與「扭腰」兩個危險動作的示範與替代方案","對照本章第四節的三個高風險動作清單，確認你有沒有正在做"],
+  "aU86wIpmgz0":["跟著練一次呼吸——這是整套課程的底層技術，值得單獨花時間","注意「吸氣時肋骨往兩側撐開」與「聳肩式呼吸」的差別"],
+  "ZMrfXev-2iA":["重點在暖身的「順序」：什麼先做、什麼後做","注意講者對筋膜放鬆（滾筒）在暖身中定位的說明"],
+  "JEOdP2C5304":["醫師視角的安全界線，補充本章第五節「什麼時候不要伸展」","注意關於疼痛與不適如何拿捏的段落"]
+ }
+},
+
+ch3:{
+ mins:{read:7,research:5,quiz:3,practice:12,tool:0},
+ research:[
+  {lvl:"rct",a:"Tunwattanapong et al.",y:2016,j:"Clinical Rehabilitation",d:"隨機對照試驗；n = 96（慢性頸痛 VAS ≥5 且持續 ≥3 個月），伸展組每日 2 次、每週 5 天、共 4 週",
+   find:"伸展組疼痛比純衛教組多降 <b>1.4 分</b>（VAS，95% CI −2.2 至 −0.7），頸部功能多改善 4.8 分。<b>每週做滿 3 次以上者，功能與生活品質改善顯著優於做不到 3 次者</b>（p = 0.005、0.018）。",
+   mean:"光聽衛教不夠，真的動起來才有差；而且一週至少要做 3 次以上才看得到明顯效果。",
+   url:"https://doi.org/10.1177/0269215515575747"},
+  {lvl:"meta",a:"Rasmussen-Barr et al.",y:2023,j:"BMC Musculoskeletal Disorders",d:"系統性回顧的統合分析；25 篇系統性回顧、涵蓋 221 篇 RCT、17,321 人",
+   find:"比較動作控制、皮拉提斯、阻力訓練、傳統中國運動、瑜伽五種運動：短期而言<b>全部都能降低疼痛</b>，但<b>各運動類型之間沒有顯著差異</b>。",
+   mean:"沒有唯一正解的「最強頸部運動」——重點是你願意持續做的那一種。",
+   url:"https://doi.org/10.1186/s12891-023-06930-9"},
+  {lvl:"meta",a:"Tsiringakis et al.",y:2020,j:"Musculoskeletal Science and Practice",d:"系統性回顧＋統合分析；質性合成 17 篇、量性合成 10 篇",
+   find:"<b>深層頸屈肌動作控制訓練</b>在疼痛（Hedges' g = 0.323）與失能（g = 0.401）上<b>優於一般頸部肌力—耐力訓練</b>，屬小至中等效果量。",
+   mean:"低負荷的「點頭」訓練，效果比硬做頸部肌力訓練更好一點，而且更溫和——這就是本章動作 4、5 的依據。",
+   url:"https://doi.org/10.1016/j.msksp.2020.102220"},
+  {lvl:"meta",a:"Blomgren et al.",y:2018,j:"BMC Musculoskeletal Disorders",d:"系統性回顧；12 篇 RCT、502 名慢性頸痛患者",
+   find:"深層頸屈肌訓練有<b>強證據</b>能改善神經肌肉協調（顱頸屈曲測試表現提升、<b>淺層肌肉代償減少</b>）並改善頭前傾；但對高負荷下的肌力與耐力效果很小。",
+   mean:"深層頸屈肌訓練練的是「控制力」不是「力氣」——它教你的脖子別再用聳肩硬撐。",
+   url:"https://doi.org/10.1186/s12891-018-2324-z"},
+  {lvl:"meta",a:"Mahmoud et al.",y:2019,j:"Current Reviews in Musculoskeletal Medicine",d:"系統性回顧＋統合分析；15 篇橫斷面研究",
+   find:"成人／年長者中頸痛者的頭前傾角度確實較大，但<b>效果非常微弱</b>（MD 4.84，95% CI 0.14–9.54，下限貼近 0）；<b>青少年族群則完全沒有關聯</b>（MD −1.05）。",
+   mean:"頭前傾與頸痛只有很弱的關聯，在年輕族群甚至測不出來——不必因為體態照片不好看就恐慌。",
+   url:"https://doi.org/10.1007/s12178-019-09594-y"}
+ ],
+ quiz:[
+  {q:"你的上斜方肌長期緊繃痠痛。根據上交叉症候群的肌肉失衡模型，只按摩放鬆它為什麼常常無效？",
+   opts:["因為按摩的力道不夠大","因為深層頸屈肌與下斜方肌太弱，上斜方肌必須持續代償","因為上斜方肌本來就不該放鬆","因為應該改用熱敷才有效"],a:1,
+   exp:"上交叉症候群的核心是「緊的肌群」與「弱的肌群」交叉分布。上斜方肌之所以緊，往往是因為深層頸屈肌與中下斜方肌無力，它必須加班代償。只放鬆加班的員工卻不補人手，明天他還是得加班。"},
+  {q:"關於「深層頸屈肌訓練（收下巴）」，以下哪個說法最符合證據？",
+   opts:["應該用最大力量做，越用力效果越好","它主要改善的是神經肌肉協調與控制，而非高負荷肌力","做的時候要盡量低頭，讓下巴碰到胸口","它對頸痛沒有實證支持"],a:1,
+   exp:"Blomgren 等人 2018 年的系統性回顧顯示，深層頸屈肌訓練有強證據改善神經肌肉協調與減少淺層肌肉代償，但對高負荷下的肌力效果很小。而且動作是「水平後收」不是低頭——低頭時眼睛會往下看，正確動作眼睛應保持水平。"},
+  {q:"一位同事的體態照片顯示明顯頭前傾，但他完全不會脖子痛。根據 Mahmoud 等人的統合分析，最合理的解讀是？",
+   opts:["他一定很快就會開始痛","頭前傾與頸痛的關聯其實很弱，在青少年甚至測不出來","照片一定拍錯了","他應該立刻停止所有運動"],a:1,
+   exp:"Mahmoud 等人 2019 年納入 15 篇研究的統合分析顯示：成人族群頭前傾與頸痛的關聯效果量很小（信賴區間下限 0.14，幾乎貼近無效），青少年族群則完全沒有關聯。姿勢是風險因子之一，不是判決書。"}
+ ],
+ guides:{
+  "AWb8m3mvnnc":["跟著做完整 5 招，先建立體感","特別注意治療師固定肩膀的手法——沒有固定住，伸展就會跑掉","做完回頭對照本章動作 1、2 的「常見錯誤」清單"],
+  "4jV4Hgccd6k":["全程坐姿，是本章「辦公室 60 秒方案」的實作版","注意每個動作停留的時間長度，跟著數"],
+  "gkLzL9rr-bo":["重點看上斜方肌與提肩胛肌兩個動作的<b>手部位置</b>差異","提肩胛肌那一招請確認有先轉頭 45 度再低頭"],
+  "jgHEepRQlGo":["公立醫院衛教版，動作最保守、最安全，適合長輩","注意它同時包含伸展與肌力兩類動作——這正是本章的核心立場"],
+  "xcKCH00zSaU":["注意「肩胛骨往下往內」與「單純夾背」的差別——這是本章動作 6 的關鍵","看完可以回頭檢查你的 W 字後收有沒有變成聳肩"]
+ }
+},
+
+ch4:{
+ mins:{read:8,research:4,quiz:3,practice:12,tool:0},
+ research:[
+  {lvl:"meta",a:"Barrett et al.",y:2016,j:"Manual Therapy",d:"系統性回顧；八個資料庫檢索後納入 10 篇研究",
+   find:"有<b>中等程度證據</b>顯示有肩痛與無肩痛族群的<b>胸椎後凸角度並無顯著差異</b>；但有<b>強證據</b>顯示挺直姿勢下的肩關節最大活動度大於駝背姿勢。",
+   mean:"駝背不見得是肩痛的原因，但當下把胸椎打開，肩膀確實舉得比較高——胸椎活動度練的是「動作空間」，不是在矯正一個病。",
+   url:"https://doi.org/10.1016/j.math.2016.07.008"},
+  {lvl:"meta",a:"Cross et al.",y:2011,j:"Journal of Orthopaedic & Sports Physical Therapy",d:"系統性回顧；自 44 篇篩選後納入 6 篇 RCT",
+   find:"胸椎介入對疼痛的效果量 0.38–4.03、關節活動度效果量 1.40–3.52（大效果）；但作者明確警告<b>整體證據薄弱，且僅為短期改善</b>。",
+   mean:"鬆動胸椎確實能立即讓脖子比較鬆、轉得比較開，但這是短期效果，不能取代長期訓練。",
+   url:"https://doi.org/10.2519/jospt.2011.3670"},
+  {lvl:"cohort",a:"Grob et al.",y:2007,j:"European Spine Journal",d:"橫斷面對照研究（影像學）；n = 107（頸痛 54 人 vs 無頸痛 53 人，皆 45 歲以上）",
+   find:"兩組在整體頸椎曲度、各節段角度、<b>「直頸／後凸變形」發生率上均無顯著差異</b>（後凸盛行率：疼痛組 23%、無痛組 17%）。作者結論這類發現「不必然代表疼痛原因」。",
+   mean:"X 光上的「頸椎變直」很常見，有頸痛和沒頸痛的人比例差不多，不必把它當成判決書。",
+   url:"https://doi.org/10.1007/s00586-006-0254-1"},
+  {lvl:"meta",a:"Lauersen et al.",y:2018,j:"British Journal of Sports Medicine",d:"系統性回顧＋統合分析；6 篇研究、7,738 位 12–40 歲運動員",
+   find:"肌力訓練降低傷害風險（校正後 RR 0.338），且<b>有明確的劑量效應</b>——肌力訓練量每增加 10%，傷害風險再降超過 4 個百分點；介入安全、依從性高。",
+   mean:"本章的 Y-T-W 不是可選項。肌力訓練練得越紮實，保護力越強，而且是有劑量關係的。",
+   url:"https://doi.org/10.1136/bjsports-2018-099078"}
+ ],
+ quiz:[
+  {q:"胸椎僵硬為什麼會同時造成肩頸痛與下背痛？",
+   opts:["因為胸椎會直接壓迫神經","因為胸椎不動，它該做的旋轉與後仰會外包給頸椎、肩關節與腰椎代償","因為胸椎連著心臟","因為胸椎變形會改變身高"],a:1,
+   exp:"脊椎的分工是「頸椎活動、胸椎活動、腰椎穩定」。胸椎罷工後，任務往上外包給頸椎與肩關節（肩頸痛、肩夾擠），往下外包給腰椎（但整段腰椎只有約 5–13 度的旋轉能力）。這就是為什麼很多治不好的肩頸痛與下背痛，源頭在中間這一段。"},
+  {q:"根據 Barrett 等人的系統性回顧，關於「駝背與肩痛」最準確的說法是？",
+   opts:["駝背是肩痛的直接原因，必須立刻矯正","有肩痛與無肩痛族群的胸椎後凸角度並無顯著差異，但挺直姿勢下肩膀確實舉得比較高","駝背的人肩關節活動度反而更好","兩者完全無關，胸椎不需要練"],a:1,
+   exp:"Barrett 等人 2016 年的回顧發現：中等證據顯示兩族群的後凸角度無顯著差異（所以駝背不見得是「原因」），但強證據顯示挺直時肩關節最大活動度大於駝背時（所以打開胸椎確實有立即的功能價值）。練胸椎是為了動作空間，不是矯正一個病。"},
+  {q:"你做完門框胸大肌伸展覺得胸口很鬆，但三小時後又捲回去了。最可能的原因是？",
+   opts:["伸展的時間不夠久，應該拉 10 分鐘","沒有搭配背側肌力訓練，沒有力量把肩胛骨拉回正確位置","應該改用更痛的角度","胸大肌天生就無法改變"],a:1,
+   exp:"2025 年國際專家共識明確指出：單靠伸展無法改善姿勢，必須搭配背側無力肌群的肌力訓練。胸肌被拉開了，卻沒有任何力量守住新的位置，重力和習慣會在幾小時內把你捲回去——這就是 Y-T-W 存在的理由。"}
+ ],
+ guides:{
+  "m_gV2Y6-JxI":["四個胸椎動作，注意每一個的「支點」在哪裡","特別看治療師如何避免用腰去代償後仰"],
+  "QMxRXMTK-34":["對應本章動作 2。重點在「肩膀主動往後往下沉」這個細節","如果手在伸展時發麻，代表角度太大壓到神經束——影片中也有提到"],
+  "iSIN98HKv0c":["辦公室可做版本，五個動作都不需要躺下","注意肩胛骨活化與單純「夾背」的差別"],
+  "Wh6Y-pKM7rA":["對應本章動作 4（開書式）。注意骨盆與膝蓋固定的重要性","做完立刻測轉身角度，你會發現差異"],
+  "8PHI73BHETk":["注意他安排「先鬆什麼、再練什麼」的順序邏輯","把他的 6 週規劃跟本課程第 8 章的 8 週計畫對照著看"]
+ }
+},
+
+ch5:{
+ mins:{read:8,research:6,quiz:3,practice:12,tool:0},
+ research:[
+  {lvl:"cpg",a:"Hartvigsen et al.（Lancet 下背痛系列 1）",y:2018,j:"The Lancet",d:"實證綜整／全球疾病負擔回顧",
+   find:"下背痛造成的失能人年在 1990–2015 年增加 <b>54%</b>，為<b>全球失能之首要原因</b>。<b>絕大多數患者找不到特定的結構性病因</b>；中樞疼痛調節機轉與疼痛認知在慢性失能性下背痛中扮演重要角色。",
+   mean:"大多數下背痛根本查不到「壞掉的零件」。你怎麼看待疼痛，跟脊椎長什麼樣一樣重要。",
+   url:"https://doi.org/10.1016/S0140-6736(18)30480-X"},
+  {lvl:"cpg",a:"Foster et al.（Lancet 下背痛系列 2）",y:2018,j:"The Lancet",d:"臨床指引與實證綜整",
+   find:"第一線處置為<b>「非藥物治療：支持自我管理與恢復正常活動的衛教，以及運動」</b>；藥物、影像檢查與手術應審慎使用。全球現況是影像、臥床、鴉片類藥物與手術被<b>過度使用</b>，而建議的第一線治療被<b>低度使用</b>。",
+   mean:"全球最高規格的實證共識說：下背痛的第一線是衛教＋動起來，不是照 X 光、不是躺著休息。",
+   url:"https://doi.org/10.1016/S0140-6736(18)30489-6"},
+  {lvl:"meta",a:"Hayden et al.",y:2021,j:"Cochrane Database of Systematic Reviews",d:"Cochrane 系統性回顧＋統合分析；<b>249 篇 RCT、24,486 人</b>",
+   find:"運動治療相較不治療／常規照護／安慰劑，疼痛平均多降 <b>15.2 分</b>（0–100 量表，達臨床顯著），功能受限多改善 6.8 分（中等品質證據）。",
+   mean:"在百分制的疼痛量表上，規律運動大約能把痛減掉 15 分——這是目前慢性下背痛最紮實的一項工具。",
+   url:"https://doi.org/10.1002/14651858.CD009790.pub2"},
+  {lvl:"meta",a:"Saragiotto et al.",y:2016,j:"Cochrane Database of Systematic Reviews",d:"Cochrane 系統性回顧＋統合分析；29 篇 RCT、2,431 人",
+   find:"動作控制訓練（核心穩定）相較「其他形式運動」，<b>在所有追蹤時間點與所有結果指標上都沒有臨床上更有效</b>。作者建議運動選擇「應取決於病人偏好、訓練背景、成本與安全性」。",
+   mean:"核心訓練沒有比其他運動更神——選你做得下去、做得安全的那一種就好。",
+   url:"https://doi.org/10.1002/14651858.CD012004"},
+  {lvl:"meta",a:"Swain et al.",y:2020,j:"Journal of Biomechanics",d:"傘狀回顧（系統性回顧的回顧）；41 篇系統性回顧",
+   find:"久坐、久站、彎腰姿勢與下背痛之間<b>有相關性，但證據無法支持因果關係</b>；文獻對於時序先後與劑量反應的結果彼此矛盾，整體<b>對因果性沒有共識</b>。",
+   mean:"坐姿不良「和」背痛常一起出現，不代表坐姿不良「造成」背痛。把疼痛全歸咎於姿勢是過度簡化。",
+   url:"https://doi.org/10.1016/j.jbiomech.2019.08.006"},
+  {lvl:"meta",a:"Chun et al.",y:2017,j:"The Spine Journal",d:"系統性回顧＋統合分析；13 篇研究、1,723 人（下背痛 796／健康對照 927）",
+   find:"<b>下背痛族群的腰椎前凸角度反而比健康人「更小」而非更大</b>（年齡配對後 SMD = −0.33），與「腰太凹就會痛」的傳統說法方向相反，且效果量屬小。",
+   mean:"「骨盆前傾、腰太凹就會腰痛」並沒有被證據支持——別因為體態照片就緊張。",
+   url:"https://doi.org/10.1016/j.spinee.2017.04.034"}
+ ],
+ quiz:[
+  {q:"根據「關節逐節交替」的模型，腰椎在整條脊椎中的主要職責是什麼？",
+   opts:["旋轉——它是身體最主要的轉身關節","穩定——上下的髖與胸椎負責活動，腰椎負責穩住","延展——它要盡量增加彎曲角度","支撐頭部重量"],a:1,
+   exp:"從足踝往上，關節是「活動→穩定→活動→穩定」交替排列的：髖要活動、腰椎要穩定、胸椎要活動。整段腰椎的旋轉能力只有約 5–13 度，當髖與胸椎罷工，腰椎就被迫做它不擅長也不安全的動作。"},
+  {q:"根據 Lancet 2018 年下背痛系列，非特異性下背痛的第一線處置應該是？",
+   opts:["立刻照 X 光或 MRI 找出結構問題","臥床休息直到不痛","衛教（支持自我管理與恢復正常活動）加上運動","盡早考慮手術"],a:2,
+   exp:"Foster 等人指出第一線為非藥物治療——支持自我管理與恢復正常活動的衛教，以及運動；藥物、影像與手術應審慎使用。全球現況正好相反：影像、臥床、鴉片類與手術被過度使用，而第一線治療被低度使用。"},
+  {q:"你在做死蟲式時，發現下背會離開地板拱起來。正確的處理方式是？",
+   opts:["繼續做，久了自然就會貼住","縮小手腳伸出的範圍，直到下背能全程貼地","改用更快的速度做","屏住呼吸讓核心更緊"],a:1,
+   exp:"死蟲式唯一的判斷標準就是「下背有沒有離開地板」。下背離地代表你伸太遠、超出目前的核心控制能力，應該縮小活動範圍。另外全程必須維持呼吸，憋氣是最常見的錯誤之一。"}
+ ],
+ guides:{
+  "xkc1D22OUzI":["先跟著跑一次完整五招建立體感","注意每個動作他強調的「不要用腰去做」的提醒"],
+  "9HB-QuhGwnc":["對應本章動作 1。重點看「一節一節動」與「整條背像板子一起翻」的差別","注意胸椎那一段最容易偷懶"],
+  "fQWov8gkS_M":["注意另一腳要屈膝踩地、不要伸直——伸直會讓髂腰肌拉扯腰椎","全程躺姿，適合早上起床卡卡時在床上先做"],
+  "cborst0Nai8":["5 分鐘短版，適合排進每日課表","治療師會解釋每個動作在處理哪一條肌肉，值得聽"],
+  "9WySbDocrhk":["週末加長版，15 分鐘完整 routine","強度比前面幾支高，先確認前面的動作都做得順再挑戰"],
+  "VPa-SA0dAw0":["可以直接當成本章的「上班版」課表，不需要離開座位","注意坐姿前傾時背要打直，不是駝背低頭"]
+ }
+},
+
+ch6:{
+ mins:{read:8,research:4,quiz:3,practice:15,tool:0},
+ research:[
+  {lvl:"rct",a:"Mellor et al.（LEAP trial）",y:2018,j:"British Journal of Sports Medicine",d:"前瞻性、單盲隨機臨床試驗；204 人（平均 54.8 歲），分「教育＋運動」、類固醇注射、觀望三組",
+   find:"8 週時整體改善成功率：<b>教育＋運動 77%</b>、類固醇注射 58%、觀望 29%；52 週時仍為 <b>78%</b> / 57% / 52%。",
+   mean:"臀部外側疼痛（臀肌肌腱病變），做對的漸進式臀肌訓練＋衛教，效果比打針更好也更持久。",
+   url:"https://doi.org/10.1136/bjsports-2018-k1662rep"},
+  {lvl:"meta",a:"Sadler et al.",y:2019,j:"BMC Musculoskeletal Disorders",d:"系統性回顧（病例對照研究）；24 篇，下背痛 1,088 人、健康對照 998 人",
+   find:"下背痛族群的<b>臀中肌肌力較弱、激痛點較多</b>；但在肌肉活化量、疲勞度、活化時序、橫斷面積上證據不一致、無定論（異質性過高，未做統合分析）。",
+   mean:"臀中肌弱和下背痛確實常同時出現，值得練，但別把它當成腰痛的唯一原因。",
+   url:"https://doi.org/10.1186/s12891-019-2833-4"},
+  {lvl:"meta",a:"Dzakpasu et al.",y:2021,j:"International Journal of Behavioral Nutrition and Physical Activity",d:"系統性回顧＋統合分析；79 篇研究（26 篇進入統合分析）",
+   find:"全日久坐與下背痛相關（OR = 1.19）；<b>職場久坐與下背痛 OR = 1.47、與頸肩痛 OR = 1.73</b>；與四肢疼痛則不顯著。",
+   mean:"坐越久，腰背頸肩不舒服的機率確實較高——中間起來動一動是有意義的。",
+   url:"https://doi.org/10.1186/s12966-021-01191-y"},
+  {lvl:"meta",a:"Chun et al.",y:2017,j:"The Spine Journal",d:"系統性回顧＋統合分析；13 篇研究、1,723 人",
+   find:"下背痛族群的腰椎前凸角度反而<b>比健康人更小</b>（SMD = −0.33），與「骨盆前傾造成腰痛」的方向相反。",
+   mean:"「下交叉症候群」是一個有用的<b>教學模型</b>，幫助你理解哪些肌肉該鬆、哪些該練；但它作為疼痛的因果解釋，目前沒有高等級證據支持。練是對的，但不用把體態當成判決書。",
+   url:"https://doi.org/10.1016/j.spinee.2017.04.034"}
+ ],
+ quiz:[
+  {q:"做單跪姿髖屈肌伸展時，最關鍵也最常被做錯的一步是什麼？",
+   opts:["把前腳膝蓋盡量往前推超過腳尖","進入姿勢前先做骨盆後傾，並全程維持","把身體用力往前傾倒","閉氣以增加核心壓力"],a:1,
+   exp:"錯誤做法是往前推髖時腰跟著前凸（骨盆前傾）。這時你感覺到的「拉扯」來自腰椎擠壓，不是髂腰肌被拉長——所以會覺得下背酸。正確順序：先骨盆後傾（收緊同側臀部、恥骨往肚臍捲），維持住，再把身體往前平移。"},
+  {q:"根據 LEAP 試驗（204 人 RCT），臀部外側疼痛（臀肌肌腱病變）最有效的處置是？",
+   opts:["類固醇注射","教育加上漸進式運動訓練","完全休息、觀望等它自己好","冰敷"],a:1,
+   exp:"Mellor 等人 2018 年發表於 BJSM 的 LEAP 試驗：8 週時成功率為教育＋運動 77%、注射 58%、觀望 29%；到 52 週時教育＋運動仍維持 78%，而注射組已降到 57%。運動的優勢不只在當下，更在長期。"},
+  {q:"你的臀部深處痛，而且咳嗽、打噴嚏時會明顯加劇。這個線索比較指向？",
+   opts:["梨狀肌症候群，應該加強拉梨狀肌","腰椎椎間盤相關的神經根問題，應先就醫評估","單純的臀大肌僵硬","髖關節退化"],a:1,
+   exp:"咳嗽、打噴嚏時加劇是重要的鑑別點——這會增加腦脊髓液壓力，指向神經根受刺激而非單純肌肉問題。此外若疼痛延伸過膝蓋、伴隨小腿或腳掌的麻與無力，也應先就醫，不要自行大力伸展。"}
+ ],
+ guides:{
+  "HunqrgPl5R4":["九招完整跟練，先做一次建立體感","注意每個動作對應的是髖的哪一個方向（屈、伸、內旋、外旋）"],
+  "CdcXoEwzbX8":["對應本章動作 1。重點確認治療師示範的「骨盆位置」","30 秒快速版，適合當辦公室起身時的單一動作"],
+  "8OOzPlUwKaE":["臀大肌單一動作細解，動作放很慢好跟","注意膝蓋往外推開的角度"],
+  "v1d-HF_5iG0":["坐、躺、趴三種姿勢版本，挑一個你環境允許的","注意梨狀肌與臀大肌的感受位置差異"],
+  "LsMjLUe0g6U":["銀髮族低強度版本，動作幅度小、有扶持","可直接當成長輩的髖部保養課表"],
+  "MgAa52GyKWk":["內收肌與開髖的完整流程，10 分鐘","注意蛙式時保持背部平坦，不要塌腰"],
+  "GULBGt5PPF8":["對應本章動作 3（90/90）的專項教學","重點在「背打直、從髖關節折」，不是駝背前傾"],
+  "nYSq6XT8VTU":["進階選項。膝蓋不適者請先看影片中的退階版本說明","前腳小腿的角度會直接改變強度，慢慢調整"]
+ }
+},
+
+ch7:{
+ mins:{read:8,research:4,quiz:3,practice:14,tool:0},
+ research:[
+  {lvl:"meta",a:"Basson et al.",y:2017,j:"Journal of Orthopaedic & Sports Physical Therapy",d:"系統性回顧＋統合分析；40 篇隨機試驗（17 篇為低偏誤風險）",
+   find:"神經動力學技術（neural mobilization）對<b>慢性下背痛</b>可顯著降低失能（Oswestry 平均差 −9.26）與疼痛（−1.78，皆 p &lt; .001）；對慢性頸-臂疼痛 −1.89。但對腕隧道症候群療效有限。",
+   mean:"溫和的「神經滑動」動作對下背與坐骨神經相關的腿部不適有幫助——但不是所有神經症狀都適用。",
+   url:"https://doi.org/10.2519/jospt.2017.7117"},
+  {lvl:"rct",a:"Rathleff et al.",y:2015,j:"Scandinavian Journal of Medicine & Science in Sports",d:"隨機對照試驗，12 個月追蹤；48 名足底筋膜炎患者，鞋墊＋每日伸展 vs 鞋墊＋隔日高負荷肌力訓練",
+   find:"3 個月時<b>肌力組的足部功能指數比伸展組低 29 分</b>（95% CI 6–52，p = 0.016）；到 12 個月時兩組相當。",
+   mean:"腳跟痛不要只拉筋，加入「腳趾下墊毛巾的慢速單腳提踵」能讓你更快好起來。",
+   url:"https://doi.org/10.1111/sms.12313"},
+  {lvl:"cpg",a:"Koc et al.",y:2023,j:"Journal of Orthopaedic & Sports Physical Therapy",d:"臨床實務指引（Heel Pain – Plantar Fasciitis: Revision 2023）",
+   find:"<b>足底筋膜專一性伸展＋腓腸肌／比目魚肌伸展為 Grade A</b>（短期與長期皆能減痛、改善功能）；足踝肌群阻力訓練為 Grade C；單獨使用鞋墊為 Grade B（不建議單獨使用）。",
+   mean:"伸展仍是足底筋膜炎的第一線建議，肌力訓練是有價值的加分項，兩者搭配最實在。",
+   url:"https://doi.org/10.2519/jospt.2023.0303"},
+  {lvl:"cohort",a:"Backman & Danielson",y:2011,j:"The American Journal of Sports Medicine",d:"前瞻性世代研究（1 年追蹤）；90 名青少年精英籃球員納入、75 名完成",
+   find:"1 年內 16% 發生髕腱病變；<b>發病者踝背屈角度顯著較小</b>（平均少 4.7–5.1°）。<b>背屈 &lt; 36.5° 者一年內發病風險 18.5–29.4%，&gt; 36.5° 者僅 1.8–2.1%</b>。",
+   mean:"腳踝背屈太緊會讓膝蓋承受更大壓力——小腿與踝關節的活動度值得單獨花時間練。",
+   url:"https://doi.org/10.1177/0363546511420552"}
+ ],
+ quiz:[
+  {q:"你抬腿時腿後很緊。加上「勾腳＋低頭」後緊繃感明顯增加。這代表什麼？",
+   opts:["肌肉真的很短，應該用力靜態拉更久","比較像神經張力，應改做坐骨神經滑動而非用力靜態拉","代表你的柔軟度天生就差","代表你需要更用力的按摩"],a:1,
+   exp:"勾腳與低頭都會增加坐骨神經的張力，卻不會改變肌肉長度。如果這兩個動作明顯加劇緊繃，那是神經張力而非肌肉短縮。此時用力靜態拉只會讓神經更敏感——應該改做「一端拉、另一端放」的神經滑動，且絕對不要停留。"},
+  {q:"你的小腿伸展一直只做「膝蓋打直、往前推牆」那一種。這樣會漏掉什麼？",
+   opts:["什麼都不會漏，這一種就夠了","比目魚肌——它只跨過踝關節，必須膝蓋微彎才拉得到","腓腸肌","腿後肌"],a:1,
+   exp:"腓腸肌跨過膝與踝兩個關節，所以要「膝蓋打直」才拉得到；比目魚肌只跨過踝關節，必須「膝蓋微彎」才拉得到。只做一種角度，等於有一半的小腿從來沒被拉到——而比目魚肌與足底筋膜炎、跟腱問題關係密切。"},
+  {q:"根據 Rathleff 等人的 RCT，足底筋膜炎除了伸展之外，加入什麼能讓短期恢復更快？",
+   opts:["每天冰敷 30 分鐘","腳趾下墊毛巾的高負荷慢速單腳提踵訓練","完全不走路","更用力地滾按摩球"],a:1,
+   exp:"Rathleff 等人 2015 年的 RCT 顯示：3 個月時高負荷肌力訓練組的足部功能指數比純伸展組低 29 分（即改善更多）。不過 2023 年的 JOSPT 臨床指引仍將伸展列為 Grade A、阻力訓練為 Grade C——所以最合理的做法是兩者並用。"}
+ ],
+ guides:{
+  "VHMqYxoYqoU":["完整腿部跟練，動作和緩，適合當本章的第一支","注意每個動作停留的秒數，跟著數"],
+  "HD9hT2HhDs8":["對應本章動作 1，重點是「從坐骨開始」這個關鍵手法","注意背打直與駝背摸腳尖的差別——這決定了你到底拉到什麼"],
+  "-Qbnp7chh6E":["注意膝蓋的指向與骨盆位置——這兩件事決定強度落在大腿還是下背","跪姿版強度較高，膝蓋不適者請改看下面的椅子版"],
+  "AsvTV8B2zKw":["對應本章動作 4。<b>務必看完兩條肌肉的分別處理</b>","注意膝直與膝彎時，拉扯位置從小腿肚移到跟腱附近"],
+  "c9dujKg9F9A":["對應本章動作 6，神經滑動的正確操作","注意「絕對不要停留」這個原則——神經不喜歡被持續拉扯"],
+  "oYSXZsQx6aU":["不需要跪地或躺下，是本章股四頭肌動作的最低門檻版本","注意椅子要穩固、最好靠牆，避免後滑"],
+  "kyj0Kw-R79s":["短片好複習，適合存起來當每日的快速提醒","注意腿後肌伸展時骨盆有沒有跟著往前轉——這是本章動作 1 的重點"],
+  "Ky7_Hhp6Me0":["注意踝關節活動度與平衡能力的關聯——對應本章研究實證第 4 篇（背屈 &lt; 36.5° 的風險）","平衡訓練那一段可以直接加進你的日常課表"]
+ }
+},
+
+ch8:{
+ mins:{read:6,research:6,quiz:3,practice:0,tool:5},
+ research:[
+  {lvl:"rct",a:"Waongenngarm et al.",y:2021,j:"Scandinavian Journal of Work, Environment & Health",d:"三臂群集隨機對照試驗；n = 193 高風險辦公室工作者，追蹤 6 個月，96% 完訪",
+   find:"6 個月內<b>頸痛發生率：主動休息 17%、姿勢變換 17%、對照組 44%</b>；<b>下背痛：9%、7%、對照組 33%</b>（調整後 HR 低至 0.19）。",
+   mean:"上班時定時起身動一動，能把半年內新發生頸痛的機率從四成多壓到不到兩成，下背痛更是降到三分之一以下。<b>這是本課程「課表 A」的直接依據。</b>",
+   url:"https://doi.org/10.5271/sjweh.3949"},
+  {lvl:"meta",a:"Shrestha et al.",y:2018,j:"Cochrane Database of Systematic Reviews",d:"Cochrane 系統性回顧＋統合分析；34 篇研究、3,397 人",
+   find:"升降桌在短期可減少工作中久坐約 <b>100 分鐘／天</b>，但中期（3–12 個月）僅剩約 <b>57 分鐘／天</b>，且證據品質為「低」。",
+   mean:"設備一開始很有用，但效果會隨時間衰退——<b>設備不會取代習慣</b>，真正有效的是主動安排的起身時間。",
+   url:"https://doi.org/10.1002/14651858.CD010912.pub5"},
+  {lvl:"meta",a:"Parry et al.",y:2019,j:"Cochrane Database of Systematic Reviews",d:"Cochrane 系統性回顧；10 篇研究、955 人",
+   find:"現有證據<b>不足以證明</b>「增加站立或走動」的職場介入（升降桌、跑步機工作站、活動追蹤器）能減少肌肉骨骼症狀；證據品質為低至極低。",
+   mean:"買站立式辦公桌不等於解決久坐問題。真正做出「規律活動與伸展」的行為才是重點。",
+   url:"https://doi.org/10.1002/14651858.CD012487.pub2"},
+  {lvl:"rct",a:"Bisconti et al.",y:2020,j:"The Journal of Physiology",d:"隨機分組對照試驗；39 位健康成人，12 週、每週 5 次共 60 次訓練",
+   find:"伸展組血流介導擴張提升 <b>25%（膕動脈）</b>與 8%（肱動脈）；<b>頸-股動脈脈波傳導速度下降 25%</b>；收縮壓降 4%、舒張壓降 8%。<b>停練 6 週後血壓與血管功能回到基線。</b>",
+   mean:"規律伸展不只練柔軟度，還能讓血管更有彈性、血壓略降——但停練就會退回去，重點是持續。",
+   url:"https://doi.org/10.1113/JP279866"},
+  {lvl:"cohort",a:"Araújo et al.",y:2025,j:"European Journal of Preventive Cardiology",d:"前瞻性世代研究；4,282 位 46–75 歲成人，中位追蹤 12.3 年",
+   find:"坐立測試（滿分 10）分數越低死亡率越高：<b>滿分組死亡率 3.7%，0–4 分組 42.1%</b>；校正後最低分 vs 最高分的自然死亡 HR = <b>3.84</b>、心血管死亡 HR = 6.05。",
+   mean:"能不能不靠手撐從地板起身，是很好的健康指標。把這件事練回來，值得長期投資。",
+   url:"https://doi.org/10.1093/eurjpc/zwaf325"},
+  {lvl:"cohort",a:"Brito et al.",y:2014,j:"European Journal of Preventive Cardiology",d:"世代研究；2,002 位 51–80 歲成人，中位追蹤 6.3 年",
+   find:"以坐立測試 8–10 分為對照，6–7.5 分 HR 1.84、3.5–5.5 分 HR 3.44、0–3 分 HR 5.44。<b>坐立測試每多 1 分，存活率提升約 21%。</b>",
+   mean:"柔軟度、肌力與平衡的組合是可以練出來的長壽本錢——而且每進步 1 分都算數。",
+   url:"https://doi.org/10.1177/2047487312471759"}
+ ],
+ quiz:[
+  {q:"根據 Waongenngarm 等人的群集 RCT（193 人、追蹤 6 個月），辦公室工作者定時起身活動的效果是？",
+   opts:["沒有顯著差異","把 6 個月內新發生頸痛的機率從 44% 降到 17%，下背痛從 33% 降到 7–9%","只對已經有疼痛的人有效","反而增加疼痛發生率"],a:1,
+   exp:"這項研究把 193 位高風險辦公室工作者隨機分為「主動休息」、「姿勢變換」與對照三組。6 個月內頸痛發生率為 17% / 17% / 44%，下背痛為 9% / 7% / 33%。這正是本課程「課表 A：辦公室 5 分鐘」的直接依據。"},
+  {q:"你買了一張升降桌，打算靠它解決久坐問題。根據 Cochrane 回顧，最務實的預期是？",
+   opts:["升降桌能長期徹底解決久坐與疼痛問題","短期能減少約 100 分鐘/天的久坐，但 3–12 個月後衰退到約 57 分鐘，且證據不足以證明能減少肌肉骨骼症狀","升降桌完全沒有任何效果","站著工作一定比坐著健康"],a:1,
+   exp:"Shrestha 等人 2018 年的 Cochrane 回顧顯示效果會隨時間衰退（100 → 57 分鐘/天），且證據品質為「低」；Parry 等人 2019 年另一篇 Cochrane 回顧則指出，現有證據不足以證明這類介入能減少肌肉骨骼症狀。設備不會取代習慣。"},
+  {q:"你執行課程 4 週後完全沒有進步。根據課程建議，第一件該檢查的事是？",
+   opts:["把每個動作的強度提高到 8–9 分","檢查執行頻率——每週低於 3 次通常無效","改成每次拉 10 分鐘","放棄伸展，改做別的運動"],a:1,
+   exp:"Ingram 等人 2025 年的劑量分析指出，伸展強度並非顯著的調節因子，而總量與持續性才是關鍵；Tunwattanapong 等人的 RCT 也顯示「每週做滿 3 次以上」的人改善明顯優於做不到 3 次的人。沒進步時該加的是頻率，不是強度。"}
+ ],
+ guides:{
+  "e6KfzPVTyRM":["課表 A 的跟練版本，全程坐姿，5 分鐘","建議直接設成每天兩次的行事曆提醒"],
+  "CBzyr-wKxfA":["課表 B 的跟練版本，以動態為主","注意早晨不要一開始就做大角度靜態伸展"],
+  "eJbPPcN69h8":["課表 C 的跟練版本，每週 2–3 次的主課表","建議先做 3–5 分鐘輕度活動讓身體發熱再開始"],
+  "itySCA6g560":["把注意力放在呼吸節奏，不追求角度——這是睡前課表的核心原則","強度只做到 3–4 分即可，目的是降速不是進步"],
+  "YFfCe2p-Kek":["椅子請靠牆或有人在旁，避免後滑——這是長輩執行時最重要的一件事","每個動作結束後停 5 秒再換下一個，避免姿勢性低血壓"],
+  "Djg1K11pBTk":["內容與上一支國語版完全相同，依長輩慣用語言選一個就好","可以直接傳這個連結給家中長輩，不需要看本頁其他內容"],
+  "dHL_DkfF3p0":["動作最保守，適合體能較弱或剛開始的長輩","由衛生署長者健康服務製作，動作設計有機構把關"],
+  "zF_2-21l0cw":["中高齡站姿動態版，強度比坐姿版略高","確認站立平衡沒問題再挑戰，旁邊最好有扶手"],
+  "-g9B1jklK3I":["動作簡單好記，值得背下來當作沒有裝置時的備案","10 分鐘涵蓋全身，適合當你「只做一件事」的預設選項"]
+ }
+}
+};
+
+/* 把附加資料掛到 CH 上 */
+CH.forEach(c=>{
+  const e=EXTRA[c.id]; if(!e) return;
+  c.mins=e.mins; c.research=e.research; c.quiz=e.quiz;
+  c.videos.forEach(v=>{ v.guide=(e.guides&&e.guides[v.id])||null; });
+});
+
+/* 時數計算 */
+function chMins(c){const m=c.mins||{};return (m.read||0)+(m.research||0)+(m.quiz||0)+(m.practice||0)+(m.tool||0);}
+const TOTAL_MINS = CH.reduce((s,c)=>s+chMins(c),0);
+const TOTAL_READ = CH.reduce((s,c)=>s+((c.mins&&c.mins.read)||0)+((c.mins&&c.mins.research)||0),0);
+const TOTAL_PRACTICE = CH.reduce((s,c)=>s+((c.mins&&c.mins.practice)||0),0);
+const TOTAL_QUIZ = CH.reduce((s,c)=>s+((c.mins&&c.mins.quiz)||0),0);
+const TOTAL_VIDEOS = CH.reduce((s,c)=>s+c.videos.length,0);
+const TOTAL_MOVES = CH.reduce((s,c)=>s+((c.moves||[]).length),0);
+const TOTAL_PAPERS = CH.reduce((s,c)=>s+((c.research||[]).length),0);
+const TOTAL_QUESTIONS = CH.reduce((s,c)=>s+((c.quiz||[]).length),0);
+function fmtH(m){const h=Math.floor(m/60),mm=m%60;return h?(h+" 小時"+(mm?" "+mm+" 分":"")):(mm+" 分鐘");}
+</script>
+<script>
+/* ============ 狀態（僅存於本次瀏覽階段） ============ */
+const S={cur:"home",done:new Set(),theme:"light"};
+const LV={lv1:["初學","lv1"],lv2:["一般","lv2"],lv3:["進階","lv3"]};
+const TS={};   /* 使用者自訂的影片時間標記 */
+const QZ={};   /* 測驗作答 */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+/* ============ 導覽 ============ */
+function renderNav(){
+  let h='<div class="nav-label">課程目錄</div>';
+  h+=`<button class="nav-item ${S.cur==="home"?"active":""}" onclick="go('home')">
+      <span class="nav-num"><span>★</span></span>
+      <span>課程總覽<span class="nav-sub">學習地圖 · 總時數 ${fmtH(TOTAL_MINS)}</span></span></button>`;
+  CH.forEach(c=>{
+    const d=S.done.has(c.id);
+    h+=`<button class="nav-item ${S.cur===c.id?"active":""} ${d?"done":""}" onclick="go('${c.id}')">
+        <span class="nav-num"><span>${c.n}</span></span>
+        <span>${c.title.split("：")[0]}<span class="nav-sub">${c.sub} · ${chMins(c)} 分</span></span></button>`;
+  });
+  $("navList").innerHTML=h;
+  const n=S.done.size;
+  const doneMins=CH.filter(c=>S.done.has(c.id)).reduce((s,c)=>s+chMins(c),0);
+  $("pTxt").textContent=n+" / "+CH.length+" 章";
+  $("pFill").style.width=(doneMins/TOTAL_MINS*100)+"%";
+  $("pMins").textContent=`已完成 ${fmtH(doneMins)} ／ 共 ${fmtH(TOTAL_MINS)}`;
+  $("mProg").textContent=n+"/"+CH.length;
+}
+
+function go(id,anchor){
+  S.cur=id;
+  renderNav();
+  renderView();
+  if(anchor){
+    const el=$(anchor);
+    if(el){ el.scrollIntoView({behavior:"smooth",block:"start"}); return; }
+  }
+  window.scrollTo({top:0,behavior:"instant"});
+  if(window.innerWidth<=960 && $("sidebar").classList.contains("open")) toggleNav();
+}
+function jump(a){ const el=$(a); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); }
+
+function toggleNav(){
+  $("sidebar").classList.toggle("open");
+  $("scrim").classList.toggle("on");
+}
+
+/* ============ 主畫面 ============ */
+function renderView(){
+  $("view").innerHTML = S.cur==="home" ? homeHTML() : chapterHTML(CH.find(c=>c.id===S.cur));
+  if(S.cur!=="home"){
+    const c=CH.find(c=>c.id===S.cur);
+    if(c.extra==="rb") initRB();
+    if(c.extra==="st") initST();
+  }
+}
+
+function homeHTML(){
+  const doneMins=CH.filter(c=>S.done.has(c.id)).reduce((s,c)=>s+chMins(c),0);
+  let h=`
+  <section class="hero">
+    <div class="hero-eyebrow">免費線上課程 · 8 章完整教學 · 實證為基礎</div>
+    <h1>不是拉得越痛越有效。<br>是<em>拉對地方</em>、拉夠久、<em>而且拉完守得住</em>。</h1>
+    <p class="hero-lede">這是一套為久坐上班族與初學者設計的伸展課程。每一章先講清楚身體發生了什麼事，附上該主題的高等級研究文獻，再帶你做動作——每個動作都有目標肌群、呼吸節奏、常見錯誤，以及簡易／標準／進階三種版本。章末有測驗檢查你真的懂了。完全免費。</p>
+
+    <div class="hero-hours">
+      <div>
+        <div class="hh-big">${fmtH(TOTAL_MINS)}</div>
+        <div class="hh-lab">課程內容總學習時數</div>
+      </div>
+      <div class="hh-sep"></div>
+      <div class="hh-item"><b>${TOTAL_READ} 分</b>教學閱讀</div>
+      <div class="hh-item"><b>${TOTAL_PRACTICE} 分</b>動作練習</div>
+      <div class="hh-item"><b>${TOTAL_QUIZ} 分</b>章節測驗</div>
+      <div class="hh-item"><b>${TOTAL_VIDEOS} 支</b>影片（另計）</div>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:26px">
+      時數為課程本身的閱讀、練習與測驗時間；YouTube 影片長度依各原作者影片而定，故未計入。實際完整走完（含跟練影片）約需 6–8 小時，建議分散在 2–4 週。
+    </p>
+
+    <div class="hero-stats">
+      <div class="hstat"><b>8</b><span>完整章節</span></div>
+      <div class="hstat"><b>${TOTAL_MOVES}</b><span>動作詳解</span></div>
+      <div class="hstat"><b>${TOTAL_PAPERS}</b><span>研究文獻</span></div>
+      <div class="hstat"><b>${TOTAL_QUESTIONS}</b><span>測驗題目</span></div>
+      <div class="hstat"><b>5</b><span>現成課表</span></div>
+    </div>
+    <div class="hero-cta">
+      <button class="btn" onclick="go('ch1')">從第 1 章開始</button>
+      <button class="btn ghost" onclick="go('ch8')">我只想直接拿課表</button>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div class="kicker">課程大綱</div>
+      <h2>八個單元 · ${fmtH(TOTAL_MINS)}</h2>
+      <p class="lede">第 1、2 章是所有人的必讀基礎。第 3 到 7 章是分區教學，可以照順序做，也可以直接跳到你最不舒服的部位。第 8 章把全部整合成你真的會執行的日常。</p>
+    </div>
+    <div class="syl">`;
+  CH.forEach(c=>{
+    const m=c.mins||{};
+    const tags=[];
+    tags.push(`📖 閱讀 ${m.read} 分`);
+    if(c.research&&c.research.length) tags.push(`📄 文獻 ${c.research.length} 篇`);
+    if(c.moves&&c.moves.length) tags.push(`◎ 動作 ${c.moves.length} 個`);
+    tags.push(`▶ 影片 ${c.videos.length} 支`);
+    if(c.quiz&&c.quiz.length) tags.push(`✎ 測驗 ${c.quiz.length} 題`);
+    if(c.extra==="rb") tags.push("🛠 課表產生器");
+    if(c.extra==="st") tags.push("🧪 基準測試");
+    h+=`<button class="syl-row ${S.done.has(c.id)?"dn":""}" onclick="go('${c.id}')">
+      <span class="syl-n"><span>${c.n}</span></span>
+      <span class="syl-b">
+        <b>${c.title}</b>
+        <span>${c.sub}</span>
+        <span class="syl-tags">${tags.map(t=>`<span class="mini-tag">${t}</span>`).join("")}</span>
+      </span>
+      <span class="syl-t">${chMins(c)} 分</span>
+    </button>`;
+  });
+  h+=`</div>
+    <div class="note gold"><div class="note-t">目前進度</div>
+      <p>已完成 <b>${S.done.size} / ${CH.length}</b> 章，累積 <b>${fmtH(doneMins)}</b>，剩餘 <b>${fmtH(TOTAL_MINS-doneMins)}</b>。進度僅記錄於本次瀏覽。</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div class="kicker">這門課的三個立場</div>
+      <h2>為什麼你拉了那麼久還是很緊</h2>
+    </div>
+    <div class="note gold">
+      <div class="note-t">一 · 伸展只能打開空間，肌力才能守住空間</div>
+      <p>2025 年國際專家共識明確指出：<b>單靠伸展無法改善姿勢。</b>而 Lauersen 等人納入 26,610 人的統合分析更顯示，伸展對降低運動傷害無效（RR 0.963），<b>肌力訓練卻能把風險降到約三分之一</b>（RR 0.315）。所以本課程每一個分區章節，都會在伸展動作之後配上對應的肌力動作。</p>
+    </div>
+    <div class="note gold">
+      <div class="note-t">二 · 頻率遠比強度重要</div>
+      <p>短期的「變鬆」來自神經對拉伸的耐受度提升，而不是肌肉真的變長。Ingram 等人納入 189 篇研究的劑量分析發現：<b>效益在每個部位每週累積約 10 分鐘時就達到高原</b>——每天 10 分鐘，勝過週末一次 70 分鐘。</p>
+    </div>
+    <div class="note gold">
+      <div class="note-t">三 · 痛不等於有效</div>
+      <p>強度超過 7 分時，神經系統會啟動保護性收縮，你越用力拉，肌肉抵抗越強。而劑量研究也顯示<b>伸展強度並非顯著的調節因子</b>。全課程的目標區間都是「有感但不痛」的 4 到 6 分。</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div class="kicker">實證基礎</div>
+      <h2>這門課的內容從哪裡來</h2>
+      <p class="lede">課程中的每一個劑量建議與觀念主張，都附上可查證的研究來源。全課程共引用 <b>${TOTAL_PAPERS} 篇</b>經逐一驗證的文獻，並清楚標示證據等級。</p>
+    </div>
+    <div class="cards">
+      <div class="card" style="cursor:default"><div class="card-n">最高等級</div><h4>臨床指引與專家共識</h4><p>The Lancet 下背痛系列、JOSPT 足跟痛臨床實務指引、2025 年伸展運動國際專家德爾菲共識。</p></div>
+      <div class="card" style="cursor:default"><div class="card-n">系統性整合</div><h4>Cochrane 與統合分析</h4><p>Cochrane 資料庫、British Journal of Sports Medicine、Sports Medicine 等期刊的系統性回顧與統合分析。</p></div>
+      <div class="card" style="cursor:default"><div class="card-n">原始試驗</div><h4>隨機對照試驗</h4><p>Clinical Rehabilitation 頸痛伸展 RCT、BJSM 的 LEAP 臀肌試驗、The Journal of Physiology 的血管功能試驗等。</p></div>
+      <div class="card" style="cursor:default"><div class="card-n">誠實原則</div><h4>反直覺的證據也照登</h4><p>包含「姿勢與疼痛關聯其實很弱」、「核心訓練沒有比其他運動更好」、「伸展無法預防傷害」等挑戰傳統說法的結論。</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div class="kicker">重要聲明</div>
+      <h2>關於課程中的影片</h2>
+      <p class="lede">這一段請務必看完，避免誤會。</p>
+    </div>
+    <div class="note warn">
+      <div class="note-t">我沒有拍任何一支影片</div>
+      <p>本課程中的 ${TOTAL_VIDEOS} 支影片，<b>全部是 YouTube 上的公開影片，著作權屬於各原創作者</b>。我沒有拍攝、沒有剪輯、沒有下載、也沒有重新上傳任何一支。</p>
+      <p>網站使用的是 <b>YouTube 官方嵌入播放器</b>——你按下播放時，播放行為發生在 YouTube 上，觀看數與相關收益都算在原作者身上，跟一般在 YouTube 上觀看沒有差別。</p>
+    </div>
+    <div class="obj">
+      <h4>那我做了什麼</h4>
+      <ul>
+        <li><b>整理與編排。</b>判斷哪一支影片適合放在哪一章、對應哪一個動作，並排出由淺入深的順序。</li>
+        <li><b>標註出處。</b>每支影片都標示原始標題與頻道名稱，點擊即可前往原影片。</li>
+        <li><b>寫觀看重點。</b>告訴你這支要注意看什麼、哪個細節最容易做錯，以及它對應本章的哪一節。</li>
+        <li><b>撰寫課程本文。</b>八章的教學內容、${TOTAL_MOVES} 個動作詳解、${TOTAL_PAPERS} 篇文獻整理與 ${TOTAL_QUESTIONS} 題測驗，是本課程原創的部分。</li>
+      </ul>
+    </div>
+    <div class="note">
+      <div class="note-t">沒有任何合作關係</div>
+      <p>本課程與影片中出現的<b>所有頻道、治療師、醫師、醫院與機構，皆無合作、贊助、委託或從屬關係</b>，也未取得他們的背書或認可。影片的選用完全是編排者的個人判斷，不代表這些創作者對本課程內容表示任何意見。</p>
+      <p>課程完全免費、不收費、不投放廣告、不做任何導購。</p>
+    </div>
+    <div class="note">
+      <div class="note-t">如果你是影片的原作者</div>
+      <p>若你不希望自己的影片被嵌入本課程，<b>請告知，我會立即移除</b>，不需要任何理由。同時也想說：謝謝你願意把專業免費分享出來——這門課能成立，是因為有你們。</p>
+      <p>如果你覺得某支影片有幫助，<b>請到原影片按讚、留言、訂閱該頻道</b>。那是對創作者最直接的支持。</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div class="kicker">開始之前</div>
+      <h2>三件你該知道的事</h2>
+    </div>
+    <div class="obj">
+      <h4>使用說明</h4>
+      <ul>
+        <li><b>影片怎麼用。</b>每支影片都附上「觀看重點」，告訴你這支要注意看什麼、對應哪一個動作；播放後也可以自己加時間標記，之後一鍵跳回關鍵段落複習。（影片來源與著作權，請見上一段的聲明。）</li>
+        <li><b>進度只記錄在這次瀏覽。</b>完成章節、測驗結果與時間標記都不會被儲存，關閉頁面後會重置。這是刻意的設計，沒有任何資料被收集。</li>
+        <li><b>這是衛教與運動指導，不是醫療診斷。</b>若你有持續超過兩週的疼痛、近期受傷或開刀、或任何動作會產生麻與無力，請先諮詢醫師或物理治療師。</li>
+      </ul>
+    </div>
+    <div class="note warn">
+      <div class="note-t">請先讀第 2 章</div>
+      <p>如果你只有五分鐘、而且打算馬上開始拉，請至少先讀第 2 章的「強度量表」與「緊 vs 麻」兩節。伸展受傷的人，幾乎都栽在把「痛」當成「有效」。</p>
+    </div>
+    <div style="margin-top:26px"><button class="btn" onclick="go('ch1')">開始第 1 章 · 伸展的科學</button></div>
+  </section>`;
+  if(S.done.size===CH.length) h+=certHTML();
+  h+=footHTML();
+  return h;
+}
+
+function certHTML(){
+  return `<section class="sec"><div class="cert">
+    <div class="cert-ico">🎓</div>
+    <h3>恭喜，你完成了全部 8 章</h3>
+    <p>你已經走完 ${fmtH(TOTAL_MINS)} 的課程內容，包含 ${TOTAL_MOVES} 個動作、${TOTAL_PAPERS} 篇研究文獻與 ${TOTAL_QUESTIONS} 道測驗題。</p>
+    <p>但真正的課程從現在才開始——回到第 8 章，挑一份課表，先做滿兩週。</p>
+    <div class="cert-stats">
+      <div><b>8</b>章節</div>
+      <div><b>${TOTAL_MOVES}</b>動作</div>
+      <div><b>${TOTAL_PAPERS}</b>文獻</div>
+      <div><b>${fmtH(TOTAL_MINS)}</b>學習時數</div>
+    </div>
+    <div style="margin-top:22px"><button class="btn" onclick="go('ch8')">回到第 8 章 · 選一份課表</button></div>
+  </div></section>`;
+}
+
+function chapterHTML(c){
+  const i=CH.findIndex(x=>x.id===c.id);
+  const m=c.mins||{};
+  let h=`
+  <div class="ch-head">
+    <div class="ch-badge">第 ${c.n} 章 · ${c.sub}</div>
+    <h1>${c.title}</h1>
+    <p class="lede">${c.tagline}</p>
+    <div class="ch-meta">
+      <span>⏱ 本章約 ${chMins(c)} 分鐘</span>
+      ${c.moves&&c.moves.length?`<span>◎ ${c.moves.length} 個動作</span>`:""}
+      <span>📄 ${(c.research||[]).length} 篇文獻</span>
+      <span>▶ ${c.videos.length} 支影片</span>
+      <span>✎ ${(c.quiz||[]).length} 題測驗</span>
+    </div>
+    <div class="lessons">
+      <button class="lsn" onclick="jump('sec-theory')"><i>📖</i>教學內容<b>${m.read} 分</b></button>
+      ${(c.research||[]).length?`<button class="lsn" onclick="jump('sec-research')"><i>📄</i>研究實證<b>${m.research} 分</b></button>`:""}
+      ${c.moves&&c.moves.length?`<button class="lsn" onclick="jump('sec-moves')"><i>◎</i>動作示範<b>${m.practice} 分</b></button>`:""}
+      ${c.extra==="st"?`<button class="lsn" onclick="jump('sec-tool')"><i>🧪</i>基準測試<b>${m.tool} 分</b></button>`:""}
+      ${c.extra==="rb"?`<button class="lsn" onclick="jump('sec-tool')"><i>🛠</i>課表產生器<b>${m.tool} 分</b></button>`:""}
+      <button class="lsn" onclick="jump('sec-video')"><i>▶</i>影音教學<b>${c.videos.length} 支</b></button>
+      ${(c.quiz||[]).length?`<button class="lsn" onclick="jump('sec-quiz')"><i>✎</i>章節測驗<b>${m.quiz} 分</b></button>`:""}
+    </div>
+  </div>
+
+  <div class="obj">
+    <h4>本章你會學到</h4>
+    <ul>${c.obj.map(o=>`<li>${o}</li>`).join("")}</ul>
+  </div>
+
+  <section class="sec" id="sec-theory" style="padding-top:16px">${c.html}</section>`;
+
+  if(c.research&&c.research.length){
+    h+=`<section class="sec" id="sec-research">
+      <div class="sec-head"><div class="kicker">研究實證</div><h2>這一章的證據長什麼樣</h2>
+      <p class="lede">以下 ${c.research.length} 篇文獻都經過逐一查證（DOI 或期刊官方頁面）。每張卡片標示證據等級、研究設計與樣本規模，並附上一句白話翻譯。<b>包含與傳統說法相反的結論——那也是證據。</b></p></div>
+      <div class="rs">`;
+    c.research.forEach(r=>{
+      const L=LVL[r.lvl]||LVL.review;
+      h+=`<div class="rsc">
+        <div class="rsc-top">
+          <span class="ebadge ${L[1]}">${L[0]}</span>
+          <span class="rsc-cite"><b>${r.a}</b>（${r.y}）<br><i>${r.j}</i></span>
+        </div>
+        <div class="rsc-body">
+          <div class="rsc-d">${r.d}</div>
+          <div class="rsc-f">${r.find}</div>
+          <div class="rsc-m">${r.mean}</div>
+          <a class="rsc-link" href="${r.url}" target="_blank" rel="noopener">查看原始文獻 ↗</a>
+        </div>
+      </div>`;
+    });
+    h+=`</div></section>`;
+  }
+
+  if(c.moves&&c.moves.length){
+    h+=`<section class="sec" id="sec-moves"><div class="sec-head"><div class="kicker">動作示範</div><h2>${c.moves.length} 個動作 · 逐項拆解</h2><p class="lede">點開每一張卡片會看到完整的執行步驟、常見錯誤，以及簡易／標準／進階三種版本。可以直接用卡片裡的按鈕啟動計時器（會自動提醒換邊）。</p></div><div class="moves">`;
+    c.moves.forEach((m2,j)=>{
+      h+=`<div class="mv" id="mv-${c.id}-${j}">
+        <button class="mv-head" onclick="tgMv('${c.id}',${j})">
+          <span class="mv-n">${j+1}</span>
+          <span class="mv-ti"><b>${m2.n}</b><span>${m2.target} · ${m2.dur.replace(/<[^>]+>/g,"")}</span></span>
+          <span class="mv-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="mv-body">
+          <div class="mv-row">
+            <span class="chip">目標肌群 <b>${m2.target}</b></span>
+            <span class="chip">建議劑量 <b>${m2.dur}</b></span>
+            <span class="chip">呼吸 <b>${m2.breath}</b></span>
+          </div>
+          <div class="mv-sec"><h5>執行步驟</h5><ol class="mv-steps">${m2.steps.map(s=>`<li>${s}</li>`).join("")}</ol></div>
+          <div class="mv-sec"><h5>常見錯誤</h5><ul class="err">${m2.errs.map(s=>`<li>${s}</li>`).join("")}</ul></div>
+          <div class="mv-sec"><h5>三種版本</h5><div class="lvls">
+            <div class="lvl"><h6>簡易 · 初學／銀髮</h6><p>${m2.lv.easy}</p></div>
+            <div class="lvl"><h6>標準</h6><p>${m2.lv.std}</p></div>
+            <div class="lvl"><h6>進階</h6><p>${m2.lv.adv}</p></div>
+          </div></div>
+          ${m2.tip?`<div class="note" style="margin:18px 0 0"><div class="note-t">重點提醒</div><p>${m2.tip}</p></div>`:""}
+          <div class="mv-timer">
+            <span style="font-size:12px;color:var(--muted)">計時：</span>
+            <button class="tbtn" onclick="startTimer(30,'${m2.n.replace(/'/g,"")}')">30 秒</button>
+            <button class="tbtn" onclick="startTimer(45,'${m2.n.replace(/'/g,"")}')">45 秒</button>
+            <button class="tbtn" onclick="startTimer(60,'${m2.n.replace(/'/g,"")}')">60 秒</button>
+          </div>
+        </div>
+      </div>`;
+    });
+    h+=`</div></section>`;
+  }
+
+  if(c.html2) h+=`<section class="sec">${c.html2}</section>`;
+
+  if(c.extra==="st") h+=stHTML();
+  if(c.extra==="rb") h+=rbHTML();
+
+  h+=`<section class="sec" id="sec-video"><div class="sec-head"><div class="kicker">影音教學</div><h2>跟著做 · 本章推薦影片</h2><p class="lede">每支影片都附上「觀看重點」——告訴你這支要注意看什麼、對應本章的哪一個動作。播放之後，你可以隨時把關鍵段落存成時間標記，之後一鍵跳回去複習。</p>
+    <div class="note warn" style="margin:18px 0 0"><div class="note-t">影片來源聲明</div>
+      <p>以下影片<b>全部是 YouTube 上的公開影片，著作權屬於各原創作者</b>，本課程並未拍攝、下載或重新上傳任何一支，僅使用 YouTube 官方嵌入播放器並標註出處。本課程與這些頻道<b>無任何合作、贊助或從屬關係</b>。覺得有幫助，請到原影片按讚訂閱支持創作者。</p>
+    </div></div><div class="vid-grid">`;
+  c.videos.forEach((v,j)=>{
+    const lv=LV[v.lv];
+    const tagTxt=lv?lv[0]:v.lv, tagCls=lv?lv[1]:"";
+    h+=`<div class="vid">
+      <div class="vid-frame" id="vf-${c.id}-${j}" onclick="playVid('${c.id}',${j},'${v.id}',0)">
+        <img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${esc(v.t)}" onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#2F6F5E,#1E4C40)'">
+        <div class="play"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></div>
+      </div>
+      <div class="vid-body">
+        <div class="vid-title">${v.t}</div>
+        <div class="vid-meta"><span class="tag ${tagCls}">${tagTxt}</span><span>${v.ch}</span></div>
+        <div class="vid-why">${v.why}</div>
+        ${v.guide?`<div class="vguide"><h6>觀看重點</h6><ul>${v.guide.map(g=>`<li>${g}</li>`).join("")}</ul></div>`:""}
+        <div class="tsbox">
+          <div class="tsrow" id="tsr-${c.id}-${j}">${tsChips(c.id,j,v.id)}</div>
+          <div class="tsform" id="tsf-${c.id}-${j}">
+            <input class="t" id="tsi-${c.id}-${j}" placeholder="2:15" maxlength="7">
+            <input class="l" id="tsl-${c.id}-${j}" placeholder="這段在講什麼" maxlength="30">
+            <button onclick="tsAdd('${c.id}',${j},'${v.id}')">存起來</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  });
+  h+=`</div></section>`;
+
+  if(c.quiz&&c.quiz.length) h+=qzHTML(c);
+
+  const done=S.done.has(c.id);
+  h+=`<div class="ch-foot">
+    <button class="done-btn ${done?"on":""}" onclick="mark('${c.id}')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      ${done?`已完成本章（${chMins(c)} 分）`:`標記本章完成（${chMins(c)} 分）`}
+    </button>
+    <div class="nav-btns">
+      ${i>0?`<button class="nb" onclick="go('${CH[i-1].id}')">← 上一章</button>`:`<button class="nb" onclick="go('home')">← 課程總覽</button>`}
+      ${i<CH.length-1?`<button class="nb pri" onclick="go('${CH[i+1].id}')">下一章 →</button>`:`<button class="nb pri" onclick="go('home')">完成課程 ★</button>`}
+    </div>
+  </div>`;
+  h+=footHTML();
+  return h;
+}
+
+/* ============ 章節測驗 ============ */
+function qzHTML(c){
+  let h=`<section class="sec" id="sec-quiz">
+    <div class="sec-head"><div class="kicker">章節測驗</div><h2>檢查你真的懂了</h2>
+    <p class="lede">${c.quiz.length} 題單選。選完會立刻顯示答案與解析，解析裡會告訴你這題的依據來自哪一篇研究。答錯不會怎樣——這是拿來確認觀念的，不是考試。</p></div>
+    <div class="qz">`;
+  c.quiz.forEach((q,j)=>{
+    h+=`<div class="qz-item">
+      <div class="qz-q"><span class="qz-n">${j+1}</span><p>${q.q}</p></div>
+      <div class="qz-opts">${q.opts.map((o,k)=>
+        `<button class="qz-o" id="qo-${c.id}-${j}-${k}" onclick="pickQZ('${c.id}',${j},${k})">${o}</button>`).join("")}</div>
+      <div class="qz-exp" id="qe-${c.id}-${j}"><b>解析：</b>${q.exp}</div>
+    </div>`;
+  });
+  h+=`<div class="qz-foot">
+      <span class="qz-score" id="qs-${c.id}"></span>
+      <button class="nb" onclick="resetQZ('${c.id}')">重做一次</button>
+    </div></div></section>`;
+  return h;
+}
+function pickQZ(cid,j,k){
+  const c=CH.find(x=>x.id===cid), q=c.quiz[j];
+  QZ[cid]=QZ[cid]||{};
+  if(QZ[cid][j]!==undefined) return;
+  QZ[cid][j]=k;
+  q.opts.forEach((_,x)=>{
+    const el=$(`qo-${cid}-${j}-${x}`); if(!el) return;
+    if(x===q.a) el.classList.add("ok");
+    else if(x===k) el.classList.add("no");
+    el.style.pointerEvents="none";
+  });
+  $(`qe-${cid}-${j}`).classList.add("on");
+  scoreQZ(cid);
+}
+function scoreQZ(cid){
+  const c=CH.find(x=>x.id===cid), ans=QZ[cid]||{};
+  const n=Object.keys(ans).length;
+  if(n<c.quiz.length) return;
+  const right=c.quiz.filter((q,j)=>ans[j]===q.a).length;
+  const el=$(`qs-${cid}`);
+  el.textContent=`本章測驗：答對 ${right} / ${c.quiz.length} 題`;
+  el.classList.add("on");
+  el.classList.toggle("bad",right<c.quiz.length*0.6);
+}
+function resetQZ(cid){ delete QZ[cid]; renderView(); setTimeout(()=>jump("sec-quiz"),50); }
+
+/* ============ 影片與時間標記 ============ */
+function tsChips(cid,j,vid){
+  const list=TS[vid]||[];
+  let h=list.map((t,k)=>
+    `<button class="tschip" onclick="playVid('${cid}',${j},'${vid}',${t.s})">${fmtT(t.s)} <em>${t.l}</em></button>`).join("");
+  h+=`<button class="tsadd" onclick="tgTS('${cid}',${j})">＋ 加時間標記</button>`;
+  return h;
+}
+function tgTS(cid,j){ $(`tsf-${cid}-${j}`).classList.toggle("on"); }
+function fmtT(s){const m=Math.floor(s/60),ss=s%60;return m+":"+(ss<10?"0":"")+ss;}
+function parseT(v){
+  v=String(v).trim();
+  if(/^\d+$/.test(v)) return parseInt(v,10);
+  const p=v.split(":").map(x=>parseInt(x,10));
+  if(p.some(isNaN)) return null;
+  if(p.length===2) return p[0]*60+p[1];
+  if(p.length===3) return p[0]*3600+p[1]*60+p[2];
+  return null;
+}
+function tsAdd(cid,j,vid){
+  const s=parseT($(`tsi-${cid}-${j}`).value);
+  const l=($(`tsl-${cid}-${j}`).value||"").trim()||"重點";
+  if(s===null||s<0){ $(`tsi-${cid}-${j}`).style.borderColor="var(--warn)"; return; }
+  TS[vid]=TS[vid]||[];
+  TS[vid].push({s:s,l:l});
+  TS[vid].sort((a,b)=>a.s-b.s);
+  $(`tsi-${cid}-${j}`).value=""; $(`tsl-${cid}-${j}`).value="";
+  $(`tsi-${cid}-${j}`).style.borderColor="";
+  $(`tsr-${cid}-${j}`).innerHTML=tsChips(cid,j,vid);
+  $(`tsf-${cid}-${j}`).classList.remove("on");
+}
+function playVid(cid,j,vid,start){
+  const f=$("vf-"+cid+"-"+j); if(!f) return;
+  f.innerHTML=`<iframe src="https://www.youtube.com/embed/${vid}?autoplay=1&rel=0${start?"&start="+start:""}" title="YouTube" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>`;
+  f.onclick=null; f.style.cursor="default";
+}
+
+/* ============ 頁尾 ============ */
+function footHTML(){
+  return `<footer class="foot">
+    <p><b style="color:var(--ink)">鬆開 · 伸展教室</b>　完全免費的線上伸展課程 · 課程內容總時數 ${fmtH(TOTAL_MINS)} · 引用 ${TOTAL_PAPERS} 篇經查證文獻。</p>
+    <p>課程的科學原理與劑量建議，主要依據 2025 年《Practical recommendations on stretching exercise: A Delphi consensus statement of international research experts》國際專家共識，以及本課程各章「研究實證」段落所列的系統性回顧、統合分析、隨機對照試驗與臨床指引。每一篇文獻都經 DOI 或期刊官方頁面逐一查證。</p>
+    <p class="src">主要期刊來源：
+      <a href="https://doi.org/10.1016/S0140-6736(18)30489-6" target="_blank" rel="noopener">The Lancet</a> ·
+      <a href="https://doi.org/10.1002/14651858.CD009790.pub2" target="_blank" rel="noopener">Cochrane Database of Systematic Reviews</a> ·
+      <a href="https://doi.org/10.1136/bjsports-2018-099078" target="_blank" rel="noopener">British Journal of Sports Medicine</a> ·
+      <a href="https://doi.org/10.1007/s40279-024-02143-9" target="_blank" rel="noopener">Sports Medicine</a> ·
+      <a href="https://doi.org/10.2519/jospt.2023.0303" target="_blank" rel="noopener">JOSPT</a> ·
+      <a href="https://doi.org/10.1113/JP279866" target="_blank" rel="noopener">The Journal of Physiology</a> ·
+      <a href="https://pubmed.ncbi.nlm.nih.gov/40513717/" target="_blank" rel="noopener">Delphi 共識聲明 2025</a>
+    </p>
+    <p style="margin-top:16px;font-size:12px"><b style="color:var(--ink)">影片聲明：</b>本課程中的所有影片皆為 YouTube 公開影片，著作權屬於各原創作者。本課程未拍攝、未下載、未重新上傳任何影片，僅透過 YouTube 官方嵌入播放器引用並完整標註原始標題與頻道。本課程與影片中出現的所有頻道、治療師、醫師與機構<b style="color:var(--ink)">皆無合作、贊助或從屬關係</b>，亦未取得其背書。原作者如不希望被嵌入，請告知即立即移除。</p>
+    <p style="font-size:12px">本站內容為健康衛教與運動指導資訊，不構成醫療診斷或治療建議。課程完全免費，不收費、不投放廣告、不做導購、不收集使用者資料。</p>
+  </footer>`;
+}
+
+function tgMv(cid,j){ $("mv-"+cid+"-"+j).classList.toggle("open"); }
+
+function mark(id){
+  if(S.done.has(id)) S.done.delete(id); else S.done.add(id);
+  renderNav(); renderView();
+}
+function resetProgress(){ S.done.clear(); for(const k in QZ) delete QZ[k]; renderNav(); renderView(); }
+
+function toggleTheme(){
+  S.theme = S.theme==="light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme",S.theme);
+  $("themeBtn").textContent = S.theme==="light" ? "🌙 深色" : "☀️ 淺色";
+}
+
+/* ============ 計時器 ============ */
+const T={total:30,left:30,run:false,iv:null,name:"",side:1};
+const CIRC=2*Math.PI*58;
+
+function drawTimer(){
+  $("tNum").textContent=T.left;
+  $("tArc").style.strokeDashoffset = CIRC*(1 - T.left/T.total);
+  $("tPlay").textContent = T.run ? "暫停" : (T.left===T.total ? "開始" : "繼續");
+}
+function renderPresets(){
+  $("tPresets").innerHTML=[20,30,45,60].map(v=>
+    `<button class="tp ${T.total===v?"on":""}" onclick="setPreset(${v})">${v}s</button>`).join("");
+}
+function setPreset(v){ T.total=v; T.left=v; stopTick(); renderPresets(); drawTimer(); }
+function openTimer(){ $("timer").classList.add("on"); $("fab").classList.add("hide"); renderPresets(); drawTimer(); }
+function closeTimer(){ stopTick(); $("timer").classList.remove("on"); $("fab").classList.remove("hide"); }
+function startTimer(sec,name){
+  T.total=sec; T.left=sec; T.name=name; T.side=1;
+  $("tName").textContent=name+"　·　第 1 側";
+  openTimer(); renderPresets(); stopTick(); tick();
+}
+function toggleTimer(){ T.run ? stopTick() : tick(); }
+function stopTick(){ T.run=false; clearInterval(T.iv); drawTimer(); }
+function resetTimer(){ T.left=T.total; T.side=1; stopTick(); if(T.name)$("tName").textContent=T.name+"　·　第 1 側"; }
+function tick(){
+  if(T.left<=0) T.left=T.total;
+  T.run=true; drawTimer();
+  clearInterval(T.iv);
+  T.iv=setInterval(()=>{
+    T.left--;
+    if(T.left<=0){
+      clearInterval(T.iv); T.run=false; T.left=0; drawTimer(); beep();
+      setTimeout(()=>{
+        if(T.side===1 && T.name){
+          T.side=2; T.left=T.total;
+          $("tName").textContent=T.name+"　·　換邊（第 2 側）";
+          drawTimer(); tick();
+        }else{
+          T.left=T.total; T.side=1;
+          if(T.name)$("tName").textContent=T.name+"　·　完成 ✓";
+          drawTimer();
+        }
+      },900);
+      return;
+    }
+    drawTimer();
+  },1000);
+}
+function beep(){
+  try{
+    const ac=new (window.AudioContext||window.webkitAudioContext)();
+    [0,0.18].forEach((d,i)=>{
+      const o=ac.createOscillator(),g=ac.createGain();
+      o.connect(g); g.connect(ac.destination);
+      o.frequency.value=i===0?660:880; o.type="sine";
+      g.gain.setValueAtTime(0.0001,ac.currentTime+d);
+      g.gain.exponentialRampToValueAtTime(0.16,ac.currentTime+d+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+d+0.15);
+      o.start(ac.currentTime+d); o.stop(ac.currentTime+d+0.17);
+    });
+  }catch(e){}
+}
+
+/* ============ 課表產生器 ============ */
+const RB={scene:"office",time:10,seed:0};
+function rbHTML(){
+  return `<section class="sec" id="sec-tool">
+    <div class="sec-head"><div class="kicker">互動工具</div><h2>課表產生器</h2>
+    <p class="lede">選擇你現在的情境與可用時間，系統會從課程的動作庫排出一份適合的序列。每個情境的動作池都獨立策劃過——選「辦公室」不會叫你躺在地上。想換一組就再按一次產生。</p></div>
+    <div class="rb">
+      <div class="rb-q"><h5>你現在在什麼情境？</h5><div class="opts" id="rbScene"></div></div>
+      <div class="rb-q"><h5>你有多少時間？</h5><div class="opts" id="rbTime"></div></div>
+      <button class="btn" onclick="genRB()" style="margin-top:4px">產生今天的課表</button>
+      <div class="rb-out" id="rbOut"></div>
+    </div>
+  </section>`;
+}
+function initRB(){ paintRB(); }
+function paintRB(){
+  $("rbScene").innerHTML=Object.keys(RB_SCENE).map(k=>
+    `<button class="opt ${RB.scene===k?"on":""}" onclick="RB.scene='${k}';paintRB()">${RB_SCENE[k].label}</button>`).join("");
+  $("rbTime").innerHTML=Object.keys(RB_TIME).map(k=>
+    `<button class="opt ${RB.time==k?"on":""}" onclick="RB.time=${k};paintRB()">${RB_TIME[k]}</button>`).join("");
+}
+function genRB(){
+  const sc=RB_SCENE[RB.scene];
+  const pool=sc.pool;
+  let count = RB.time==5 ? 6 : (RB.time==10 ? 9 : 14);
+  count=Math.min(count,pool.length);
+  RB.seed++;
+  const idxs=[]; const step=pool.length/count;
+  const off=RB.seed % Math.max(1,Math.floor(step)||1);
+  for(let i=0;i<count;i++){
+    let k=Math.floor(i*step)+off;
+    if(k>=pool.length) k=pool.length-1;
+    let guard=0;
+    while(idxs.indexOf(k)>-1 && guard<pool.length){ k=(k+1)%pool.length; guard++; }
+    idxs.push(k);
+  }
+  idxs.sort((a,b)=>a-b);
+  const picked=idxs.map(i=>pool[i]);
+  $("rbOut").innerHTML=`
+    <div class="rb-sum"><b>${sc.label} · ${RB_TIME[RB.time]}</b>　${sc.note}</div>
+    <ol class="rb-list">${picked.map(p=>
+      `<li><span class="rb-nm">${p[0]}<i>${p[1]}</i></span><span class="rb-d">${p[2]}</span></li>`).join("")}</ol>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:14px">動作之間不需要休息，可以直接接下去。若某個動作做起來超過「有感但不痛」的 4–6 分強度，請降到該動作的簡易版本（見各章的動作卡片）。再按一次「產生今天的課表」可以換一組。</p>`;
+  $("rbOut").classList.add("on");
+}
+
+/* ============ 自我測試 ============ */
+const STV={};
+function stHTML(){
+  return `<section class="sec" id="sec-tool">
+    <div class="sec-head"><div class="kicker">互動工具</div><h2>三項基準測試</h2>
+    <p class="lede">在開始練習之前，先花三分鐘記錄你的起點。八週後再測一次，你才會知道自己有沒有進步——體感很容易騙人，數字不會。</p></div>
+    <div class="st">${ST_ITEMS.map(it=>`
+      <div class="st-c">
+        <h5>${it.t}</h5>
+        <p>${it.d}</p>
+        <div class="st-scale">${it.opts.map((o,i)=>
+          `<button class="st-b" id="stb-${it.k}-${i}" onclick="pickST('${it.k}',${i})">${o}</button>`).join("")}</div>
+        <div class="st-res" id="str-${it.k}"></div>
+      </div>`).join("")}
+    </div>
+    <div class="note"><div class="note-t">怎麼用這三個數字</div>
+      <p>把今天的結果拍照或寫下來。按照第 8 章的 8 週計畫執行後重測——<b>只要有任何一項往前跨一格，就代表你的方法是有效的</b>。如果三項都完全沒動，回去檢查你的執行頻率（每週低於 3 次通常無效），而不是加大強度。</p>
+    </div>
+  </section>`;
+}
+function initST(){}
+function pickST(k,i){
+  STV[k]=i;
+  const it=ST_ITEMS.find(x=>x.k===k);
+  it.opts.forEach((_,j)=>{ const el=$("stb-"+k+"-"+j); if(el) el.classList.toggle("on",j===i); });
+  const r=$("str-"+k);
+  r.innerHTML=`<b>解讀：</b>${it.res[i]}`;
+  r.classList.add("on");
+}
+
+/* ============ 啟動 ============ */
+renderNav();
+renderView();
+renderPresets();
+drawTimer();
+</script>
+</body>
+</html>
